@@ -227,12 +227,10 @@ def main():
             for a in allapps if a.get("ipa_url") or a.get("page_url")
         ],
     }
-    import os
-    os.makedirs("web", exist_ok=True)
-    with open("web/data.json", "w") as f:
+    with open("data.json", "w") as f:
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
 
-    print(f"wrote source.json ({len(live)} apps) and web/data.json ({len(data['apps'])} apps)")
+    print(f"wrote source.json ({len(live)} apps) and data.json ({len(data['apps'])} apps)")
     print(json.dumps(data["stats"], indent=1))
 
 
