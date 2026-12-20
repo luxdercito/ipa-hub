@@ -1,0 +1,238 @@
+{
+  "name": "KAMO HACkS - Direct IPAs",
+  "identifier": "com.kamohacks.direct-ipas",
+  "apiVersion": "v2",
+  "subtitle": "23 modded IPAs with verified direct download links",
+  "apps": [
+    {
+      "name": "9Kings",
+      "bundleIdentifier": "com.playdigious.9kings",
+      "developerName": "@kamohacks",
+      "version": "1.0.5",
+      "size": 165240549,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16958.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16958-9Kings%20-%20KamoHacks%20%5B1.0.5%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "Battleheart 2",
+      "bundleIdentifier": "com.MikaMobile.BattleheartReturns",
+      "developerName": "Unkeyapp",
+      "version": "1.1.2",
+      "size": 211799391,
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/0a/3a/04/0a3a0449-cc95-e9bb-469a-cf70523da621/AppIcon-1x_U007emarketing-85-220-6.png/512x512bb.jpg",
+      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.MikaMobile.BattleheartReturns___1.1.2.ipa",
+      "type": 2
+    },
+    {
+      "name": "Car Parking Hack",
+      "bundleIdentifier": "carparking1.1107",
+      "developerName": "Kamo Hacks",
+      "version": "2.6.7",
+      "size": 2380093486,
+      "iconURL": "https://flekstore.com/img-storage/apps/1107/CarParking1_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/CarParking1.ipa",
+      "type": 2
+    },
+    {
+      "name": "DUST: Dirt ATV Offroad Racing",
+      "bundleIdentifier": "com.vira.dust.atv.racing",
+      "developerName": "@kamohacks",
+      "version": "1.0.9",
+      "size": 233377217,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16976.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16976-DUST:%20Dirt%20ATV%20Offroad%20Racing%20-%20KamoHacks%20%5B1.0.9%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "Fake Social Post",
+      "bundleIdentifier": "fakesocialpost.1203",
+      "developerName": "Kamo Hacks",
+      "version": "1.0",
+      "size": 16568133,
+      "iconURL": "https://flekstore.com/img-storage/apps/1203/FakeSocialPost_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/FakeSocialPost.ipa",
+      "type": 2
+    },
+    {
+      "name": "Faker Calls",
+      "bundleIdentifier": "fakercalls.1201",
+      "developerName": "Kamo Hacks",
+      "version": "1.1.1",
+      "size": 92931956,
+      "iconURL": "https://flekstore.com/img-storage/apps/1201/FakerCalls_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/FakerCalls.ipa",
+      "type": 2
+    },
+    {
+      "name": "Faker Messages",
+      "bundleIdentifier": "fakermessages.1202",
+      "developerName": "Kamo Hacks",
+      "version": "1.4",
+      "size": 19385807,
+      "iconURL": "https://flekstore.com/img-storage/apps/1202/FakerMessages_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/FakerMessages.ipa",
+      "type": 2
+    },
+    {
+      "name": "Geometry Dash",
+      "bundleIdentifier": "geometry.812",
+      "developerName": "Kamo Hacks",
+      "version": "2.209.1",
+      "size": 141342905,
+      "iconURL": "https://flekstore.com/img-storage/apps/812/geometry_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/geometry.ipa",
+      "type": 2
+    },
+    {
+      "name": "Gridpunk",
+      "bundleIdentifier": "com.NeverGames.Gridpunk",
+      "developerName": "@kamohacks",
+      "version": "1.3.00",
+      "size": 185906164,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16963.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16963-Gridpunk%20-%20KamoHacks%20%5B1.3.00%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "GTA V Port",
+      "bundleIdentifier": "io.github.playgta5ios.app",
+      "developerName": "@kamohacks",
+      "version": "2.0.0",
+      "size": 156600632,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16990.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16990-GTA5Port%20Online%20-%20KamoHacks%20%5B2.0.0%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "h3lix",
+      "bundleIdentifier": "com.netflix.NGP.Kamo",
+      "developerName": "Unkeyapp",
+      "version": "1.0",
+      "size": 17663659,
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/96/56/ea965654-f78a-bb79-6c7f-82f361f5a1f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/h3lix.ipa",
+      "type": 2
+    },
+    {
+      "name": "Hill Climb 2",
+      "bundleIdentifier": "com.fingersoft.hillclimbracing2",
+      "developerName": "@kamohacks",
+      "version": "1.76.1",
+      "size": 236076825,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16982.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16982-Hill%20Climb%202%20-%20KamoHacks%20%5B1.76.1%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "InShot",
+      "bundleIdentifier": "inshot.1094",
+      "developerName": "Kamo Hacks",
+      "version": "2.1.0",
+      "size": 173418660,
+      "iconURL": "https://flekstore.com/img-storage/apps/1094/InShot_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/InShot.ipa",
+      "type": 2
+    },
+    {
+      "name": "Loon - KamoHack",
+      "bundleIdentifier": "com.ruikq.decar",
+      "developerName": "Unkeyapp",
+      "version": "637",
+      "size": 37752780,
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/bd/c1/68/bdc168bc-91b7-4f7e-0c99-c23b7a00056b/AppIcon-0-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
+      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.ruikq.decar___637.ipa",
+      "type": 2
+    },
+    {
+      "name": "Messenger",
+      "bundleIdentifier": "shark.800",
+      "developerName": "Kamo Hacks",
+      "version": "547",
+      "size": 67100675,
+      "iconURL": "https://flekstore.com/img-storage/apps/800/shark_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/shark.ipa",
+      "type": 2
+    },
+    {
+      "name": "Monsters",
+      "bundleIdentifier": "es.socialpoint.MonsterCity",
+      "developerName": "@kamohacks",
+      "version": "20.4.7",
+      "size": 151376879,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16972.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16972-Monsters%20-%20KamoHacks%20%5B20.4.7%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "Pokemon Cafe Hack",
+      "bundleIdentifier": "pokemoncafe.1133",
+      "developerName": "Kamo Hacks",
+      "version": "4.20.0",
+      "size": 380380936,
+      "iconURL": "https://flekstore.com/img-storage/apps/1133/PokemonCafe_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/PokemonCafe.ipa",
+      "type": 2
+    },
+    {
+      "name": "Rising Racer",
+      "bundleIdentifier": "com.sidewrks.risingracer",
+      "developerName": "@kamohacks",
+      "version": "0.1.0",
+      "size": 155179136,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16975.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16975-Rising%20Racer%20-%20KamoHacks%20%5B0.1.0%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "Standoff 2",
+      "bundleIdentifier": "standoff2.1135",
+      "developerName": "Kamo Hacks",
+      "version": "0.22.2",
+      "size": 1217434929,
+      "iconURL": "https://flekstore.com/img-storage/apps/1135/Standoff2_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/Standoff2.ipa",
+      "type": 2
+    },
+    {
+      "name": "Superstore Story 3D",
+      "bundleIdentifier": "com.twh011.market.simulator.manager",
+      "developerName": "@kamohacks",
+      "version": "1.0.26",
+      "size": 221690484,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16984.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16984-Superstore%20Story%203D%20-%20KamoHacks%20%5B1.0.26%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "Tempo PRO",
+      "bundleIdentifier": "tempo.859",
+      "developerName": "Kamo Hacks",
+      "version": "4.50.2",
+      "size": 91991068,
+      "iconURL": "https://flekstore.com/img-storage/apps/859/Tempo_icon.png",
+      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/Tempo.ipa",
+      "type": 2
+    },
+    {
+      "name": "Trophy Hunter",
+      "bundleIdentifier": "trophy.hunter.hunting.games.sniper.shooting",
+      "developerName": "@kamohacks",
+      "version": "3.33.0",
+      "size": 242122708,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16957.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16957-Trophy%20Hunter%20-%20KamoHacks%20%5B3.33.0%5D.ipa",
+      "type": 2
+    },
+    {
+      "name": "WrapPin Tunnel",
+      "bundleIdentifier": "com.suversal.wrappin.selfsigned",
+      "developerName": "@kamohacks",
+      "version": "1.0.22",
+      "size": 9271399,
+      "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16971.png",
+      "downloadURL": "https://fastsign.dev/d/s3gebzef/kamohacks/16971-WrapPin%20Tunnel%20-%20KamoHacks%20%5B1.0.22%5D.ipa",
+      "type": 2
+    }
+  ]
+}
