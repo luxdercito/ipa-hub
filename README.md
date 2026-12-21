@@ -12,8 +12,8 @@ La página web lista todo con búsqueda y descarga individual; el
 
 ## ¿De dónde se recopilan los datos?
 
-`scripts/update.py` descarga y fusiona **13 feeds**. Los feeds son fuentes
-públicas de la comunidad de sideloading; los 6 primeros son exactamente los
+`scripts/update.py` descarga y fusiona **30 feeds**. Los feeds son fuentes
+públicas de la comunidad de sideloading; los primeros son exactamente los
 que hardcodea iosboom.com en su SPA para alimentar su IPA Library.
 
 Dedupe por **bundleIdentifier + nombre**: dos apps con el mismo bundle id
@@ -37,6 +37,18 @@ mostrable único (`.2`, `.3`…) para que LiveContainer la liste por separado.
 | quantum2 | `https://quarksources.github.io/dist/quantumsource%2B%2B.min.json` | Quantum Source++ |
 | sidestore | `https://community-apps.sidestore.io/sidecommunity.json` | SideStore Team Picks |
 | lite / flekstore / unkeyapp | `https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.{lite,flekstore,unkeyapp}.json` | Enlaces directos de Kamo Hacks (fastsign.dev, s3-storage.flekstore.com, cdn.unkeyapp.com) |
+| wuxu2 | `https://wuxu1.github.io/wuxu-complete.json` | WuXu's Library (edición completa: apps + emuladores + tweaks) |
+| dvntm0 | `https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json` | dvntm0 Repo (mods de YouTube, Spotify, redes) |
+| driftywinds | `https://driftywinds.github.io/AltStore/apps.json` | DriftyWinds (utilidades y tweaks variados) |
+| spotc | `https://spotc-repo.yodaluca.dev/AltStore%20Repo.json` | SpotC (mods de Spotify) |
+| livecont | `https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json` | LiveContainer (builds estables y nocturnas) |
+| stikdebug | `https://stikdebug.xyz/index.json` | StikDebug (JIT on-device) |
+| utm | `https://alt.getutm.app` | UTM (máquinas virtuales) |
+| provenance | `https://provenance-emu.com/apps.json` | Provenance (emulador multi-consola) |
+| youproextra | `https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json` | YouProEXTRA (YTLite, YTMusicUltimate y otros YouTube/YouTube Music mods) |
+| ripestore | `https://github.com/RipeStore/repos/raw/refs/heads/main/RipeStore.json` | RipeStore (espejos consolidados sincronizados por Actions) |
+| altcomplete | `https://raw.githubusercontent.com/QuarkSources/quarksources.github.io/main/altstore-complete.json` | AltStore Complete (QuarkSources: mods + streaming + utilidades) |
+| zxcvbn / swaggy-mirror / ethmods / foxster | `aio.zxcvbn.fyi` · `swaggy.grr.ovh` · `repo.ethsign.fyi` · `therealfoxster.github.io` | Fuentes originales de mods (caídas hoy; opcionales, se reintentan cada run) |
 | ucerts | `https://repo.ucerts.io/apps.json` | iOSboom / uCerts (opcional, intermitente) |
 | minoa | `https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json` | iOSboom / M1noa Sideload-Tools (opcional, intermitente) |
 
@@ -49,12 +61,12 @@ iappstores.com (API de descarga, sin feed JSON público hoy).
 
 | Archivo | Para qué |
 |---|---|
-| `scripts/update.py` | Descarga los 13 feeds, dedup por bid+nombre (variantes separadas), verifica cada URL en paralelo (HEAD), y regenera `source.json` + `data.json` |
+| `scripts/update.py` | Descarga los 30 feeds, dedup por bid+nombre (variantes separadas), verifica cada URL en paralelo (HEAD), y regenera `source.json` + `data.json` |
 | `source.json` | Formato **AltStore v2** (apps + `versions[].downloadURL` + `subtitle`/`localizedDescription`) solo con apps **live** — para LiveContainer/SideStore/AltStore |
 | `data.json` | Inventario completo (live + dead + sin URL) para la web, con `brief` (descripción) por app |
 | `index.html` | Web: buscador, filtros (solo live / Kamo / hackeadas), descripción breve y botón de descarga por app |
 | `pinned.json` | Nombres de apps que **siempre** aparecen primero en `source.json` |
-| `.github/workflows/update-ipas.yml` | **Preparado localmente (commit `b2497a2`) pero AÚN NO subido** — requiere token con scope `workflow`; al subirse: refresco cada 6 h (cron) + manual, commitea los JSON y Pages re-sirve la web |
+| `.github/workflows/update-ipas.yml` | **Subido y corriendo** — refresco cada 6 h (cron) + manual (Actions → "Update IPA list"); commitea los JSON y Pages re-sirve la web |
 
 ## Orden dentro de `source.json`
 
@@ -80,13 +92,8 @@ El orden del JSON es el orden en que las apps se ven en LiveContainer:
 
 ## Cómo se actualiza sola
 
-> ⚠️ El workflow está preparado en local (commit `b2497a2`) pero **aún no se
-> subió al repo** porque el token actual no tiene el scope `workflow`.
-> Mientras tanto, la base se refresca **manualmente** con
-> `python3 scripts/update.py` desde este repo (o un `git push` del
-> `source.json`/`data.json` regenerados).
-
-Cuando el workflow quede subido (credencial con scope `workflow`), el ciclo será:
+El workflow ya está subido y corriendo (`c9aff05` fue el primer
+auto-update). El ciclo:
 
 1. El workflow corre cada 6 horas: `python3 scripts/update.py`.
 2. El script verifica cada URL de descarga (200 = live, 404 = dead).
@@ -101,22 +108,26 @@ También se puede forzar: GitHub → repo → **Actions → "Update IPA list" �
 `total_unique` (apps en la base), `live` (descargables hoy),
 `with_url`, `dead`, `hacked`, `kamo`, y `feeds` (apps por fuente).
 
-Última regeneración (estado real): **14.933 apps únicas** | **7.901 live**
-| 10.945 con URL directa | 2.790 dead | 6.014 hackeadas | 33 de Kamo.
-`source.json` sirve **7.896 apps live** (el subtítulo dice 7.901; la
-diferencia son apps live que el dedup final fusiona por bid+nombre).
+Última regeneración (estado real): **15.265 apps únicas** | **7.939 live**
+| 11.277 con URL directa | 3.084 dead | 6.428 hackeadas | 34 de Kamo.
 
-## Descripción breve, tags y variantes
+## Nombres con identificadores, descripción breve y variantes
 
-Cada app de `source.json` lleva un `subtitle` con la descripción corta de
-qué hace el mod (tomada tal cual del feed: "no ads", "download videos",
-"VIP unlocked", etc.) más los tags `Kamo Hacks` (si es de Kamo) y
-`live · verified` (si la URL respondió 200). La misma descripción va como
-`localizedDescription` dentro de `versions[0]` y como `brief` en
-`data.json` / la web.
+Cada app de `source.json` muestra su nombre real más los identificadores
+que le aplican, en el orden fijo `HACK|LIVE|KAMO|NOADS|MOD`:
 
-Ejemplo: `YouTube++` → `com.google.ios.youtube.4` →
-"DO NOT ENABLE RETURN YOUTUBE DISLIKE… · Download videos, audio…".
+- **HACK** — es una app modificada (mod/tweak/crack/premium)
+- **LIVE** — la URL de descarga respondió 200 en la última verificación
+- **KAMO** — proviene de los feeds de Kamo Hacks
+- **NOADS** — quita anuncios
+- **MOD** — versión modificada / cliente alternativo
+
+Ejemplo: `YouTube++ HACK|LIVE|MOD` · `GTA V Port HACK|LIVE|KAMO` ·
+`SoundCloud AdFree HACK|NOADS`.
+
+La descripción corta de qué hace el mod (tomada tal cual del feed) va en
+el `subtitle` y en `versions[0].localizedDescription` de `source.json`, y
+como `brief` + `display_name` en `data.json` / la web.
 
 Los nombres se conservan **verbatim** desde el feed (Facebook++, YouTube++,
 YouTubeOLED, SoundCloud AdFree, Wolf for Facebook…) para que la lista

@@ -34,7 +34,24 @@ FEEDS = [
     ("lite", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.lite.json", "dict.apps", False),
     ("flekstore", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.flekstore.json", "dict.apps", False),
     ("unkeyapp", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.unkeyapp.json", "dict.apps", False),
+    # optional: more large / modded-IPA libraries
+    ("wuxu2", "https://wuxu1.github.io/wuxu-complete.json", "dict.apps", False),
+    ("dvntm0", "https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json", "dict.apps", False),
+    ("driftywinds", "https://driftywinds.github.io/AltStore/apps.json", "dict.apps", False),
+    ("spotc", "https://spotc-repo.yodaluca.dev/AltStore%20Repo.json", "dict.apps", False),
+    ("livecont", "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json", "dict.apps", False),
+    ("stikdebug", "https://stikdebug.xyz/index.json", "dict.apps", False),
+    ("utm", "https://alt.getutm.app", "dict.apps", False),
+    ("provenance", "https://provenance-emu.com/apps.json", "dict.apps", False),
+    # optional: YouProEXTRA / RipeStore / AltStore-Complete + retried mirrors
+    ("youproextra", "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json", "dict.apps", False),
+    ("ripestore", "https://github.com/RipeStore/repos/raw/refs/heads/main/RipeStore.json", "dict.apps", False),
+    ("altcomplete", "https://raw.githubusercontent.com/QuarkSources/quarksources.github.io/main/altstore-complete.json", "dict.apps", False),
     # optional (dead today, but retried every run)
+    ("zxcvbn", "https://aio.zxcvbn.fyi/r/repo.altstore.json", "dict.apps", False),
+    ("swaggy_mirror", "https://swaggy.grr.ovh/repo.json", "dict.apps", False),
+    ("ethmods", "https://repo.ethsign.fyi", "dict.apps", False),
+    ("foxster", "https://therealfoxster.github.io/altsource-v1/", "dict.apps", False),
     ("ucerts", "https://repo.ucerts.io/apps.json", "dict.apps", False),
     ("minoa", "https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json", "dict.apps", False),
 ]
