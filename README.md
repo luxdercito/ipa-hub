@@ -12,10 +12,17 @@ La página web lista todo con búsqueda y descarga individual; el
 
 ## ¿De dónde se recopilan los datos?
 
-`scripts/update.py` descarga y fusiona **13 feeds** (deduplicados por
-bundleIdentifier). Los feeds son fuentes públicas de la comunidad de
-sideloading; los 6 primeros son exactamente los que hardcodea
-iosboom.com en su SPA para alimentar su IPA Library:
+`scripts/update.py` descarga y fusiona **13 feeds**. Los feeds son fuentes
+públicas de la comunidad de sideloading; los 6 primeros son exactamente los
+que hardcodea iosboom.com en su SPA para alimentar su IPA Library.
+
+Dedupe por **bundleIdentifier + nombre**: dos apps con el mismo bundle id
+pero distinto nombre son **variantes distintas** y se conservan las dos
+(YouTube vs YouTubeOLED vs YouTube++, Facebook vs Facebook++ vs
+FacebookNoAds, SoundCloud vs SoundCloud++…). El nombre se guarda **tal cual
+viene en el feed** (identifica si la app es hackeada, tweakeada, no-ads,
+premium, etc.), y a cada variante se le asigna un `bundleIdentifier`
+mostrable único (`.2`, `.3`…) para que LiveContainer la liste por separado.
 
 | Feed | URL de origen | Tipo |
 |---|---|---|
@@ -42,12 +49,12 @@ iappstores.com (API de descarga, sin feed JSON público hoy).
 
 | Archivo | Para qué |
 |---|---|
-| `scripts/update.py` | Descarga los 13 feeds, dedup, verifica cada URL de descarga en paralelo (HEAD), y regenera `source.json` + `data.json` |
-| `source.json` | Formato **AltStore v2** (apps + `versions[].downloadURL`) solo con apps **live** — para LiveContainer/SideStore/AltStore |
-| `data.json` | Inventario completo (live + dead + sin URL) para la web |
-| `index.html` | Web: buscador, filtros (solo live / Kamo / hackeadas), botón de descarga por app |
+| `scripts/update.py` | Descarga los 13 feeds, dedup por bid+nombre (variantes separadas), verifica cada URL en paralelo (HEAD), y regenera `source.json` + `data.json` |
+| `source.json` | Formato **AltStore v2** (apps + `versions[].downloadURL` + `subtitle`/`localizedDescription`) solo con apps **live** — para LiveContainer/SideStore/AltStore |
+| `data.json` | Inventario completo (live + dead + sin URL) para la web, con `brief` (descripción) por app |
+| `index.html` | Web: buscador, filtros (solo live / Kamo / hackeadas), descripción breve y botón de descarga por app |
 | `pinned.json` | Nombres de apps que **siempre** aparecen primero en `source.json` |
-| `.github/workflows/update-ipas.yml` | GitHub Actions: refresco cada 6 h (cron) + manual; commitea los nuevos JSON y GitHub Pages re-sirve la web |
+| `.github/workflows/update-ipas.yml` | **Preparado localmente (commit `b2497a2`) pero AÚN NO subido** — requiere token con scope `workflow`; al subirse: refresco cada 6 h (cron) + manual, commitea los JSON y Pages re-sirve la web |
 
 ## Orden dentro de `source.json`
 
@@ -73,6 +80,14 @@ El orden del JSON es el orden en que las apps se ven en LiveContainer:
 
 ## Cómo se actualiza sola
 
+> ⚠️ El workflow está preparado en local (commit `b2497a2`) pero **aún no se
+> subió al repo** porque el token actual no tiene el scope `workflow`.
+> Mientras tanto, la base se refresca **manualmente** con
+> `python3 scripts/update.py` desde este repo (o un `git push` del
+> `source.json`/`data.json` regenerados).
+
+Cuando el workflow quede subido (credencial con scope `workflow`), el ciclo será:
+
 1. El workflow corre cada 6 horas: `python3 scripts/update.py`.
 2. El script verifica cada URL de descarga (200 = live, 404 = dead).
 3. Si algo cambió, commitea `source.json` + `data.json`.
@@ -85,6 +100,28 @@ También se puede forzar: GitHub → repo → **Actions → "Update IPA list" �
 `data.json.stats` trae los números que muestra la web (formato "7.000+"):
 `total_unique` (apps en la base), `live` (descargables hoy),
 `with_url`, `dead`, `hacked`, `kamo`, y `feeds` (apps por fuente).
+
+Última regeneración (estado real): **14.933 apps únicas** | **7.901 live**
+| 10.945 con URL directa | 2.790 dead | 6.014 hackeadas | 33 de Kamo.
+`source.json` sirve **7.896 apps live** (el subtítulo dice 7.901; la
+diferencia son apps live que el dedup final fusiona por bid+nombre).
+
+## Descripción breve, tags y variantes
+
+Cada app de `source.json` lleva un `subtitle` con la descripción corta de
+qué hace el mod (tomada tal cual del feed: "no ads", "download videos",
+"VIP unlocked", etc.) más los tags `Kamo Hacks` (si es de Kamo) y
+`live · verified` (si la URL respondió 200). La misma descripción va como
+`localizedDescription` dentro de `versions[0]` y como `brief` en
+`data.json` / la web.
+
+Ejemplo: `YouTube++` → `com.google.ios.youtube.4` →
+"DO NOT ENABLE RETURN YOUTUBE DISLIKE… · Download videos, audio…".
+
+Los nombres se conservan **verbatim** desde el feed (Facebook++, YouTube++,
+YouTubeOLED, SoundCloud AdFree, Wolf for Facebook…) para que la lista
+identifique qué variante es. El orden respeta `pinned.json` + sort por
+versión desc → bundleId → nombre.
 
 ## Notas
 
