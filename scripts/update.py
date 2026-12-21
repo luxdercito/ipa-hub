@@ -95,9 +95,10 @@ def order_live(live, pinned_names):
 
 
 HACK_RE = re.compile(
-    r"\b(crack|cracked?|modded?|mod menu|hack(ed|s)?|tweak(ed|s)?|unlocked?|"
-    r"no ads?|adblock|subscription unlocked|free premium|vip|god ?mode|auto ?win|"
-    r"cheat|infinite|unlimited|lifetime|jailbreak|free i?n-?app purchases|bypass)\b",
+    r"\b(crack(?:ed)?|modded?|mod menu|hack(?:ed|s)?|tweak(?:ed|s)?|unlock(?:ed)?|"
+    r"disable(?:d)?|no ?ads?|adblock|ad ?free|adfree|subscription unlocked|free premium|vip|"
+    r"god ?mode|auto ?win|cheat|infinite|unlimited|lifetime|jailbreak|"
+    r"free i?n-?app purchases|bypass)\b",
     re.I,
 )
 
@@ -160,6 +161,46 @@ def brief_of(a):
     if len(raw) > 180:
         raw = raw[:177].rsplit(" ", 1)[0] + "…"
     return raw
+
+
+NOADS_RE = re.compile(
+    r"(no[\s-]?ads?|ad[\s-]?free|adblock|ad[\s-]?blocker|without[\s-]?ads?|zero[\s-]?ads?|"
+    r"ads?[\s-]?(?:removed|blocked|gone)|remove[ds]?[\s-]+ads?|advertisements?[\s-]+removed)",
+    re.I,
+)
+MOD_RE = re.compile(
+    r"\b(mod(?:ded|s)?|tweak(?:ed|s)?|hack(?:ed|s)?|crack(?:ed)?|premium(?: unlocked)?|"
+    r"unlock(?:ed)?|vip|god ?mode|auto ?win|cheat|infinite|unlimited|"
+    r"free (?:premium|iap|in-?app)|lifetime|jailbreak|bypass|"
+    r"plus|ultimate|rebirth|rebron|reborn|olymp|nebula|cercube|uyou)\b|\+\+",
+    re.I,
+)
+
+
+def tag_flags(hacked, kamo, is_live, name, brief):
+    """Ordered tags HACK|LIVE|KAMO|NOADS|MOD next to the real app name."""
+    flags = []
+    if hacked:
+        flags.append("HACK")
+    if is_live:
+        flags.append("LIVE")
+    if kamo:
+        flags.append("KAMO")
+    blob = f"{name} {brief}"
+    if NOADS_RE.search(blob):
+        flags.append("NOADS")
+    if MOD_RE.search(blob):
+        flags.append("MOD")
+    return flags
+
+
+def name_with_flags(a):
+    """Real name + ' HACK|LIVE|KAMO|NOADS|MOD' tags (only the ones that apply)."""
+    flags = tag_flags(a["hacked"], a["kamo"], a.get("status") == "live",
+                      a.get("name") or "", a.get("brief") or "")
+    if not flags:
+        return a.get("name") or ""
+    return f"{a['name']} {'|'.join(flags)}"
 
 
 def normalize(a, src):
@@ -297,14 +338,11 @@ def main():
         "apps": [],
     }
     for a in ordered_live:
-        name = a["name"] or a["bundleIdentifier"]
+        real_name = a["name"] or a["bundleIdentifier"]
         brief = (a.get("brief") or "").strip()
-        tags = []
-        if a["kamo"]:
-            tags.append("Kamo Hacks")
-        tags.append("live · verified")
-        subtitle = " ".join([brief] if brief else [])
-        subtitle = (subtitle + "  |  " + " · ".join(tags)).strip()
+        flags = tag_flags(a["hacked"], a["kamo"], True, real_name, brief)
+        name = f"{real_name} {'|'.join(flags)}" if flags else real_name
+        subtitle = " · ".join([brief] if brief else [])
         source["apps"].append({
             "name": name,
             "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
@@ -340,10 +378,12 @@ def main():
             "kamo": sum(1 for a in allapps if a["kamo"]),
         },
         "apps": [
-            {**{k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
-                                  "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
-             "display_bid": a.get("display_bid") or a["bundleIdentifier"],
-             "brief": a.get("brief") or ""}
+            {
+                **{k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
+                                     "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+                "display_name": name_with_flags(a),
+                "display_bid": a.get("display_bid") or a["bundleIdentifier"],
+                "brief": a.get("brief") or ""}
             for a in data_apps
         ],
     }

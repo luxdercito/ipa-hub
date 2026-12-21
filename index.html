@@ -31,10 +31,11 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .b.dead{color:var(--bad);border-color:var(--bad)}
 .b.kamo{color:var(--warn);border-color:var(--warn)}
 .b.hack{color:var(--acc);border-color:var(--acc)}
-.hero{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
-.hero-num{background:linear-gradient(135deg,#16233c,#10151f);border:1px solid #273047;border-radius:12px;padding:10px 18px;min-width:132px;text-align:center}
-.hero-num b{font-size:24px;color:var(--acc);display:block;line-height:1.25}
-.hero-num span{color:var(--mut);font-size:11px}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.hero-num{background:linear-gradient(135deg,#16233c,#10151f);border:1px solid #273047;border-radius:12px;padding:10px 8px;text-align:center;min-width:0}
+.hero-num b{font-size:clamp(16px,3vw,24px);color:var(--acc);display:block;line-height:1.25}
+.hero-num span{color:var(--mut);font-size:clamp(9px,1.5vw,11px)}
+@media(max-width:640px){.hero{grid-template-columns:repeat(2,1fr);gap:8px}.hero-num{padding:8px 6px}}
 .act{display:flex;gap:6px;flex:none}
 .act a{display:inline-block;text-decoration:none}
 .dl{background:var(--acc);color:#fff!important;padding:8px 14px;border-radius:8px}
@@ -86,7 +87,7 @@ function load(){
 }
 function match(a){
   if(q){
-    const s=(a.name+' '+a.bundleIdentifier+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
+    const s=((a.display_name||a.name)+' '+a.name+' '+(a.brief||'')+' '+a.bundleIdentifier+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
     if(!s.includes(q)) return false;
   }
   if(filter==='live' && a.status!=='live') return false;
@@ -106,8 +107,9 @@ function row(a){
   const dl=a.ipa_url?`<a class="dl" href="${a.ipa_url}" target="_blank" rel="noopener">Descargar</a>`:'';
   const pg=a.page_url?`<a class="pg" href="${a.page_url}" target="_blank" rel="noopener">Página</a>`:'';
   const br=a.brief?`<div class="sub brief">${a.brief}</div>`:'';
+  const nm=a.display_name||a.name||a.bundleIdentifier;
   el.innerHTML=icon+
-    `<div class="info"><div class="name">${a.name||a.bundleIdentifier}</div>`+
+    `<div class="info"><div class="name">${nm}</div>`+
     `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${size}</div>`+br+
     `<div class="badges">${badges}</div></div>`+
     `<div class="act">${dl}${pg}</div>`;
