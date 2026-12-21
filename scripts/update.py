@@ -5,6 +5,7 @@ verify download URLs, and regenerate source.json (AltStore v2) + web/data.json.
 Run: python3 scripts/update.py [--skip-verify]
 """
 import json
+import hashlib
 import re
 import sys
 import time
@@ -323,6 +324,57 @@ def head_check(url, timeout=30, retries=2):
     return 0, 0
 
 
+def _first_bytes_hash(url, n=256):
+    """Calculate a quick hash of the first N bytes of a URL response.
+    Returns hex string or None if cannot read."""
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = resp.read(n)
+            return hashlib.sha256(data).hexdigest()[:16]
+    except Exception:
+        return None
+
+def _quick_dedup(entries):
+    """Deduplicate entries by bundleIdentifier first, then by first-bytes hash.
+    Much faster than downloading/verifying all apps.
+    """
+    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
+    by_bid = {}
+    for e in entries:
+        bid = e.get("bundleIdentifier") or ""
+        by_bid.setdefault(bid, []).append(e)
+
+    # Phase 2: Within each bundleIdentifier group, try first-bytes hash
+    # to eliminate exact duplicates (same IPA file under different names)
+    deduped = []
+    for bid, group in by_bid.items():
+        if len(group) == 1:
+            deduped.append(group[0])
+            continue
+
+        seen_hashes = {}
+        for e in group:
+            fbh = e.get("_first_bytes_hash")  # already computed?
+            if fbh is None and e.get("ipa_url"):
+                fbh = _first_bytes_hash(e["ipa_url"], 256)
+                e["_first_bytes_hash"] = fbh
+
+            if fbh is None:
+                # No URL available — keep all
+                deduped.extend(group)
+                break
+
+            if fbh not in seen_hashes:
+                seen_hashes[fbh] = e
+            # else: exact duplicate by first bytes — skip
+
+        else:
+            # Only executed if the loop didn't break (all had URLs)
+            deduped.extend(seen_hashes.values())
+
+    return deduped
+
 def main():
     skip_verify = "--skip-verify" in sys.argv
 
@@ -343,9 +395,17 @@ def main():
             else:
                 print(f"optional feed {src} unavailable: {msg}")
 
-    # 2) dedupe: same feed-name+bundleid = same app; DIFFERENT names with the
-    #    same bundle id are distinct variants (e.g. "YouTube" vs "YouTubeOLED")
-    #    and must all be kept — names are preserved verbatim.
+    # 2) quick dedupe: remove exact duplicates by bundleIdentifier + first-bytes hash
+    # This is much faster than the name-based dedup below because it uses
+    # SHA-256 of the first 256 bytes of each IPA (no need to download full file).
+    print("quick dedup: grouping by bundleIdentifier + first-bytes hash...")
+    t0 = time.time()
+    entries = _quick_dedup(entries)
+    print(f"quick dedup done in {time.time() - t0:.1f}s, {len(entries)} entries after")
+
+    # 3) more nuanced dedupe: same feed-name+bundleid = same app; different names
+    # with the same bundle id are distinct variants and must all be kept — names
+    # are preserved verbatim.
     merged = {}
     for e in entries:
         key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
@@ -412,7 +472,7 @@ def main():
         "name": "iosboom + Kamo — Verified Downloadable IPAs",
         "identifier": "com.luxder.iosboom-verified",
         "apiVersion": "v2",
-        "subtitle": f"{len(live)} modded iOS apps with verified direct download links (auto-updated daily)",
+        "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
         "apps": [],
     }
     for a in ordered_live:

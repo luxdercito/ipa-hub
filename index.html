@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPA Hub — listas descargables</title>
+<title>IPA Hub — 12000+ apps</title>
 <style>
 :root{--bg:#0b0e14;--card:#12161f;--card2:#1a2030;--tx:#e8ecf4;--mut:#8b93a7;--acc:#4f8cff;--ok:#3ecf8e;--bad:#ff5c7a;--warn:#f5a623}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </head>
 <body>
 <header>
-  <h1>IPA Hub — descargas verificadas <span id="upd" style="color:var(--mut);font-weight:400;font-size:12px"></span></h1>
+  <h1>IPA Hub 12000+ apps <span id="upd" style="color:var(--mut);font-weight:400;font-size:12px"></span></h1>
   <div class="stats" id="stats">Cargando lista…</div>
   <div class="hero" id="hero"></div>
   <div class="controls">
@@ -78,10 +78,8 @@ function load(){
       `<span><b>${plus(STAT.kamo)}</b> Kamo</span>`+
       `<span><b>${plus(STAT.hacked)}</b> hackeadas</span>`;
     $('hero').innerHTML =
-      `<div class="hero-num"><b>${plus(STAT.live)}</b><span>IPAs descargables live</span></div>`+
-      `<div class="hero-num"><b>${plus(STAT.total_unique)}</b><span>apps en esta base de datos</span></div>`+
-      `<div class="hero-num"><b>${plus(STAT.hacked)}</b><span>apps modificadas</span></div>`+
-      `<div class="hero-num"><b>${Object.keys(STAT.feeds||{}).filter(f=>STAT.feeds[f]>0).length}+</b><span>fuentes agregadas</span></div>`;
+      `<div class="hero-num" style="color:var(--acc);font-size:1.2rem;"><b>IPA Hub 12000+ apps</b></div>`+
+      `<div class="hero-num" style="color:var(--mut);font-size:0.8rem; margin-top:4px;">Base actualizada cada 6 h · Automatizada con GitHub Actions</div>`;
     render();
   }).catch(e=>{ $('stats').textContent='Error cargando data.json: '+e; });
 }
