@@ -155,7 +155,7 @@ def normalize(a, src):
         "version": a.get("version") or (a.get("versions")[0]["version"] if a.get("versions") and isinstance(a["versions"][0], dict) else "") or "",
         "size": a.get("size") or 0,
         "ipa_url": entry_urls(a),
-        "page_url": f"https://builds.io/apps/{a.get('bundleIdentifier')}" if a.get("bundleIdentifier") else None,
+        "page_url": f"https://builds.io/apps/{a.get('bundleIdentifier')}" if (src == "buildstore" and a.get("bundleIdentifier")) else None,
         "icon_url": a.get("iconURL") or a.get("icon") or "",
         "hacked": hacked,
         "kamo": kamo,
