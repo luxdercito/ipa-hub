@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Update IPA Hub source.json: load feeds, verify download URLs, and regenerate source.json (AltStore v2) + web/data.json.
+"""Refresh the IPA list: download iosboom feeds + Kamo direct feeds, dedupe,
+verify download URLs, and regenerate source.json (AltStore v2) + web/data.json.
+
 Run: python3 scripts/update.py [--skip-verify]
 """
 import json
 import hashlib
+import os
 import re
 import sys
 import time
@@ -12,23 +15,16 @@ import urllib.request
 import concurrent.futures
 from datetime import datetime, timezone
 
-# Concurrency settings
-MAX_WORKERS = 20  # parallel HTTP requests
+CACHE_DIR = ".url_cache"
 HEAD_TIMEOUT = 15  # seconds per HEAD request
-CACHE_DIR = ".url_cache"  # disk cache for HEAD responses
-
-UA = {
-    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
-}
+MAX_WORKERS = 20
 
 
 def _ensure_cache():
-    import os
     os.makedirs(CACHE_DIR, exist_ok=True)
 
 
 def _cache_path(url):
-    import os
     h = hashlib.sha256(url.encode()).hexdigest()[:16]
     return os.path.join(CACHE_DIR, h + ".json")
 
@@ -66,86 +62,160 @@ def _head_bytes_quick(url, n=256):
     except Exception:
         return None
 
+UA = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15"}
 
-def _quick_dedup(entries):
-    """Deduplicate entries by bundleIdentifier first, then by first-bytes hash.
-    Much faster than downloading/verifying all apps.
-    """
-    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
-    by_bid = {}
-    for e in entries:
-        bid = e.get("bundleIdentifier") or ""
-        by_bid.setdefault(bid, []).append(e)
+# (name, url, kind) — kind "dict.apps" or "dict.categories"
+FEEDS = [
+    # required (iosboom default feeds)
+    ("ipaomtk", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/ipaomtk.json", "dict.apps", True),
+    ("buildstore", "https://raw.githubusercontent.com/drphe/KhoIPA/refs/heads/main/upload/repo.buildstore.json", "dict.apps", True),
+    ("apptesters", "https://repository.apptesters.org/apps.json", "dict.apps", True),
+    ("nabzclan", "https://appstore.nabzclan.vip/repos/scarlet.php", "dict.categories", True),
+    # cypwn — big modded-IPA library, all entries carry direct URLs
+    ("cypwn", "https://ipa.cypwn.xyz/cypwn.json", "dict.apps", True),
+    # external IPA libraries (LiveContainer "Sources") — optional, deduped by bundle id
+    ("wuxu", "https://wuxu1.github.io/wuxu-complete-plus.json", "dict.apps", False),
+    ("swaggy", "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json", "dict.apps", False),
+    ("quantum", "https://quarksources.github.io/dist/quantumsource.min.json", "dict.apps", False),
+    ("quantum2", "https://quarksources.github.io/dist/quantumsource%2B%2B.min.json", "dict.apps", False),
+    ("sidestore", "https://community-apps.sidestore.io/sidecommunity.json", "dict.apps", False),
+    # optional: Kamo direct-link feeds (flekstore / fastsign / unkeyapp URLs)
+    ("lite", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.lite.json", "dict.apps", False),
+    ("flekstore", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.flekstore.json", "dict.apps", False),
+    ("unkeyapp", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.unkeyapp.json", "dict.apps", False),
+    # optional: more large / modded-IPA libraries
+    ("wuxu2", "https://wuxu1.github.io/wuxu-complete.json", "dict.apps", False),
+    ("dvntm0", "https://raw.githubusercontent.com/dvntm0/AltStore/refs/heads/main/repo.json", "dict.apps", False),
+    ("driftywinds", "https://driftywinds.github.io/AltStore/apps.json", "dict.apps", False),
+    ("spotc", "https://spotc-repo.yodaluca.dev/AltStore%20Repo.json", "dict.apps", False),
+    ("livecont", "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/apps_nightly.json", "dict.apps", False),
+    ("stikdebug", "https://stikdebug.xyz/index.json", "dict.apps", False),
+    ("utm", "https://alt.getutm.app", "dict.apps", False),
+    ("provenance", "https://provenance-emu.com/apps.json", "dict.apps", False),
+    # optional: YouProEXTRA / RipeStore / AltStore-Complete + retried mirrors
+    ("youproextra", "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json", "dict.apps", False),
+    ("ripestore", "https://github.com/RipeStore/repos/raw/refs/heads/main/RipeStore.json", "dict.apps", False),
+    ("altcomplete", "https://raw.githubusercontent.com/QuarkSources/quarksources.github.io/main/altstore-complete.json", "dict.apps", False),
+    # optional: mega-aggregators (each merges dozens of public sources)
+    ("accretion", "https://getaccretion.github.io/source.json", "dict.apps", False),
+    ("rg_merged", "https://raw.githubusercontent.com/R0GUEEE/sidestore-sources/main/sources/merged.json", "dict.apps", False),
+    # optional: official / tool & emulator sources
+    ("omni", "https://raw.githubusercontent.com/Omni-Development/The-Omni-Repository/refs/heads/main/app-repo.json", "dict.apps", False),
+    ("kb01111", "https://kb01111.github.io/Sideload-Sources/source.json", "dict.apps", False),
+    ("burrito", "https://burritosoftware.github.io/altstore/channels/burritosource.json", "dict.apps", False),
+    ("ish", "https://ish.app/altstore.json", "dict.apps", False),
+    ("oatmeal", "https://altstore.oatmealdome.me", "dict.apps", False),
+    ("manic", "https://apps.manicemu.site/altstore", "dict.apps", False),
+    ("flycast", "https://github.com/chachillie/Flycast-iOS/raw/refs/heads/main/flycast-ios.json", "dict.apps", False),
+    ("odyssey", "https://theodyssey.dev/altstore/odysseysource.json", "dict.apps", False),
+    ("geode", "https://ios-repo.geode-sdk.org/altsource/main.json", "dict.apps", False),
+    ("crystall1ne", "https://alt.crystall1ne.dev", "dict.apps", False),
+    ("retrosekai", "https://repo.untitledcharts.com", "dict.apps", False),
+    ("pokemmo", "https://pokemmo.eu/altstore/", "dict.apps", False),
+    ("mona", "https://raw.githubusercontent.com/delia-cheminot/mona-hrt/refs/heads/main/ios_source.json", "dict.apps", False),
+    # optional (dead today, but retried every run)
+    ("zxcvbn", "https://aio.zxcvbn.fyi/r/repo.altstore.json", "dict.apps", False),
+    ("swaggy_mirror", "https://swaggy.grr.ovh/repo.json", "dict.apps", False),
+    ("ethmods", "https://repo.ethsign.fyi", "dict.apps", False),
+    ("foxster", "https://therealfoxster.github.io/altsource-v1/", "dict.apps", False),
+    ("ucerts", "https://repo.ucerts.io/apps.json", "dict.apps", False),
+    ("minoa", "https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json", "dict.apps", False),
+    ("melonnex", "https://git.ryujinx.app/melonx/emu/-/raw/XC-ios-ht/source.json", "dict.apps", False),
+    ("ignited", "https://altstore.ignitedemulator.com/", "dict.apps", False),
+    ("yattee", "https://repos.yattee.stream/alt/apps.json", "dict.apps", False),
+    ("9ani", "https://9ani.app/api/altstore", "dict.apps", False),
+    ("countdown", "https://neoarz.github.io/Countdown-App/Countdown.json", "dict.apps", False),
+]
+NABZCLAN_CATEGORIES = ["Tweaked", "Utilities", "Games", "Newly Added"]
 
-    # Phase 2: Within each bundleIdentifier group, try first-bytes hash
-    # to eliminate exact duplicates (same IPA file under different names)
-    deduped = []
-    for bid, group in by_bid.items():
-        if len(group) == 1:
-            deduped.append(group[0])
-            continue
-
-        seen_hashes = {}
-        for e in group:
-            fbh = e.get("_first_bytes_hash")
-            if fbh is None:
-                fbh = _head_bytes_quick(e.get("ipa_url"), 256)
-                e["_first_bytes_hash"] = fbh
-
-            if fbh is None:
-                # No URL available — keep all
-                deduped.extend(group)
-                break
-
-            if fbh not in seen_hashes:
-                seen_hashes[fbh] = e
-            # else: exact duplicate by first bytes — skip
-
-        else:
-            # Only executed if the loop didn't break (all had URLs)
-            deduped.extend(seen_hashes.values())
-
-    return deduped
-
-
-def fetch_all_heads(urls):
-    """Parallel HEAD requests for many URLs. Returns dict url -> first_bytes_hash."""
-    _ensure_cache()
-    results = {}
-
-    def _fetch_one(url):
-        return url, _head_bytes_quick(url)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(_fetch_one, url): url for url in urls if url}
-        for future in concurrent.futures.as_completed(futures):
-            url, h = future.result()
-            if h is not None:
-                results[url] = h
-
-    return results
+# Pinned apps: always shown first in source.json. Edit pinned.json to override
+# the names (exact app names from the live set; missing names are skipped).
+# Names must match an app name present in the live set, otherwise they are skipped.
+PINNED_DEFAULT = [
+    "GTA V Port", "Geometry Dash", "Hill Climb 2", "Standoff 2", "9Kings",
+    "InShot", "Car Parking Hack", "Pokemon Cafe Hack", "Royal Match Hack",
+    "Candy Crush Saga", "Clash of Clan", "Subway Surfers City", "Trophy Hunter",
+    "DUST: Dirt ATV Offroad Racing", "Gridpunk", "Battleheart 2", "Messenger",
+    "Superstore Story 3D", "Rising Racer", "Loon - KamoHack", "Township Hack",
+]
 
 
 def load_pinned():
-    """Load pinned apps from pinned.json."""
     try:
         with open("pinned.json") as f:
-            data = f.read().strip()
-        if data.startswith("[") and data.endswith("]"):
-            return [x.strip().strip('"').strip("'") for x in data[1:-1].split(",") if x.strip()]
-    except Exception:
-        pass
-    # Defaults
-    return ["InShot", "Messenger", "Loon - KamoHack"]
+            names = json.load(f)
+            if isinstance(names, list) and all(isinstance(x, str) for x in names):
+                return names
+            print("pinned.json is not a list of names; using defaults")
+    except FileNotFoundError:
+        return PINNED_DEFAULT
+    except Exception as e:
+        print(f"pinned.json invalid ({e}); using defaults")
+    return PINNED_DEFAULT
+
+
+# Featured groups: shown right after the pinned tops, newest version of each
+# app on top. Edit groups.json to override; group order = dict key order.
+GROUPS_DEFAULT = {
+    "social": ["facebook", "instagram", "tiktok", "messenger", "whatsapp", "snapchat",
+               "discord", "telegram", "twitter", "reddit", "threads", "pinterest",
+               "signal secure", "weibo", "微博"],
+    "music": ["spotify", "soundcloud", "youtube music", "metrolist", "tidal",
+              "deezer", "amazon music"],
+}
 
 
 def load_groups():
-    """Load featured groups configuration."""
     try:
         with open("groups.json") as f:
-            return json.load(f)
-    except Exception:
-        return {}
+            data = json.load(f)
+        ok = (isinstance(data, dict)
+              and all(isinstance(v, list) and all(isinstance(k, str) for k in v)
+                      for v in data.values()))
+        if ok:
+            return data
+        print("groups.json is not a dict of keyword lists; using defaults")
+    except FileNotFoundError:
+        return GROUPS_DEFAULT
+    except Exception as e:
+        print(f"groups.json invalid ({e}); using defaults")
+    return GROUPS_DEFAULT
+
+
+def _ver_parts(v):
+    m = re.search(r"(\d+(?:\.\d+)*)", str(v or ""))
+    parts = [int(x) for x in m.group(1).split(".")] if m else [0]
+    while len(parts) < 4:
+        parts.append(0)
+    return tuple(parts[:4])
+
+
+def _ver_key(a):
+    return _ver_parts(a.get("version"))
+
+
+def _app_family(a):
+    """App family = name without numbers: 'Tiktok 48.2.0 LRD Moe' -> 'tiktok lrd moe'.
+    Lets us show only the newest release of each app inside a featured group."""
+    nm = (a.get("name") or "").lower()
+    nm = re.sub(r"\d+(?:\.\d+)*", "", nm)
+    nm = re.sub(r"\b\d+\b", "", nm)
+    return re.sub(r"\s+", " ", nm).strip()
+
+
+def group_family(a, keywords):
+    """Group keyword this app belongs to (matched in name or bundle id).
+    A keyword prefixed with "src:" matches the app's source feeds instead
+    (e.g. "src:wuxu" = apps that come from the wuxu feed)."""
+    blob = f"{a.get('name') or ''} {a.get('bundleIdentifier') or ''}".lower()
+    for kw in keywords:
+        kw = str(kw).lower()
+        if kw.startswith("src:"):
+            if kw[4:] in (a.get("src") or ""):
+                return kw
+        elif kw in blob:
+            return kw
+    return None
 
 
 def order_source(live, pinned_names, groups):
@@ -167,6 +237,8 @@ def order_source(live, pinned_names, groups):
     groups_out = []
     placed_fams = set()
     for gname, keywords in groups.items():
+        # newest release wins within each app family; one entry per family.
+        # A family claimed by an earlier group never repeats in a later one.
         best = {}
         for a in live:
             if a["bundleIdentifier"] in placed_ids:
@@ -192,76 +264,208 @@ def order_source(live, pinned_names, groups):
     return pinned + groups_out + rest, missing
 
 
-# --- symbols & helpers (unchanged from original) ---
+HACK_RE = re.compile(
+    r"\b(crack(?:ed)?|modded?|mod menu|hack(?:ed|s)?|tweak(?:ed|s)?|unlock(?:ed)?|"
+    r"disable(?:d)?|no ?ads?|adblock|ad ?free|adfree|subscription unlocked|free premium|vip|"
+    r"god ?mode|auto ?win|cheat|infinite|unlimited|lifetime|jailbreak|"
+    r"free i?n-?app purchases|bypass)\b",
+    re.I,
+)
 
-def _ver_parts(v):
-    parts = v.split(".")
-    out = []
-    for p in parts:
+
+def fetch_json(url, timeout=60, attempts=4):
+    last = None
+    for i in range(attempts):
         try:
-            out.append(int(p))
-        except ValueError:
-            out.append(0)
-    while len(out) < 3:
-        out.append(0)
-    return tuple(out)
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    # fallback: curl (different TLS fingerprint, gets past some Cloudflare 520s)
+    try:
+        import subprocess
+        out = subprocess.check_output(["curl", "-sL", "--max-time", str(timeout), "-A", UA["User-Agent"], url])
+        return json.loads(out)
+    except Exception as e:
+        raise RuntimeError(f"{url}: urllib -> {last}; curl -> {e}")
 
 
-def _ver_key(a):
-    return _ver_parts(a.get("version", "0"))
+def load_feed(url, kind, timeout=60):
+    data = fetch_json(url, timeout)
+    if kind == "dict.categories":
+        apps = []
+        for cat in NABZCLAN_CATEGORIES:
+            for a in data.get(cat, []):
+                a.setdefault("category", cat)
+                apps.append(a)
+        return apps
+    return data.get("apps", data) if isinstance(data, dict) else data
 
 
-def group_family(a, keywords):
-    """Check if app matches group keywords; return family name or None."""
-    name = (a.get("name") or "").lower()
-    bid = (a.get("bundleIdentifier") or "").lower()
-    for kw in keywords:
-        if kw.lower() in name or kw.lower() in bid:
-            return kw
+def fetch_all_heads(urls):
+    _ensure_cache()
+    results = {}
+
+    def _fetch_one(url):
+        return url, _head_bytes_quick(url)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(_fetch_one, url): url for url in urls if url}
+        for future in concurrent.futures.as_completed(futures):
+            url, h = future.result()
+            if h is not None:
+                results[url] = h
+
+    return results
+
+
+def entry_urls(a):
+    cands = [a.get("downloadURL") or a.get("down") or ""]
+    cands += [v.get("downloadURL") or "" for v in (a.get("versions") or []) if isinstance(v, dict)]
+    for c in cands:
+        if isinstance(c, str) and c.startswith("http"):
+            return c
     return None
 
 
+def brief_of(a):
+    """Description kept VERBATIM as it comes from the source page.
+    No rephrasing, no truncation, no markdown stripping."""
+    return (a.get("localizedDescription") or a.get("description") or a.get("subtitle") or "").strip()
+
+
+
+def status_emojis(a):
+    """Status emojis: ⚙️ = modified/hacked app, 🟢 = live (URL verified 200)."""
+    out = []
+    if a.get("hacked"):
+        out.append("⚙️")
+    if a.get("status") == "live":
+        out.append("🟢")
+    return "".join(out)
+
+
+def name_with_flags(a):
+    """Real name + status emojis (⚙️ hackeada, 🟢 live)."""
+    emo = status_emojis(a)
+    return f"{a.get('name') or ''} {emo}" if emo else (a.get("name") or "")
+
+
 def normalize(a, src):
-    """Normalize/clean an app entry from a feed."""
-    if not isinstance(a, dict):
-        return a
-    o = {}
-    o["name"] = a.get("name", "")
-    o["subtitle"] = a.get("subtitle", "")
-    o["iconURL"] = a.get("iconURL", "")
-    o["bundleIdentifier"] = a.get("bundleIdentifier", "")
-    o["type"] = a.get("type", 2)
-    ver = a.get("version") or "0.0.0"
-    o["versions"] = [
-        {
-            "version": ver,
-            "date": a.get("date", ""),
-            "size": a.get("size", 0),
-            "localizedDescription": a.get("localizedDescription", ""),
-            "downloadURL": a.get("downloadURL", ""),
-        }
-    ]
-    return o
+    name = (a.get("name") or "").strip()
+    bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(r"[^a-z0-9.]", " ", name.lower()).strip()
+    blob = " ".join(str(x) for x in [name, a.get("developerName") or "", a.get("localizedDescription") or "", a.get("description") or "", a.get("category") or ""])
+    hacked = bool(HACK_RE.search(blob)) or (src == "nabzclan" and a.get("category") == "Tweaked")
+    kamo = "kamo" in blob
+    return {
+        "name": name,
+        "bundleIdentifier": bid or name.lower().replace(" ", "-"),
+        "developer": a.get("developerName") or "",
+        "version": a.get("version") or (a.get("versions")[0]["version"] if a.get("versions") and isinstance(a["versions"][0], dict) else "") or "",
+        "size": a.get("size") or 0,
+        "ipa_url": entry_urls(a),
+        "page_url": f"https://builds.io/apps/{a.get('bundleIdentifier')}" if (src == "buildstore" and a.get("bundleIdentifier")) else None,
+        "icon_url": a.get("iconURL") or a.get("icon") or "",
+        "brief": brief_of(a),
+        "hacked": hacked,
+        "kamo": kamo,
+        "src": src,
+    }
 
 
-# --- main ---
+def head_check(url, timeout=30, retries=2):
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return 200, int(r.headers.get("Content-Length") or 0)
+        except urllib.error.HTTPError as e:
+            return e.code, 0
+        except Exception:
+            if attempt < retries - 1:
+                time.sleep(1.5 * (attempt + 1))
+    return 0, 0
+
+
+def _first_bytes_hash(url, n=256):
+    """Calculate a quick hash of the first N bytes of a URL response.
+    Returns hex string or None if cannot read."""
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = resp.read(n)
+            return hashlib.sha256(data).hexdigest()[:16]
+    except Exception:
+        return None
+
+def _quick_dedup(entries):
+    """Deduplicate entries by bundleIdentifier first, then by first-bytes hash.
+    Much faster than downloading/verifying all apps.
+    """
+    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
+    by_bid = {}
+    for e in entries:
+        bid = e.get("bundleIdentifier") or ""
+        by_bid.setdefault(bid, []).append(e)
+
+    # Phase 2: Within each bundleIdentifier group, try first-bytes hash
+    # to eliminate exact duplicates (same IPA file under different names)
+    deduped = []
+    for bid, group in by_bid.items():
+        if len(group) == 1:
+            deduped.append(group[0])
+            continue
+
+        seen_hashes = {}
+        for e in group:
+            fbh = e.get("_first_bytes_hash")  # already computed?
+            if fbh is None and e.get("ipa_url"):
+                fbh = _first_bytes_hash(e["ipa_url"], 256)
+                e["_first_bytes_hash"] = fbh
+
+            if fbh is None:
+                # No URL available — keep all
+                deduped.extend(group)
+                break
+
+            if fbh not in seen_hashes:
+                seen_hashes[fbh] = e
+            # else: exact duplicate by first bytes — skip
+
+        else:
+            # Only executed if the loop didn't break (all had URLs)
+            deduped.extend(seen_hashes.values())
+
+    return deduped
 
 def main():
     skip_verify = "--skip-verify" in sys.argv
 
-    # 1) load all feeds
-    # (simplified — in production this loads from configured feed URLs)
-    # For this demo, load from local source.json if it exists, else minimal setup
-    try:
-        with open("source.json") as f:
-            live = json.load(f).get("apps", [])
-    except FileNotFoundError:
-        live = []
+    # 1) download feeds
+    entries = []
+    feed_stats = {}
+    for src, url, kind, required in FEEDS:
+        try:
+            apps = load_feed(url, kind)
+            feed_stats[src] = len(apps)
+            entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
+            print(f"feed {src}: {len(apps)} apps")
+        except Exception as e:
+            feed_stats[src] = 0
+            msg = str(e).splitlines()[0][:120]
+            if required:
+                print(f"WARNING: required feed {src} failed: {msg}")
+            else:
+                print(f"optional feed {src} unavailable: {msg}")
 
     # 2) quick dedupe: remove exact duplicates by bundleIdentifier + first-bytes hash
+    # This is much faster than the name-based dedup below because it uses
+    # SHA-256 of the first 256 bytes of each IPA (no need to download full file).
     print("quick dedup: grouping by bundleIdentifier + first-bytes hash...")
     t0 = time.time()
-    entries = _quick_dedup(live)
+    entries = _quick_dedup(entries)
     print(f"quick dedup done in {time.time() - t0:.1f}s, {len(entries)} entries after")
 
     # 3) more nuanced dedupe: same feed-name+bundleid = same app; different names
@@ -270,49 +474,128 @@ def main():
     merged = {}
     for e in entries:
         key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
-        if key not in merged:
+        m = merged.get(key)
+        if m is None:
+            m = e
             merged[key] = e
+            continue
+        if not m["ipa_url"] and e["ipa_url"]:
+            m["ipa_url"], m["src"] = e["ipa_url"], e["src"]
+        m["size"] = max(m["size"] or 0, e["size"] or 0)
+        m["version"] = m["version"] or e["version"]
+        m["hacked"] = m["hacked"] or e["hacked"]
+        m["kamo"] = m["kamo"] or e["kamo"]
+        m["developer"] = m["developer"] or e["developer"]
+        m["icon_url"] = m["icon_url"] or e["icon_url"]
+        m["page_url"] = m["page_url"] or e["page_url"]
+        m["brief"] = m.get("brief") or e.get("brief") or ""
+        if e["src"] not in m["src"]:
+            m["src"] += "+" + e["src"]
 
-    live = list(merged.values())
+    allapps = sorted(merged.values(), key=lambda x: (x["name"] or "").lower())
 
-    # 4) fetch HEAD hashes in parallel for all IPA URLs
-    urls = [e.get("ipa_url") or e.get("downloadURL") for e in live if e.get("ipa_url") or e.get("downloadURL")]
-    print(f"fetching HEAD hashes for {len(urls)} URLs (parallel, {MAX_WORKERS} workers)...")
-    t0 = time.time()
-    hash_map = fetch_all_heads(urls)
-    print(f"HEAD hashes done in {time.time() - t0:.1f}s, {len(hash_map)} cached/verified")
+    # Several versions/variants of the same app keep the ORIGINAL
+    # bundleIdentifier (no numeric suffixes): dedupe is by bid+name, so
+    # "YouTube" and "YouTubeOLED" that share com.google.ios.youtube are
+    # both listed with that same id.
+    for a in allapps:
+        a["display_bid"] = a["bundleIdentifier"]
+    for a in allapps:
+        a.setdefault("status", "no_url" if not a["ipa_url"] else "unverified")
+        a.setdefault("checked_size", 0)
+    with_url = [a for a in allapps if a["ipa_url"]]
+    print(f"total unique: {len(allapps)} | with direct URL: {len(with_url)}")
 
-    # 5) assign hashes back to entries
-    for e in live:
-        url = e.get("ipa_url") or e.get("downloadURL")
-        if url and url in hash_map:
-            e["_first_bytes_hash"] = hash_map[url]
+    # 3) verify URLs in parallel
+    verified_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if skip_verify:
+        for a in with_url:
+            a["status"], a["checked_size"] = "unverified", 0
+    else:
+        def check(a):
+            st, size = head_check(a["ipa_url"])
+            a["status"] = "live" if st == 200 else ("dead" if st else "unverified")
+            a["checked_size"] = size
+        print(f"verifying {len(with_url)} URLs (64 workers)...")
+        t0 = time.time()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
+            for i, r in enumerate(ex.map(check, with_url), 1):
+                if i % 500 == 0:
+                    print(f"  {i}/{len(with_url)}", flush=True)
+        print(f"done in {time.time() - t0:.0f}s")
 
-    # 6) order: pinned, groups, rest
-    pinned_names = load_pinned()
-    groups = load_groups()
-    ordered, missing = order_source(live, pinned_names, groups)
-    if missing:
-        print("pinned names not found in live set (skipped):", missing)
+    live = [a for a in with_url if a["status"] == "live"]
+    dead = [a for a in with_url if a["status"] == "dead"]
+    print(f"live: {len(live)} | dead: {len(dead)} | unverified: {len(with_url) - len(live) - len(dead)}")
 
-    # 7) update subtitle
-    live_count = sum(1 for a in ordered for v in a.get("versions", []) if v.get("size"))
-
-    # Read current subtitle template
-    try:
-        with open("source.json") as f:
-            template = json.load(f)
-    except FileNotFoundError:
-        template = {"subtitle": f"IPA Hub — {live_count} modded iOS apps with verified direct download links"}
-
-    template["subtitle"] = f"IPA Hub — {live_count} modded iOS apps with verified direct download links"
-    template["apps"] = ordered
-
-    # 8) write output
+    # 4) source.json — AltStore v2, live apps only
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ordered_live, pinned_missing = order_source(live, load_pinned(), load_groups())
+    if pinned_missing:
+        print("pinned names not found in live set (skipped):", pinned_missing)
+    source = {
+        "name": "iosboom + Kamo — Verified Downloadable IPAs",
+        "identifier": "com.luxder.iosboom-verified",
+        "apiVersion": "v2",
+        "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
+        "apps": [],
+    }
+    for a in ordered_live:
+        a["status"] = "live"  # source.json only carries live apps
+        real_name = a["name"] or a["bundleIdentifier"]
+        brief = (a.get("brief") or "").strip()
+        emo = status_emojis(a)
+        name = f"{real_name} {emo}" if emo else real_name
+        subtitle = " · ".join([brief] if brief else [])
+        source["apps"].append({
+            "name": name,
+            "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
+            "iconURL": a["icon_url"],
+            "bundleIdentifier": a["display_bid"],
+            "type": 2,
+            "versions": [{
+                "version": a["version"] or "1.0",
+                "date": today,
+                "size": a["checked_size"] or a["size"] or 0,
+                "localizedDescription": brief,
+                "downloadURL": a["ipa_url"],
+            }],
+        })
     with open("source.json", "w") as f:
-        json.dump(template, f, indent=2)
+        json.dump(source, f, indent=1, ensure_ascii=False)
 
-    print(f"source.json written: {live_count} apps ({len(ordered)} unique entries)")
+    # 5) web/data.json — everything with a URL, status included.
+    # Live apps come first in the same order as source.json; the rest after.
+    live_ids = {a["display_bid"] for a in live}
+    nonlive = [a for a in allapps if a["display_bid"] not in live_ids
+               and (a.get("ipa_url") or a.get("page_url"))]
+    data_apps = ordered_live + nonlive
+    data = {
+        "updated_at": verified_at,
+        "stats": {
+            "feeds": feed_stats,
+            "total_unique": len(allapps),
+            "with_url": len(with_url),
+            "live": len(live),
+            "dead": len(dead),
+            "hacked": sum(1 for a in allapps if a["hacked"]),
+            "kamo": sum(1 for a in allapps if a["kamo"]),
+        },
+        "apps": [
+            {
+                **{k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
+                                     "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+                "display_name": name_with_flags(a),
+                "display_bid": a.get("display_bid") or a["bundleIdentifier"],
+                "brief": a.get("brief") or ""}
+            for a in data_apps
+        ],
+    }
+    with open("data.json", "w") as f:
+        json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
+
+    print(f"wrote source.json ({len(live)} apps) and data.json ({len(data['apps'])} apps)")
+    print(json.dumps(data["stats"], indent=1))
 
 
 if __name__ == "__main__":
