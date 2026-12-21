@@ -2,12 +2,12 @@
   "name": "IPA Hub",
   "identifier": "com.luxder.iosboom-dedup-hash",
   "apiVersion": "v2",
-  "subtitle": "11,296 modded iOS apps - Delta Executor official website first, games & social (auto-updated)",
+  "subtitle": "11,296 modded iOS apps - Delta Executor from delta.bz v2.750 first, games & social (auto-updated)",
   "apps": [
     {
       "name": "Delta Executor for Roblox \ud83d\udfe2",
       "subtitle": "[Official website](https://delta-executor.com/)\nExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-      "iconURL": "https://delta-executor.com/img/logo.png",
+      "iconURL": "https://delta.bz/img/logo.png",
       "bundleIdentifier": "com.jawad.deltaexrbxstudio",
       "type": 2,
       "versions": [
@@ -20,11 +20,11 @@
         }
       ],
       "_p": 1,
-      "src": "delta-executor.com",
-      "version": "2.733",
-      "downloadURL": "https://delta-executor.com/ios/",
-      "_source": "official-website",
-      "_version_date": "2026-08"
+      "src": "delta.bz",
+      "version": "2.750",
+      "downloadURL": "https://delta.bz/",
+      "_source": "delta.bz",
+      "_version_date": "2026-12"
     },
     {
       "name": "GTA: San Andreas Hack \u2699\ufe0f\ud83d\udfe2",
