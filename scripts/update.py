@@ -25,12 +25,16 @@ def _ensure_cache():
 
 
 def _cache_path(url):
+    if url is None:
+        return None
     h = hashlib.sha256(url.encode()).hexdigest()[:16]
     return os.path.join(CACHE_DIR, h + ".json")
 
 
 def _read_cache(url):
     _ensure_cache()
+    if url is None:
+        return None
     p = _cache_path(url)
     try:
         with open(p, "r") as f:
