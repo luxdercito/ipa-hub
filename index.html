@@ -24,6 +24,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .info{flex:1;min-width:0}
 .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub.brief{color:var(--mut);opacity:.85;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .badges{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
 .b{font-size:10px;padding:1px 6px;border-radius:6px;background:var(--card2);color:var(--mut);border:1px solid #273047}
 .b.live{color:var(--ok);border-color:var(--ok)}
@@ -104,9 +105,10 @@ function row(a){
     `<span class="b src">${(a.src||'')}</span>`;
   const dl=a.ipa_url?`<a class="dl" href="${a.ipa_url}" target="_blank" rel="noopener">Descargar</a>`:'';
   const pg=a.page_url?`<a class="pg" href="${a.page_url}" target="_blank" rel="noopener">Página</a>`:'';
+  const br=a.brief?`<div class="sub brief">${a.brief}</div>`:'';
   el.innerHTML=icon+
     `<div class="info"><div class="name">${a.name||a.bundleIdentifier}</div>`+
-    `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${size}</div>`+
+    `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${size}</div>`+br+
     `<div class="badges">${badges}</div></div>`+
     `<div class="act">${dl}${pg}</div>`;
   return el;

@@ -142,6 +142,26 @@ def entry_urls(a):
     return None
 
 
+def brief_of(a):
+    """One-line description of what the mod does (kept short for the UI/source)."""
+    raw = (a.get("localizedDescription") or a.get("description") or a.get("subtitle") or "").strip()
+    raw = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", raw)          # markdown links -> text
+    raw = re.sub(r"\s*\n\s*", " · ", raw)
+    raw = re.sub(r"\s+", " ", raw)
+    # drop "Download X ... IPA for iPhone — " style prefix, keep the features part
+    for sep in (" — ", " – ", " - "):
+        idx = raw.find(sep)
+        if 20 <= idx < 120:
+            raw = raw[idx + len(sep):]
+            break
+    raw = re.sub(r"^(download|install)\b[^.]{0,80}?\b(?:iphone|ipad|ios|device)\b[^.]{0,40}\.?\s*", "", raw, flags=re.I)
+    raw = re.sub(r"install (via|on|through|using) [^.;]{0,50}(,)?\s*(no pc needed|without a computer|no computer needed|no mac needed)", "", raw, flags=re.I)
+    raw = raw.strip(" ·|-.—–")
+    if len(raw) > 180:
+        raw = raw[:177].rsplit(" ", 1)[0] + "…"
+    return raw
+
+
 def normalize(a, src):
     name = (a.get("name") or "").strip()
     bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(r"[^a-z0-9.]", " ", name.lower()).strip()
@@ -157,6 +177,7 @@ def normalize(a, src):
         "ipa_url": entry_urls(a),
         "page_url": f"https://builds.io/apps/{a.get('bundleIdentifier')}" if (src == "buildstore" and a.get("bundleIdentifier")) else None,
         "icon_url": a.get("iconURL") or a.get("icon") or "",
+        "brief": brief_of(a),
         "hacked": hacked,
         "kamo": kamo,
         "src": src,
@@ -197,13 +218,16 @@ def main():
             else:
                 print(f"optional feed {src} unavailable: {msg}")
 
-    # 2) dedupe by bundleIdentifier (prefer entry with ipa_url, merge srcs)
+    # 2) dedupe: same feed-name+bundleid = same app; DIFFERENT names with the
+    #    same bundle id are distinct variants (e.g. "YouTube" vs "YouTubeOLED")
+    #    and must all be kept — names are preserved verbatim.
     merged = {}
     for e in entries:
-        bid = e["bundleIdentifier"]
-        m = merged.get(bid)
+        key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
+        m = merged.get(key)
         if m is None:
-            merged[bid] = e
+            m = e
+            merged[key] = e
             continue
         if not m["ipa_url"] and e["ipa_url"]:
             m["ipa_url"], m["src"] = e["ipa_url"], e["src"]
@@ -214,10 +238,24 @@ def main():
         m["developer"] = m["developer"] or e["developer"]
         m["icon_url"] = m["icon_url"] or e["icon_url"]
         m["page_url"] = m["page_url"] or e["page_url"]
+        m["brief"] = m.get("brief") or e.get("brief") or ""
         if e["src"] not in m["src"]:
             m["src"] += "+" + e["src"]
 
     allapps = sorted(merged.values(), key=lambda x: (x["name"] or "").lower())
+
+    # AltStore/LiveContainer requires unique display bundle ids: suffix
+    # variants that share a base id (.2, .3, ...) so every mod variant
+    # shows up as its own installable app in LiveContainer's list.
+    seen_bids = {}
+    for a in allapps:
+        base = a["bundleIdentifier"]
+        n = seen_bids.get(base, 0) + 1
+        seen_bids[base] = n
+        if n > 1:
+            a["display_bid"] = f"{base}.{n}"
+        else:
+            a["display_bid"] = base
     for a in allapps:
         a.setdefault("status", "no_url" if not a["ipa_url"] else "unverified")
         a.setdefault("checked_size", 0)
@@ -259,15 +297,25 @@ def main():
         "apps": [],
     }
     for a in ordered_live:
+        name = a["name"] or a["bundleIdentifier"]
+        brief = (a.get("brief") or "").strip()
+        tags = []
+        if a["kamo"]:
+            tags.append("Kamo Hacks")
+        tags.append("live · verified")
+        subtitle = " ".join([brief] if brief else [])
+        subtitle = (subtitle + "  |  " + " · ".join(tags)).strip()
         source["apps"].append({
-            "name": a["name"] or a["bundleIdentifier"],
+            "name": name,
+            "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
             "iconURL": a["icon_url"],
-            "bundleIdentifier": a["bundleIdentifier"],
+            "bundleIdentifier": a["display_bid"],
             "type": 2,
             "versions": [{
                 "version": a["version"] or "1.0",
                 "date": today,
                 "size": a["checked_size"] or a["size"] or 0,
+                "localizedDescription": brief,
                 "downloadURL": a["ipa_url"],
             }],
         })
@@ -276,8 +324,8 @@ def main():
 
     # 5) web/data.json — everything with a URL, status included.
     # Live apps come first in the same order as source.json; the rest after.
-    live_ids = {a["bundleIdentifier"] for a in live}
-    nonlive = [a for a in allapps if a["bundleIdentifier"] not in live_ids
+    live_ids = {a["display_bid"] for a in live}
+    nonlive = [a for a in allapps if a["display_bid"] not in live_ids
                and (a.get("ipa_url") or a.get("page_url"))]
     data_apps = ordered_live + nonlive
     data = {
@@ -292,8 +340,10 @@ def main():
             "kamo": sum(1 for a in allapps if a["kamo"]),
         },
         "apps": [
-            {k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
-                               "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")}
+            {**{k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
+                                  "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+             "display_bid": a.get("display_bid") or a["bundleIdentifier"],
+             "brief": a.get("brief") or ""}
             for a in data_apps
         ],
     }
