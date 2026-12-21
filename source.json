@@ -2,13 +2,13 @@
  "name": "iosboom + Kamo — Verified Downloadable IPAs",
  "identifier": "com.luxder.iosboom-verified",
  "apiVersion": "v2",
- "subtitle": "7901 modded iOS apps with verified direct download links (auto-updated daily)",
+ "subtitle": "7921 modded iOS apps with verified direct download links (auto-updated daily)",
  "apps": [
   {
    "name": "GTA V Port HACK|LIVE|KAMO",
    "subtitle": "@kamohacks | GTA V Port Online 🆕 ⬆️⬆️ · ⚙️Features⚙️ · ✅Play GTA V Directly on Your iPhone. · ✅GTA V Download Link to download files from an archive outside the app or download…",
    "iconURL": "https://fastsign.dev/tg-icon/kamohacks/16990.png",
-   "bundleIdentifier": "io.github.playgta5ios.app",
+   "bundleIdentifier": "io.github.playgta5ios.app.2",
    "type": 2,
    "versions": [
     {
@@ -3320,7 +3320,7 @@
    "name": "Stick War: Legacy Hack HACK|LIVE|MOD",
    "subtitle": "Required registration on iOSGods Hack Features:Infinite Gold Infinite Gem Fast BuildOne of the most popular and highest rated web games of all time now comes to mobile! Play…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/42/9c/7e429ccb-2c81-8b12-1dac-a4ef08b5797b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.stickpage.stickwar",
+   "bundleIdentifier": "com.stickpage.stickwar.2",
    "type": 2,
    "versions": [
     {
@@ -3512,7 +3512,7 @@
    "name": "Obscura — Pro Camera LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/36/26/7f/36267f27-a9b5-0286-c4ea-9102084a7d46/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.benricemccarthy.obscura-3.2",
+   "bundleIdentifier": "com.benricemccarthy.obscura-3.3",
    "type": 2,
    "versions": [
     {
@@ -3560,7 +3560,7 @@
    "name": "StickWarSaga LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.maxgames.stickwar3.png",
-   "bundleIdentifier": "com.maxgames.stickwar3",
+   "bundleIdentifier": "com.maxgames.stickwar3.2",
    "type": 2,
    "versions": [
     {
@@ -3800,7 +3800,7 @@
    "name": "StickWarLegacy LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.stickpage.stickwar.png",
-   "bundleIdentifier": "com.stickpage.stickwar.2",
+   "bundleIdentifier": "com.stickpage.stickwar.3",
    "type": 2,
    "versions": [
     {
@@ -4501,22 +4501,6 @@
    ]
   },
   {
-   "name": "Plague Inc. HACK|LIVE|MOD",
-   "subtitle": "Infinite DNA points (must be spent during the game) Can you infect the world? Plague Inc. is a unique mix of high strategy and terrifyingly realistic simulation. Your pathogen…",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/3d/79/b43d7977-667a-9d0d-66b4-9ae4d4af35d8/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.ndemiccreations.plagueinc",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1244",
-     "date": "2026-12-21",
-     "size": 88989090,
-     "localizedDescription": "Infinite DNA points (must be spent during the game) Can you infect the world? Plague Inc. is a unique mix of high strategy and terrifyingly realistic simulation. Your pathogen…",
-     "downloadURL": "https://cdn.unkeyapp.com/application/2e7cad19-8ea0-4d25-87e5-c32fde2c5099.ipa"
-    }
-   ]
-  },
-  {
    "name": "FotMob HACK|LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.mobilefootie.fotmobpro.png",
@@ -4721,6 +4705,22 @@
      "size": 58336758,
      "localizedDescription": "&nbsp; &nbsp;Unlocked in-app purchases.&nbsp;&nbsp;&nbsp; Gradient is the most advanced AI-powered photo app in the world! · • Exclusive AI effects and masks · • Incredible…",
      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/Gradient.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Bendy and the Ink Machine LIVE",
+   "subtitle": "Henry was the lead animator at Joey Drew Studios in its 1930s heyday, a studio that was best known for producing animated cartoons of their most popular and beloved character,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797577195_6079.webp",
+   "bundleIdentifier": "com.jds.batim",
+   "type": 2,
+   "versions": [
+    {
+     "version": "902",
+     "date": "2026-12-21",
+     "size": 498316580,
+     "localizedDescription": "Henry was the lead animator at Joey Drew Studios in its 1930s heyday, a studio that was best known for producing animated cartoons of their most popular and beloved character,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/289/app_282_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -6222,7 +6222,7 @@
     {
      "version": "402.0",
      "date": "2026-12-21",
-     "size": 145671,
+     "size": 145670,
      "localizedDescription": "Wolf is an updated Facebook tweak with powerful features! You can access the tweak settings in Facebook's settings page. · Learn how to make your own IPA of Facebook Wolf here:…",
      "downloadURL": "https://27man-my.sharepoint.com/:u:/g/personal/qn____27man_onmicrosoft_com/Efkyz3QAKyFNouUBvVdZbi0ByCqJToLW78ctOkSB5ayBUw?download=1"
     }
@@ -6408,7 +6408,7 @@
    "name": "Theta_1.5 HACK|LIVE|MOD",
    "subtitle": "Instagram tweak by objc_msgSend",
    "iconURL": "https://ipa.cypwn.xyz/serve/icons/Theta_1.5.png",
-   "bundleIdentifier": "com.burbn.instagram.17",
+   "bundleIdentifier": "com.burbn.instagram.18",
    "type": 2,
    "versions": [
     {
@@ -6504,7 +6504,7 @@
    "name": "Theta_1_4 HACK|LIVE|MOD",
    "subtitle": "Instagram tweak by objc_msgSend",
    "iconURL": "https://ipa.cypwn.xyz/serve/icons/Theta_1_4.png",
-   "bundleIdentifier": "com.burbn.instagram.18",
+   "bundleIdentifier": "com.burbn.instagram.19",
    "type": 2,
    "versions": [
     {
@@ -6798,7 +6798,7 @@
     {
      "version": "312.0.0",
      "date": "2026-12-21",
-     "size": 145670,
+     "size": 145671,
      "localizedDescription": "Rocket not only gives you the features that are missing from Instagram, but it also gives you full control over the app. · Learn how to make your own Rocket for Instagram iPA…",
      "downloadURL": "https://27man-my.sharepoint.com/:u:/g/personal/qn____27man_onmicrosoft_com/EdNlrmF07-VKts4Vb-ZNdn8Bl_HIJjiUKwnNGHEzOsmW4g?download=1"
     }
@@ -7176,7 +7176,7 @@
    "name": "ParkingJam3D HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.uqxuwtxbbu.parkingjam.png",
-   "bundleIdentifier": "com.uqxuwtxbbu.parkingjam.2",
+   "bundleIdentifier": "com.uqxuwtxbbu.parkingjam.3",
    "type": 2,
    "versions": [
     {
@@ -8728,7 +8728,7 @@
    "name": "ClearMindsHypnotherapy LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.clearmindshypnotherapy.app.png",
-   "bundleIdentifier": "com.clearmindshypnotherapy.app.2",
+   "bundleIdentifier": "com.clearmindshypnotherapy.app.3",
    "type": 2,
    "versions": [
     {
@@ -9221,6 +9221,22 @@
    ]
   },
   {
+   "name": "Bloons TD 6+ (Apple Arcade) HACK|LIVE",
+   "subtitle": "Craft your perfect defense from a combination of powerful Monkey Towers and awesome Heroes, then pop every last invading Bloon! · Over a decade of tower defense pedigree and…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797732926_8828.webp",
+   "bundleIdentifier": "com.ninjakiwi.bloonstd6plus.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "51.2",
+     "date": "2026-12-21",
+     "size": 75517551,
+     "localizedDescription": "Craft your perfect defense from a combination of powerful Monkey Towers and awesome Heroes, then pop every last invading Bloon! · Over a decade of tower defense pedigree and…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/317/app_309_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Nerva: IBS & Gut Hypnotherapy IPA HACK|LIVE",
    "subtitle": "A New Approach to IBS and Gut Health Digestive issues like Irritable Bowel Syndrome (IBS) affect millions worldwide, often leading to discomfort, stress,. IOS 11 And Up",
    "iconURL": "https://ipaomtk.com/wp-content/uploads/2025/09/nerva-ibs-gut-hypnotherapy-ico.png",
@@ -9320,7 +9336,7 @@
    "name": "TikTok++ HACK|LIVE|NOADS|MOD",
    "subtitle": "AC - An awesome tweak for TikTok! · Features: · • No Ads · • Download Videos · • Download Musics · • Show/Hide UI button · • Copy video decription · • Copy video link · • Copy…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/70/42/50704260-89c4-2aa4-7740-4a6a621af5db/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.zhiliaoapp.musically.7",
+   "bundleIdentifier": "com.zhiliaoapp.musically.8",
    "type": 2,
    "versions": [
     {
@@ -10520,7 +10536,7 @@
    "name": "TikTokDark HACK|LIVE",
    "subtitle": "Alternative to DLTikTok with similar features. If you don't see a settings option for Dark, click the empty space at the top right of the TikTok settings page. It's an…",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.zhiliaoapp.musically.png",
-   "bundleIdentifier": "com.zhiliaoapp.musically.8",
+   "bundleIdentifier": "com.zhiliaoapp.musically.9",
    "type": 2,
    "versions": [
     {
@@ -10648,7 +10664,7 @@
    "name": "TikTokDarkTouch HACK|LIVE",
    "subtitle": "TikTokDark, with an auto-clicker. AutoTouch tutorial, courtesy of DPixel If you don't see a settings option for Dark, click the empty space at the top right of the TikTok…",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.zhiliaoapp.musically.png",
-   "bundleIdentifier": "com.zhiliaoapp.musically.9",
+   "bundleIdentifier": "com.zhiliaoapp.musically.10",
    "type": 2,
    "versions": [
     {
@@ -11096,7 +11112,7 @@
    "name": "Widgy LIVE",
    "subtitle": "Injected with Pro",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/boomer.Smart-Video.png",
-   "bundleIdentifier": "boomer.Smart-Video.3",
+   "bundleIdentifier": "boomer.Smart-Video.4",
    "type": 2,
    "versions": [
     {
@@ -13976,7 +13992,7 @@
    "name": "YouTube++ HACK|LIVE|MOD",
    "subtitle": "DO NOT ENABLE RETURN YOUTUBE DISLIKE, IT CAN CRASH THE APP. · Tweak preferences can be found in the YouTube Settings · Features: · • Download videos, audio (including audio…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/43/35/8e43350e-2dad-ac27-13d4-71eac741cf80/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.google.ios.youtube.4",
+   "bundleIdentifier": "com.google.ios.youtube.5",
    "type": 2,
    "versions": [
     {
@@ -13992,7 +14008,7 @@
    "name": "YouTube Plus (YTLite) LIVE|MOD",
    "subtitle": "A flexible enhancer for YouTube on iOS, featuring over hundred customizable options.Features:Download videos, audio (including audio track selection), thumbnails, posts, and…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/4b/03/6c4b03a5-e5ed-bc74-e71f-e9f2bb3ec97b/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.google.ios.youtube.3",
+   "bundleIdentifier": "com.google.ios.youtube.4",
    "type": 2,
    "versions": [
     {
@@ -14280,7 +14296,7 @@
    "name": "YouTubeOLED LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.google.ios.youtube.png",
-   "bundleIdentifier": "com.google.ios.youtube.5",
+   "bundleIdentifier": "com.google.ios.youtube.6",
    "type": 2,
    "versions": [
     {
@@ -17128,7 +17144,7 @@
    "name": "FarOut Guides HACK|LIVE|MOD",
    "subtitle": "Unlocked",
    "iconURL": "https://ipaomtk.com/wp-content/uploads/2025/08/512x512bb-30.jpg",
-   "bundleIdentifier": "com.guthookhikes.ATHiker.2",
+   "bundleIdentifier": "com.guthookhikes.ATHiker.3",
    "type": 2,
    "versions": [
     {
@@ -17669,6 +17685,22 @@
    ]
   },
   {
+   "name": "Bridge Constructor+ (Apple Arcade) LIVE|MOD",
+   "subtitle": "Become a master bridge builder in Bridge Constructor+! Build bridges across deep valleys, canals, and rivers and put your constructions to the ultimate stress test. Choose from…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797576496_9118.webp",
+   "bundleIdentifier": "com.headupgames.bridgeconstructor-arcade.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "14.0.873",
+     "date": "2026-12-21",
+     "size": 115560375,
+     "localizedDescription": "Become a master bridge builder in Bridge Constructor+! Build bridges across deep valleys, canals, and rivers and put your constructions to the ultimate stress test. Choose from…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/283/app_277_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "AlarmClockforMe HACK|LIVE|MOD",
    "subtitle": "www.apptesters.org IPA Archive. · Purchase Certificate · Lifetime Apple Certificate for your device. No need to use a laptop to sign the apps. Just use Esign. Notifications…",
    "iconURL": "https://github.com/apptesters-org/AppTesters_Repo/raw/main/icon.png",
@@ -18024,7 +18056,7 @@
    "name": "Captions: For Talking Videos HACK|LIVE|MOD",
    "subtitle": "⚠️ Restart the app if subscription isn't active. Only subscription is unlocked! Credits cannot be unlocked. · Introducing the all-in-one AI powered camera and editor for…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/59/b3/1f/59b31f58-93e3-3a1b-2f23-80c894c19ca0/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "boomer.Smart-Video.2",
+   "bundleIdentifier": "boomer.Smart-Video.3",
    "type": 2,
    "versions": [
     {
@@ -18065,6 +18097,22 @@
      "size": 122087682,
      "localizedDescription": "Xoá quảng cáo",
      "downloadURL": "https://github.com/VNcerti/ioscert/releases/download/v1.0.0/062-Pinterest_13.45_1764777632.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Captions (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Premium Unlocked · About Captions · AI EDIT THAT EDITS LIKE A PROFESSIONAL VIDEO EDITOR · Built by Mirage™, Captions is an AI video generator and video editor…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795847119_4917.webp",
+   "bundleIdentifier": "boomer.Smart-Video.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "13.44.0",
+     "date": "2026-12-21",
+     "size": 115130257,
+     "localizedDescription": "Hack feature: Premium Unlocked · About Captions · AI EDIT THAT EDITS LIKE A PROFESSIONAL VIDEO EDITOR · Built by Mirage™, Captions is an AI video generator and video editor…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/194/app_199_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -18840,7 +18888,7 @@
    "name": "X++ HACK|LIVE|MOD",
    "subtitle": "Features: · • Download Videos (even if account private). · • Replay later feature. · • Video zoom feature. · • No history feature. · • Hide topics tweet feature. · • Disable…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bf/46/c4/bf46c48e-94bb-c30d-601f-d73ed5a70689/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.atebits.Tweetie2.9",
+   "bundleIdentifier": "com.atebits.Tweetie2.10",
    "type": 2,
    "versions": [
     {
@@ -19089,22 +19137,6 @@
      "size": 365217680,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/4e25bdff-77b3-43bb-8d81-c8b62e4997bf.ipa"
-    }
-   ]
-  },
-  {
-   "name": "MovieBoxPro LIVE|NOADS",
-   "subtitle": "MovieBoxPro, without ads · Last updated: 01-20-2024 · Status: ✅",
-   "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.xd.mbp31.png",
-   "bundleIdentifier": "com.xd.mbp31",
-   "type": 2,
-   "versions": [
-    {
-     "version": "12.5",
-     "date": "2026-12-21",
-     "size": 139758301,
-     "localizedDescription": "MovieBoxPro, without ads · Last updated: 01-20-2024 · Status: ✅",
-     "downloadURL": "https://github.com/swaggyP36000/TrollStore-IPAs/releases/download/05-24-2023/MovieBoxPro-12.5.ipa"
     }
    ]
   },
@@ -20984,7 +21016,7 @@
    "name": "MoneyCoach: Budget Planner LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dd/8b/eb/dd8bebf1-5938-b662-6cf1-c16553d5c4ec/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.duuro.moneyCoach.2",
+   "bundleIdentifier": "com.duuro.moneyCoach.3",
    "type": 2,
    "versions": [
     {
@@ -21333,6 +21365,22 @@
    ]
   },
   {
+   "name": "Alpin Quest PRO (Free paid) HACK|LIVE",
+   "subtitle": "free paid app ----- Alpin Quest PRO is a professional GPS and field GIS application developed for military personnel, geologists, surveyors, foresters, mountaineers, hunters,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1794858671_2125.webp",
+   "bundleIdentifier": "com.alpinquest.app.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "10.0.200+2500",
+     "date": "2026-12-21",
+     "size": 27241387,
+     "localizedDescription": "free paid app ----- Alpin Quest PRO is a professional GPS and field GIS application developed for military personnel, geologists, surveyors, foresters, mountaineers, hunters,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/4/app_4_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Dorland Medical Illustrated LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple115/v4/54/5f/39/545f39ad-260a-03b7-3680-bc98795b4b1c/AppIcon-1x_U007emarketing-85-220-0-6.png/512x512bb.jpg",
@@ -21400,7 +21448,7 @@
    "name": "myTunerRadio LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/mobi.digitalminds.itunerfree.png",
-   "bundleIdentifier": "mobi.digitalminds.itunerfree.2",
+   "bundleIdentifier": "mobi.digitalminds.itunerfree.3",
    "type": 2,
    "versions": [
     {
@@ -21672,7 +21720,7 @@
    "name": "SCRL: Photo Collage Maker LIVE",
    "subtitle": "Unleash your creativity with SCRL, the #1 app in the US for creating original photo collages and seamless Instagram carousels. Whether you're an influencer, artist, or just…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/b2/8b/64b28b3e-d437-015a-43e3-ac1aa355efb9/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.dopedevelopment.Panels.2",
+   "bundleIdentifier": "com.dopedevelopment.Panels.3",
    "type": 2,
    "versions": [
     {
@@ -22632,7 +22680,7 @@
    "name": "Soundscape Sleep & Focus Music LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8f/00/be/8f00be45-809c-431d-b12d-5527400fda93/SoundscapeIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.soundscape.music.2",
+   "bundleIdentifier": "com.soundscape.music.3",
    "type": 2,
    "versions": [
     {
@@ -23224,7 +23272,7 @@
    "name": "ScannerPro HACK|LIVE|MOD",
    "subtitle": "Injected with Subscription Unlocked",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.readdle.Scanner.png",
-   "bundleIdentifier": "com.readdle.Scanner.2",
+   "bundleIdentifier": "com.readdle.Scanner.3",
    "type": 2,
    "versions": [
     {
@@ -23352,7 +23400,7 @@
    "name": "Spotify++ HACK|LIVE|MOD",
    "subtitle": "This tweak makes Spotify think that you have a Premium subscription, granting free listening, just like Spotilife. · Although there are restrictions: · • Using \"Very High\"…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/b4/f5/01b4f500-a216-ede2-81dd-e6b4668e53cf/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.spotify.client.9",
+   "bundleIdentifier": "com.spotify.client.10",
    "type": 2,
    "versions": [
     {
@@ -25240,7 +25288,7 @@
    "name": "VEEDLite HACK|LIVE|MOD",
    "subtitle": "Injected with Subscription Unlocked",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/io.veed.appstore.png",
-   "bundleIdentifier": "io.veed.appstore.2",
+   "bundleIdentifier": "io.veed.appstore.3",
    "type": 2,
    "versions": [
     {
@@ -25272,7 +25320,7 @@
    "name": "VEEDCaptions HACK|LIVE|MOD",
    "subtitle": "Injected with Subscription Unlocked",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/io.veed.appstore.png",
-   "bundleIdentifier": "io.veed.appstore",
+   "bundleIdentifier": "io.veed.appstore.2",
    "type": 2,
    "versions": [
     {
@@ -25512,7 +25560,7 @@
    "name": "Genius Scan Enterprise LIVE|MOD",
    "subtitle": "Premium",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/a4/92/4ca49274-3bac-eaa1-d6bb-835ebda8c5da/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.geniussoftware.GeniusScan.2",
+   "bundleIdentifier": "com.geniussoftware.GeniusScan.3",
    "type": 2,
    "versions": [
     {
@@ -25560,7 +25608,7 @@
    "name": "Spotilife LIVE",
    "subtitle": "This version has support for CarPlay when installed via TrollStore. · Last updated: 04-20-2024 · Status: ❌",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.spotify.client.png",
-   "bundleIdentifier": "com.spotify.client.13",
+   "bundleIdentifier": "com.spotify.client.14",
    "type": 2,
    "versions": [
     {
@@ -25736,7 +25784,7 @@
    "name": "SpotifyDeluxe LIVE",
    "subtitle": "Spotify with many extra features injected, Spotilife being one of them · Last updated: 12-12-2023 · Status: ❌",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.spotify.client.png",
-   "bundleIdentifier": "com.spotify.client.11",
+   "bundleIdentifier": "com.spotify.client.12",
    "type": 2,
    "versions": [
     {
@@ -25832,7 +25880,7 @@
    "name": "Spotify++8.6.94_CyPwn LIVE|MOD",
    "subtitle": "Spotify++ 8.6.94 | CyPwn edition",
    "iconURL": "https://ipa.cypwn.xyz/serve/icons/Spotify++8.6.94_CyPwn.png",
-   "bundleIdentifier": "com.spotify.client.10",
+   "bundleIdentifier": "com.spotify.client.11",
    "type": 2,
    "versions": [
     {
@@ -25848,7 +25896,7 @@
    "name": "SpotifyDeluxeOld LIVE|MOD",
    "subtitle": "Older version of Spotify Deluxe, for those that are having issues with premium on Spotify Deluxe · Last updated: 11-12-2022 · Status: ❌",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.spotify.client.png",
-   "bundleIdentifier": "com.spotify.client.12",
+   "bundleIdentifier": "com.spotify.client.13",
    "type": 2,
    "versions": [
     {
@@ -25944,7 +25992,7 @@
    "name": "Combyne – your perfect Outfit HACK|LIVE|MOD",
    "subtitle": "Unlocked",
    "iconURL": "https://ipaomtk.com/wp-content/uploads/2025/06/Combyne-8211-your-perfect-Outfit.webp",
-   "bundleIdentifier": "com.pungme.combyne",
+   "bundleIdentifier": "com.pungme.combyne.2",
    "type": 2,
    "versions": [
     {
@@ -25960,7 +26008,7 @@
    "name": "GeniusScan LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.geniussoftware.GeniusScan.png",
-   "bundleIdentifier": "com.geniussoftware.GeniusScan.3",
+   "bundleIdentifier": "com.geniussoftware.GeniusScan.4",
    "type": 2,
    "versions": [
     {
@@ -27397,6 +27445,22 @@
    ]
   },
   {
+   "name": "Bend (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Bend · Bend is the simple, affordable way to make stretching & movement a part of your daily routine. With over 15 million users,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795412628_6829.webp",
+   "bundleIdentifier": "com.bowery-digital.bend.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "8.0.1",
+     "date": "2026-12-21",
+     "size": 151521369,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Bend · Bend is the simple, affordable way to make stretching & movement a part of your daily routine. With over 15 million users,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/151/app_151_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Tap Titans 2 Hack HACK|LIVE|MOD",
    "subtitle": "⚠️ Do not use speedhack more than x2.5 or your device will be locked · Required registration on iOSGods.Tap to slay hundreds of Titans with your sword as you journey through…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/18/34/72/183472b9-fb13-3fcb-b754-bd4abf8daf5d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
@@ -28677,6 +28741,22 @@
    ]
   },
   {
+   "name": "2 Player Games (Hacked) HACK|LIVE|NOADS|MOD",
+   "subtitle": "Hack feature: No Ads, All Games Unlocked · About 2 Player Games · If you want to play with your friend on the same device, this is the right game! · But also if you have no…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795386539_5967.webp",
+   "bundleIdentifier": "com.JindoBlu.TwoPlayerGamesChallengeIOS",
+   "type": 2,
+   "versions": [
+    {
+     "version": "7.21.3",
+     "date": "2026-12-21",
+     "size": 105351364,
+     "localizedDescription": "Hack feature: No Ads, All Games Unlocked · About 2 Player Games · If you want to play with your friend on the same device, this is the right game! · But also if you have no…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/86/app_86_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Airbrush HACK|LIVE|MOD",
    "subtitle": "Injected with Subscription Unlocked",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.magicv.AirBrush.png",
@@ -28840,7 +28920,7 @@
    "name": "2PlayerGames HACK|LIVE|MOD",
    "subtitle": "Injected with Subscription Unlocked",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.JindoBlu.TwoPlayerGamesChallengeIOS.png",
-   "bundleIdentifier": "com.JindoBlu.TwoPlayerGamesChallengeIOS",
+   "bundleIdentifier": "com.JindoBlu.TwoPlayerGamesChallengeIOS.2",
    "type": 2,
    "versions": [
     {
@@ -28968,7 +29048,7 @@
    "name": "CrossyRoad HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.hipsterwhale.crossy.png",
-   "bundleIdentifier": "com.hipsterwhale.crossy.2",
+   "bundleIdentifier": "com.hipsterwhale.crossy.3",
    "type": 2,
    "versions": [
     {
@@ -29361,6 +29441,22 @@
      "size": 221154994,
      "localizedDescription": "Easy Photo Enhancer IPA taking photos has become an integral part of our lives. Whether you're capturing memorable moments or creating professional. IOS 11 And Up",
      "downloadURL": "https://file.ipaomtk.com/Easy%20Photo%20Enhancer/PhotoEnhancer-IPAOMTK.COM.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Block Blast! (Hacked) HACK|LIVE|NOADS|MOD",
+   "subtitle": "Hack feature: No Ads · About Block Blast! · Block Blast: A Colorful Block Puzzle Adventure · Enter the world of Block Blast, where every move turns a simple block puzzle into a…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795846834_7035.webp",
+   "bundleIdentifier": "com.blockpuzzle.us.ios.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "7.6.3",
+     "date": "2026-12-21",
+     "size": 91654774,
+     "localizedDescription": "Hack feature: No Ads · About Block Blast! · Block Blast: A Colorful Block Puzzle Adventure · Enter the world of Block Blast, where every move turns a simple block puzzle into a…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/184/app_189_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -30405,6 +30501,22 @@
    ]
   },
   {
+   "name": "aa (Hacked) HACK|LIVE|MOD",
+   "subtitle": "The Original One-Tap Timing Puzzle Game. · Simple, addictive, and timeless. Like Snake on an old flip phone, aa is a pure test of skill, focus, and timing. Over 50 million…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795758051_6428.webp",
+   "bundleIdentifier": "com.aagame.aagame",
+   "type": 2,
+   "versions": [
+    {
+     "version": "7.1.9",
+     "date": "2026-12-21",
+     "size": 90931402,
+     "localizedDescription": "The Original One-Tap Timing Puzzle Game. · Simple, addictive, and timeless. Like Snake on an old flip phone, aa is a pure test of skill, focus, and timing. Over 50 million…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/180/app_185_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Darkroom HACK|LIVE",
    "subtitle": "Injected with Pro",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/co.bergen.Darkroom.png",
@@ -30536,7 +30648,7 @@
    "name": "BlockBlast HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.blockpuzzle.us.ios.png",
-   "bundleIdentifier": "com.blockpuzzle.us.ios.2",
+   "bundleIdentifier": "com.blockpuzzle.us.ios.3",
    "type": 2,
    "versions": [
     {
@@ -32056,7 +32168,7 @@
    "name": "PodcastApp LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.evolve.podcast.png",
-   "bundleIdentifier": "com.evolve.podcast",
+   "bundleIdentifier": "com.evolve.podcast.2",
    "type": 2,
    "versions": [
     {
@@ -32632,7 +32744,7 @@
    "name": "Forza Football – Live Scores HACK|LIVE|MOD",
    "subtitle": "Legend Unlocked",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/48/da/b9/48dab9a8-bb38-8e6b-c2bc-16800642dca3/icon_default-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.footballaddicts.livescoreaddicts.2",
+   "bundleIdentifier": "com.footballaddicts.livescoreaddicts.3",
    "type": 2,
    "versions": [
     {
@@ -32648,7 +32760,7 @@
    "name": "ForzaFootball LIVE|MOD",
    "subtitle": "Injected with Mods",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.footballaddicts.livescoreaddicts.png",
-   "bundleIdentifier": "com.footballaddicts.livescoreaddicts.3",
+   "bundleIdentifier": "com.footballaddicts.livescoreaddicts.4",
    "type": 2,
    "versions": [
     {
@@ -33368,7 +33480,7 @@
    "name": "Reverse Image Search App LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/23/f7/0a/23f70af3-f461-f70a-11ec-0632783a62d7/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.ipopapp.imagesearchfree.2",
+   "bundleIdentifier": "com.ipopapp.imagesearchfree.3",
    "type": 2,
    "versions": [
     {
@@ -33489,6 +33601,22 @@
      "size": 78998608,
      "localizedDescription": "Injected with Premium",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/31-10-2025/B42_6.7.8_Premium_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "365Scores (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About 365Scores · 365Scores is a customizable live sports scores app that lets fans build a personal feed around the teams, leagues, and…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795386268_8215.webp",
+   "bundleIdentifier": "com.365scores.365scroesapp.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "6.7.5",
+     "date": "2026-12-21",
+     "size": 97845289,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About 365Scores · 365Scores is a customizable live sports scores app that lets fans build a personal feed around the teams, leagues, and…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/74/app_74_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -35928,7 +36056,7 @@
    "name": "Elevate - Brain Training Games LIVE",
    "subtitle": "Washington Post. FEATURES • 40+ Brain Training Games: Improve your critical cognitive skills like focus, memory, processing, math, precision, and comprehension with 40+ brain…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d7/33/ba/d733badf-a7cc-ea86-698b-cd3f886304da/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.jpeg/512x512bb.jpg",
-   "bundleIdentifier": "com.elevateapp.elevate.2",
+   "bundleIdentifier": "com.elevateapp.elevate.3",
    "type": 2,
    "versions": [
     {
@@ -36101,6 +36229,22 @@
    ]
   },
   {
+   "name": "AudioEditor (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: in app purchase · About AudioEditor · Audio Editor is an easy-to-use music mp3 cut-and-mix tool that allows you to easily mix and play music and create cool…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795965686_5650.webp",
+   "bundleIdentifier": "com.hemin.mp3editor.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "5.82",
+     "date": "2026-12-21",
+     "size": 110321973,
+     "localizedDescription": "Hack feature: in app purchase · About AudioEditor · Audio Editor is an easy-to-use music mp3 cut-and-mix tool that allows you to easily mix and play music and create cool…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/254/app_258_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "POV HACK|LIVE|MOD",
    "subtitle": "Disposable Camera Events · Tweak: Unlimited Guests · Version: 5.78 · Patched ✓ · @riftysIPAlibrary · Additional Information ℹ️ · Min OS Version: 16.0 · Bundle ID:…",
    "iconURL": "https://fastsign.dev/tg-icon/riftysipalibrary/8961.png",
@@ -36232,7 +36376,7 @@
    "name": "POV – Disposable Camera Events HACK|LIVE|MOD",
    "subtitle": "Unlimited Guests",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/31/8b/d4/318bd4b5-738f-3f90-1c70-91ad8cbb4bf8/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.SixThree.POV.2",
+   "bundleIdentifier": "com.SixThree.POV.3",
    "type": 2,
    "versions": [
     {
@@ -37096,7 +37240,7 @@
    "name": "InvoiceSimple LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.logicalengine.qsei.png",
-   "bundleIdentifier": "com.logicalengine.qsei.2",
+   "bundleIdentifier": "com.logicalengine.qsei.3",
    "type": 2,
    "versions": [
     {
@@ -38216,7 +38360,7 @@
    "name": "Dune! Hack HACK|LIVE|MOD",
    "subtitle": "Unlocked all itemsJump above the line to score, but beware! The higher you get, the harder the landing will be! Don't crash and keep it smooth!",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/44/a1/8c44a1c7-d2e7-6054-fa1a-e9c607877998/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "io.voodoo.dune.2",
+   "bundleIdentifier": "io.voodoo.dune.3",
    "type": 2,
    "versions": [
     {
@@ -38312,7 +38456,7 @@
    "name": "OSMaps LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/uk.os.osmaps.png",
-   "bundleIdentifier": "uk.os.osmaps",
+   "bundleIdentifier": "uk.os.osmaps.2",
    "type": 2,
    "versions": [
     {
@@ -40709,22 +40853,6 @@
    ]
   },
   {
-   "name": "ESign HACK|LIVE|MOD",
-   "subtitle": "Easy Sign (esign) is a tool that can sign IPA files without a jailbreak and is capable of injecting libraries, removing libraries, and so on",
-   "iconURL": "https://static.appdb.to/images/cydia-1900000897-icon-1651011412.png",
-   "bundleIdentifier": "p3.xyz.yyyue.esign",
-   "type": 2,
-   "versions": [
-    {
-     "version": "5.0.2",
-     "date": "2026-12-21",
-     "size": 7522792,
-     "localizedDescription": "Easy Sign (esign) is a tool that can sign IPA files without a jailbreak and is capable of injecting libraries, removing libraries, and so on",
-     "downloadURL": "https://github.com/WuXu1/WuXu1.github.io/releases/download/Latest/ESign.v5.0.2.ipa"
-    }
-   ]
-  },
-  {
    "name": "Patternator Video Wallpapers LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/e9/a8/5c/e9a85cb0-c503-bf84-127e-d8110d3cf6ca/AppIcon-0-1x_U007emarketing-0-7-0-P3-85-220.png/512x512bb.jpg",
@@ -42757,22 +42885,6 @@
    ]
   },
   {
-   "name": "FL Studio Mobile LIVE",
-   "subtitle": "⚠️ Press “buy” what you need and refuse to enter an Apple ID! · Hacking for purchases! Press “buy” what interests us and refuse to enter an Apple ID!$13.99 in AppStoreCreate…",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/17/a0/7b17a0e8-af78-bf2b-11a0-53135cb8cd9a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.imageline.FLStudioMobileHD",
-   "type": 2,
-   "versions": [
-    {
-     "version": "4.10.1",
-     "date": "2026-12-21",
-     "size": 371769613,
-     "localizedDescription": "⚠️ Press “buy” what you need and refuse to enter an Apple ID! · Hacking for purchases! Press “buy” what interests us and refuse to enter an Apple ID!$13.99 in AppStoreCreate…",
-     "downloadURL": "https://s3-storage.flekstore.com/ipa-library/flstudio.ipa"
-    }
-   ]
-  },
-  {
    "name": "FLStudioMobile LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.imageline.FLStudioMobileHD.png",
@@ -43333,6 +43445,22 @@
    ]
   },
   {
+   "name": "Calory (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Calory · SIMPLE, EASY & FAST CALORIE COUNTING · Calory is your ultimate calorie counter and a quick way to count, track & tally your…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795965795_5883.webp",
+   "bundleIdentifier": "com.funnmedia.calory.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.8.2",
+     "date": "2026-12-21",
+     "size": 331383190,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Calory · SIMPLE, EASY & FAST CALORIE COUNTING · Calory is your ultimate calorie counter and a quick way to count, track & tally your…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/257/app_261_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "iPoGo HACK|LIVE",
    "subtitle": "If you use in LiveContainer: Set Allow location access for LiveContainer app in iPhone settings to always and set Precise Location to ON&nbsp; · Uninstall other versions of…",
    "iconURL": "https://flekstore.com/img-storage/apps/717/ipogo_icon.jpg",
@@ -43701,6 +43829,22 @@
    ]
   },
   {
+   "name": "BimmerLink HACK|LIVE",
+   "subtitle": "BimmerLink is the direct link to your BMW, MINI, or Toyota Supra. Read and clear trouble codes, monitor live sensor data, and perform maintenance functions from your phone. · A…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797793448_4750.webp",
+   "bundleIdentifier": "com.stephangauch.BimmerDash",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.7",
+     "date": "2026-12-21",
+     "size": 25176277,
+     "localizedDescription": "BimmerLink is the direct link to your BMW, MINI, or Toyota Supra. Read and clear trouble codes, monitor live sensor data, and perform maintenance functions from your phone. · A…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/333/app_323_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "HeartWatch: Heart Rate Tracker LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/db/38/f1/db38f1c6-b74f-4c8a-a8e4-3c21d86c394b/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
@@ -43761,6 +43905,22 @@
      "size": 59783600,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/6cb0cd24-3641-48d2-9a71-77ab265ac81b.ipa"
+    }
+   ]
+  },
+  {
+   "name": "BeFreed (Hacked) HACK|LIVE|MOD",
+   "subtitle": "more charismatic, a sharper leader, a better partner, calmer under pressure. BeFreed builds you a personalized audio learning plan from bestselling books, research papers,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795391591_6318.webp",
+   "bundleIdentifier": "ai.befreed.freed-frontend-rn.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.6.5",
+     "date": "2026-12-21",
+     "size": 114287954,
+     "localizedDescription": "more charismatic, a sharper leader, a better partner, calmer under pressure. BeFreed builds you a personalized audio learning plan from bestselling books, research papers,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/131/app_131_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -43969,6 +44129,22 @@
      "size": 34840243,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/790fe745-7e49-4b98-b35d-3999711c59f4.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Bloons TD 5 LIVE",
+   "subtitle": "Five-star tower defense with unrivaled depth and replayability. Now with rewarded leaderboards for even more fun and challenge! · The Bloons are back and this time they mean…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797732959_8097.webp",
+   "bundleIdentifier": "com.ninjakiwi.bloonstd5",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.6",
+     "date": "2026-12-21",
+     "size": 114992890,
+     "localizedDescription": "Five-star tower defense with unrivaled depth and replayability. Now with rewarded leaderboards for even more fun and challenge! · The Bloons are back and this time they mean…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/318/app_310_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -44385,22 +44561,6 @@
      "size": 113969054,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/49d38416-5d42-4853-a1a0-296c3a027e67.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Terraria LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/62/14/c5/6214c563-eb00-0f93-e64b-c819c4080231/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.505games.terraria",
-   "type": 2,
-   "versions": [
-    {
-     "version": "4.4.14",
-     "date": "2026-12-21",
-     "size": 161914299,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.505games.terraria___4.4.14.ipa"
     }
    ]
   },
@@ -44949,6 +45109,22 @@
    ]
   },
   {
+   "name": "Bill Tracker (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Full Version Unlocked · About Bill Tracker · Bill Tracker Pro is the #1 app for tracking bills, income, and spending. Connect your bank, create a budget, track…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795362452_2898.webp",
+   "bundleIdentifier": "com.unofficialcalculators.payplan.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.3.17",
+     "date": "2026-12-21",
+     "size": 126228125,
+     "localizedDescription": "Hack feature: Full Version Unlocked · About Bill Tracker · Bill Tracker Pro is the #1 app for tracking bills, income, and spending. Connect your bank, create a budget, track…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/48/app_48_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Calibria: Crystal Guardians LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/20/7f/fe207f86-a6b6-5d7c-741e-636d23e37cb7/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg",
@@ -45333,10 +45509,26 @@
    ]
   },
   {
+   "name": "BimmerCode LIVE|MOD",
+   "subtitle": "With BimmerCode, you can effortlessly code your BMW, MINI, or Toyota Supra yourself and configure it individually for the ultimate driving experience. Discover hidden features…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797793427_3795.webp",
+   "bundleIdentifier": "com.bimmerlink.BimmerLinkCoder",
+   "type": 2,
+   "versions": [
+    {
+     "version": "4.3",
+     "date": "2026-12-21",
+     "size": 72145789,
+     "localizedDescription": "With BimmerCode, you can effortlessly code your BMW, MINI, or Toyota Supra yourself and configure it individually for the ultimate driving experience. Discover hidden features…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/332/app_322_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "BimmerCode for BMW and MINI LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/f3/a5/e4/f3a5e48b-8a46-b331-4d0a-bcd5c5199581/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/100x100bb.jpg",
-   "bundleIdentifier": "com.bimmerlink.BimmerLinkCoder",
+   "bundleIdentifier": "com.bimmerlink.BimmerLinkCoder.2",
    "type": 2,
    "versions": [
     {
@@ -45864,7 +46056,7 @@
    "name": "BillTracker LIVE",
    "subtitle": "Injected with Pro",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.unofficialcalculators.payplan.png",
-   "bundleIdentifier": "com.unofficialcalculators.payplan.2",
+   "bundleIdentifier": "com.unofficialcalculators.payplan.3",
    "type": 2,
    "versions": [
     {
@@ -47317,22 +47509,6 @@
    ]
   },
   {
-   "name": "Monoposto LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/e5/ec/f7/e5ecf7b2-fc39-e552-3951-ddaa49f91894/AppIcon-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.gabama.monoposto",
-   "type": 2,
-   "versions": [
-    {
-     "version": "4.00",
-     "date": "2026-12-21",
-     "size": 231369911,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.gabama.monoposto___4.00.ipa"
-    }
-   ]
-  },
-  {
    "name": "Cat Museum LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/80/2e/69/802e694a-f607-ab79-8020-51e5659bedde/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
@@ -48165,6 +48341,22 @@
    ]
   },
   {
+   "name": "Bots (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Bots · Bots is your AI chatbot and assistant for every day. Ask anything, edit your photos with AI, turn a photo into a video, and…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795847223_3443.webp",
+   "bundleIdentifier": "com.talgat.AIChat.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "3.57",
+     "date": "2026-12-21",
+     "size": 86859188,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Bots · Bots is your AI chatbot and assistant for every day. Ask anything, edit your photos with AI, turn a photo into a video, and…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/198/app_203_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "SubwaySurf LIVE|MOD",
    "subtitle": "Injected with Mods",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.kiloo.subwaysurfers.png",
@@ -48757,6 +48949,22 @@
    ]
   },
   {
+   "name": "Bunpo (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Platinum Unlocked · About Bunpo · Learn languages with Bunpo! Learn Japanese, Korean, Spanish, French, German, Chinese, Italian, Portuguese, Dutch, Arabic,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795412208_7395.webp",
+   "bundleIdentifier": "com.N2BunpouApp.yuki.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "3.30.0",
+     "date": "2026-12-21",
+     "size": 141673029,
+     "localizedDescription": "Hack feature: Platinum Unlocked · About Bunpo · Learn languages with Bunpo! Learn Japanese, Korean, Spanish, French, German, Chinese, Italian, Portuguese, Dutch, Arabic,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/137/app_137_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "3utools HACK|LIVE|MOD",
    "subtitle": "Download 3uTools for Windows and Mac is the ultimate companion for anyone who wants to take full control of their iPhone, iPad, or iPod.. WINDOWS 7-11",
    "iconURL": "https://ipaomtk.com/wp-content/uploads/2024/06/423a0c5e55c58793e44ea21af079b7da.png",
@@ -48920,7 +49128,7 @@
    "name": "ChatbotAI LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.talgat.AIChat.png",
-   "bundleIdentifier": "com.talgat.AIChat.2",
+   "bundleIdentifier": "com.talgat.AIChat.3",
    "type": 2,
    "versions": [
     {
@@ -49585,6 +49793,22 @@
      "size": 174722299,
      "localizedDescription": "Injected with IGG",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/14-08-2026/Wordscapes_3.13.00_IGG_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Astra (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Astra · Work through life challenges. Talk about compatibility with friends and romantic interests. Discuss personal growth. Learn…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795412151_6955.webp",
+   "bundleIdentifier": "com.vertventures.stella.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "3.12.83",
+     "date": "2026-12-21",
+     "size": 100034586,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Astra · Work through life challenges. Talk about compatibility with friends and romantic interests. Discuss personal growth. Learn…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/135/app_135_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -51397,6 +51621,22 @@
    ]
   },
   {
+   "name": "Breeze (Hacked) HACK|LIVE|MOD",
+   "subtitle": "one small step at a time · Breeze is your daily companion for self-discovery, self-care, and mental health support. We believe understanding how you feel is the first step…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795925244_3053.webp",
+   "bundleIdentifier": "com.basenji.mood.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "3.7.1",
+     "date": "2026-12-21",
+     "size": 172934722,
+     "localizedDescription": "one small step at a time · Breeze is your daily companion for self-discovery, self-care, and mental health support. We believe understanding how you feel is the first step…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/246/app_250_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "TimeSignal Alarm clock LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0b/bd/4b/0bbd4b1b-323b-7c75-b236-464516c186a7/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
@@ -51720,7 +51960,7 @@
    "name": "Race Master 3D: Car Racing LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/81/c7/c0/81c7c0b1-7d7a-ac86-0f50-a9ede4aed5fb/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.easygames.race",
+   "bundleIdentifier": "com.easygames.race.2",
    "type": 2,
    "versions": [
     {
@@ -51736,7 +51976,7 @@
    "name": "SolidStarts LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.digitas.solidstarts.png",
-   "bundleIdentifier": "com.digitas.solidstarts.2",
+   "bundleIdentifier": "com.digitas.solidstarts.3",
    "type": 2,
    "versions": [
     {
@@ -53201,6 +53441,22 @@
      "size": 142303569,
      "localizedDescription": "Android apps and games on your iPhone. · Add an APK, tap it, and it opens full-screen. Husk runs it in one of two ways, shown as the two sides of its Library: · Translation…",
      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/Husk.ipa"
+    }
+   ]
+  },
+  {
+   "name": "ADHD White Noise (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Premium Unlocked · About ADHD White Noise · White Noise for Staying On Task · For adults with ADHD, distractions can make staying on task a more significant…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795386442_1072.webp",
+   "bundleIdentifier": "io.mindist.noise.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "3.4.0",
+     "date": "2026-12-21",
+     "size": 33619762,
+     "localizedDescription": "Hack feature: Premium Unlocked · About ADHD White Noise · White Noise for Staying On Task · For adults with ADHD, distractions can make staying on task a more significant…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/82/app_82_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -57269,22 +57525,6 @@
    ]
   },
   {
-   "name": "Five Nights at Freddy's LIVE",
-   "subtitle": "Price in the AppStore $2.99NOTE: Remastered version from the PC version. A device with at least 2 GB of RAM is required for this game to run properly.Welcome to your new summer…",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9b/77/03/9b77034f-5ade-ddf5-9c2d-48fd8a546c62/AppIcon-1x_U007epad-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.scottgames.fivenights",
-   "type": 2,
-   "versions": [
-    {
-     "version": "3",
-     "date": "2026-12-21",
-     "size": 108329117,
-     "localizedDescription": "Price in the AppStore $2.99NOTE: Remastered version from the PC version. A device with at least 2 GB of RAM is required for this game to run properly.Welcome to your new summer…",
-     "downloadURL": "https://cdn.unkeyapp.com/application/6ec55c78-a57e-4f4f-a17d-6c69a7511ca6.ipa"
-    }
-   ]
-  },
-  {
    "name": "HD FLIX LIVE|MOD",
    "subtitle": "⚠️ Use VPN if app is not loading. Some media might show only sound and black screen. · HD FLIX with a fantastic UI & seamless UX — designed to bring you the ultimate…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/60/92/4060921f-a7ee-5c5c-3c30-6318e1d3f801/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
@@ -57781,10 +58021,26 @@
    ]
   },
   {
+   "name": "Brain Test: Tricky Puzzles (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" ----- Report any crashes to our HelpDesk: https://helpdesk.nabzclan.vip · The game doesn’t follow typical puzzle formats.…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1794809678_1651.webp",
+   "bundleIdentifier": "com.unicostudio.braintest.3",
+   "type": 2,
+   "versions": [
+    {
+     "version": "2.776.0",
+     "date": "2026-12-21",
+     "size": 163682570,
+     "localizedDescription": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" ----- Report any crashes to our HelpDesk: https://helpdesk.nabzclan.vip · The game doesn’t follow typical puzzle formats.…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/5/app_5_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "BrainTest LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.unicostudio.braintest.png",
-   "bundleIdentifier": "com.unicostudio.braintest.3",
+   "bundleIdentifier": "com.unicostudio.braintest.4",
    "type": 2,
    "versions": [
     {
@@ -58600,7 +58856,7 @@
    "name": "LeafSnap-Plant Identification HACK|LIVE|MOD",
    "subtitle": "Premium Unlocked",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e0/a3/80/e0a3804a-a73c-8756-218b-100ed23140d2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.identification.plant.2",
+   "bundleIdentifier": "com.identification.plant.3",
    "type": 2,
    "versions": [
     {
@@ -58609,6 +58865,22 @@
      "size": 73806860,
      "localizedDescription": "Premium Unlocked",
      "downloadURL": "https://file.ipaomtk.com/LeafSnap/LeafSnap-Plant-Identification-IPAOMTK.com.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Carbon (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Carbon · The macro tracker that coaches you. · Carbon Diet Coach is a nutrition coach and calorie tracker in one. Log your food,…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795419638_7219.webp",
+   "bundleIdentifier": "com.joincarbon.nutrition",
+   "type": 2,
+   "versions": [
+    {
+     "version": "2.78.6119",
+     "date": "2026-12-21",
+     "size": 53588339,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Carbon · The macro tracker that coaches you. · Carbon Diet Coach is a nutrition coach and calorie tracker in one. Log your food,…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/169/app_175_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -59016,7 +59288,7 @@
    "name": "Coconote - AI Note Taker LIVE|MOD",
    "subtitle": "Premium features unlockedLet AI take notes for you! Record lectures and automatically generate study guides, quizzes, and flashcards from lecture notes. Get the grade you want…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5a/96/d7/5a96d7a0-394d-305a-55c0-8db43ed88393/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.bbauman.Scripty.2",
+   "bundleIdentifier": "com.bbauman.Scripty.3",
    "type": 2,
    "versions": [
     {
@@ -59208,7 +59480,7 @@
    "name": "LiveTranscribe LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.robnorback.LiveTranscribe.png",
-   "bundleIdentifier": "com.robnorback.LiveTranscribe.2",
+   "bundleIdentifier": "com.robnorback.LiveTranscribe.3",
    "type": 2,
    "versions": [
     {
@@ -59512,7 +59784,7 @@
    "name": "Cooking Diary® Restaurant Game LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/46/f0/0f46f065-6158-2baa-43a5-1951935f9e8c/AppIcon-1x_U007emarketing-0-10-0-P3-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.mytonallc.cookingdiary",
+   "bundleIdentifier": "com.mytonallc.cookingdiary.2",
    "type": 2,
    "versions": [
     {
@@ -59576,7 +59848,7 @@
    "name": "HunterAssassin HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.rubygames.assassin.png",
-   "bundleIdentifier": "com.rubygames.assassin",
+   "bundleIdentifier": "com.rubygames.assassin.2",
    "type": 2,
    "versions": [
     {
@@ -60037,10 +60309,26 @@
    ]
   },
   {
+   "name": "Cars Arena (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" · About Cars Arena · Race off, enter the arena and start drifting! Race Arena is a 3D physics-based game where you and…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795390622_3777.webp",
+   "bundleIdentifier": "race.arena.io",
+   "type": 2,
+   "versions": [
+    {
+     "version": "2.23.0",
+     "date": "2026-12-21",
+     "size": 104377890,
+     "localizedDescription": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" · About Cars Arena · Race off, enter the arena and start drifting! Race Arena is a 3D physics-based game where you and…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/126/app_126_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Race Arena - Fall Car Battle LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/bf/6a/fdbf6a8a-75fd-a99a-74db-cd6ff389f748/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "race.arena.io",
+   "bundleIdentifier": "race.arena.io.2",
    "type": 2,
    "versions": [
     {
@@ -60417,6 +60705,22 @@
      "size": 169655449,
      "localizedDescription": "Injected with IGG",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/09-04-2026/KTBSecondKick_2.16.2_IGG_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "12min (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Premium Unlocked · About 12min · LEARN FASTER, GROW EVERY DAY · 12min is the nonfiction book summaries app for people who want to build a reading habit but never…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795412559_4678.webp",
+   "bundleIdentifier": "com.br.12min.mobile.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "2.16.1",
+     "date": "2026-12-21",
+     "size": 52064342,
+     "localizedDescription": "Hack feature: Premium Unlocked · About 12min · LEARN FASTER, GROW EVERY DAY · 12min is the nonfiction book summaries app for people who want to build a reading habit but never…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/149/app_149_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -61960,7 +62264,7 @@
    "name": "SummaryAI LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/io.labhouse.audioapp.png",
-   "bundleIdentifier": "io.labhouse.audioapp.2",
+   "bundleIdentifier": "io.labhouse.audioapp.3",
    "type": 2,
    "versions": [
     {
@@ -65544,7 +65848,7 @@
    "name": "TikTokLRD HACK|LIVE",
    "subtitle": "TikTok, injected with a version of TikTokLRD (3.5). · Last updated: 09-07-2024 · Status: ✅",
    "iconURL": "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/icons/com.zhiliaoapp.musically.png",
-   "bundleIdentifier": "com.zhiliaoapp.musically.10",
+   "bundleIdentifier": "com.zhiliaoapp.musically.11",
    "type": 2,
    "versions": [
     {
@@ -66536,7 +66840,7 @@
    "name": "Human: Fall Flat LIVE",
    "subtitle": "Human Fall Flat is a hilarious, light-hearted physics platformer set in floating dreamscapes that can be played solo or with up to 4 players. Free new levels keep its vibrant…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/78/a5/ee78a5f6-c503-f90e-07eb-f80be3bd9a7b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.games505.Humanfallflatarcade",
+   "bundleIdentifier": "com.games505.Humanfallflatarcade.2",
    "type": 2,
    "versions": [
     {
@@ -67800,7 +68104,7 @@
    "name": "Phone Tracker – Family Locator HACK|LIVE|MOD",
    "subtitle": "Subscription Unlocked",
    "iconURL": "https://ipaomtk.com/wp-content/uploads/2025/07/Phone-Tracker-8211-Family-Locator.webp",
-   "bundleIdentifier": "phone.location.tracker",
+   "bundleIdentifier": "phone.location.tracker.2",
    "type": 2,
    "versions": [
     {
@@ -68088,7 +68392,7 @@
    "name": "GTA: San Andreas Hack HACK|LIVE|MOD",
    "subtitle": "***PLEASE NOTE: This game is officially supported on the following devices only: iPhone 4s, 5, 5s, 5c, 6, 6s, 6 Plus, SE, 7, 7 Plus, iPod Touch 6th Gen, iPad Mini 1, 2, 3 & 4,…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.rockstargames.gta3sa",
+   "bundleIdentifier": "com.rockstargames.gta3sa.2",
    "type": 2,
    "versions": [
     {
@@ -68721,22 +69025,6 @@
      "size": 26992005,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/2b3d1dd3-ff10-4a54-bb51-2c32096ea99f.ipa"
-    }
-   ]
-  },
-  {
-   "name": "iPadn HACK|LIVE|MOD",
-   "subtitle": "在 iPhone 与 iPad 上搜索、下载并安装你已拥有的应用——包括历史版本与已下架应用，支持区域价格比较与原生安装。支持 iPhone、iPad、Apple TV 与 Mac 应用，提供 11 种语言。 · Get pinged when any of your tweaks update. Free on Discord: ·…",
-   "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iPadn/icon.png",
-   "bundleIdentifier": "app.local.iPadn",
-   "type": 2,
-   "versions": [
-    {
-     "version": "2.2.1",
-     "date": "2026-12-21",
-     "size": 50602330,
-     "localizedDescription": "在 iPhone 与 iPad 上搜索、下载并安装你已拥有的应用——包括历史版本与已下架应用，支持区域价格比较与原生安装。支持 iPhone、iPad、Apple TV 与 Mac 应用，提供 11 种语言。 · Get pinged when any of your tweaks update. Free on Discord: ·…",
-     "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.2.1/iPadn-2.2.1-lite-unsigned.ipa"
     }
    ]
   },
@@ -70312,7 +70600,7 @@
    "name": "Sneaky Sasquatch Hacked HACK|LIVE|MOD",
    "subtitle": "** Apple Arcade Game of the Year Winner! ** · Live the life of a Sasquatch and do regular everyday Sasquatch stuff like: · - Sneak around campsites · - Disguise yourself in…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/92/d3/7492d3c0-bf9f-e254-c085-969d6da9930e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.rac7.SneakySasquatch",
+   "bundleIdentifier": "com.rac7.SneakySasquatch.2",
    "type": 2,
    "versions": [
     {
@@ -72693,22 +72981,6 @@
    ]
   },
   {
-   "name": "Five Nights at Freddy's 2 LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/74/30/b1/7430b134-0ebe-53ef-88b9-53cfc8d3acce/AppIcon-0-0-1x_U007epad-0-0-0-0-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.scottgames.fnaf2",
-   "type": 2,
-   "versions": [
-    {
-     "version": "2.0.5",
-     "date": "2026-12-21",
-     "size": 116353464,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.scottgames.fnaf2___2.0.5.ipa"
-    }
-   ]
-  },
-  {
    "name": "Traffic Cop 3D LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bf/d1/9a/bfd19a67-4c73-2c18-61ca-09c6dd797831/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
@@ -72997,22 +73269,6 @@
    ]
   },
   {
-   "name": "Five Nights at Freddy's: SL LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/45/62/fa/4562faf4-7cb5-d90e-bf43-400ebad85f45/AppIcon-1x_U007epad-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.scottgames.sisterlocation",
-   "type": 2,
-   "versions": [
-    {
-     "version": "2.0.3",
-     "date": "2026-12-21",
-     "size": 290231532,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.scottgames.sisterlocation___2.0.3.ipa"
-    }
-   ]
-  },
-  {
    "name": "PAC-MAN 256 - Endless Arcade Maze LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple71/v4/0f/10/d2/0f10d28e-45ad-46db-a08b-e52d79cd7574/mzl.balinmuo.png/512x512bb.jpg",
@@ -73249,38 +73505,6 @@
      "size": 6637698,
      "localizedDescription": "⚠️ For iOS 14+ · PurePKG is a customization focused jailbreak package manager for those who want a truely modern jailbreak experience",
      "downloadURL": "https://s3-storage.flekstore.com/ipa-library/PurePKG.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Five Nights at Freddy's 3 LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/3a/04/73/3a047302-0d1b-e510-fa85-bb9119f01709/AppIcon-1x_U007epad-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.scottgames.fivenights3",
-   "type": 2,
-   "versions": [
-    {
-     "version": "2.0.2",
-     "date": "2026-12-21",
-     "size": 65021731,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.scottgames.fivenights3___2.0.2.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Five Nights at Freddy's 4 LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ad/73/d4/ad73d428-ce0b-5b46-2883-9b424d0a3408/AppIcon-1x_U007epad-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.scottgames.fnaf4",
-   "type": 2,
-   "versions": [
-    {
-     "version": "2.0.2",
-     "date": "2026-12-21",
-     "size": 43402484,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.scottgames.fnaf4___2.0.2.ipa"
     }
    ]
   },
@@ -76693,6 +76917,22 @@
    ]
   },
   {
+   "name": "Balance (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About Balance · Improve your stress, sleep, and more with Balance’s personalized guided meditation program. · YOUR PERSONAL MEDITATION…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795847497_8086.webp",
+   "bundleIdentifier": "com.elevateapp.kamino.kamino.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.215.0",
+     "date": "2026-12-21",
+     "size": 127975741,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About Balance · Improve your stress, sleep, and more with Balance’s personalized guided meditation program. · YOUR PERSONAL MEDITATION…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/211/app_216_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Balance: Meditation and Sleep LIVE",
    "subtitle": "Improve your stress, sleep, and more with Balance’s personalized guided meditation program. · YOUR PERSONAL MEDITATION COACH · Balance is your personal meditation coach. Each…",
    "iconURL": "https://flekstore.com/img-storage/apps/1402/BalanceMeditation_icon.png",
@@ -76712,7 +76952,7 @@
    "name": "Balance: Meditation and Sleep LIVE",
    "subtitle": "Improve your stress, sleep, and more with Balance’s personalized guided meditation program.YOUR PERSONAL MEDITATION COACH Balance is your personal meditation coach. Each day,…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/73/c5/a673c5e9-446f-56e6-d6f2-96fcd5f1aa5b/AppIconUpdated-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.elevateapp.kamino.kamino.2",
+   "bundleIdentifier": "com.elevateapp.kamino.kamino.3",
    "type": 2,
    "versions": [
     {
@@ -76840,7 +77080,7 @@
    "name": "Toca Boca World Hack HACK|LIVE|MOD",
    "subtitle": "Features:- Everything purchasedToca Boca World is a game with endless possibilities. Tell exciting stories, create a dream world and populate it with unique characters!What…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/92/a1/7c92a1a4-0ef7-a120-1532-d2d1bcfde0f8/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.sagomini.TocaBocaJrClassics",
+   "bundleIdentifier": "com.sagomini.TocaBocaJrClassics.2",
    "type": 2,
    "versions": [
     {
@@ -78008,7 +78248,7 @@
    "name": "HillClimb HACK|LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.fingersoft.hillclimbracing.png",
-   "bundleIdentifier": "com.fingersoft.hillclimbracing.2",
+   "bundleIdentifier": "com.fingersoft.hillclimbracing.3",
    "type": 2,
    "versions": [
     {
@@ -78337,6 +78577,22 @@
      "size": 187413471,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.supercell.soil___1.60.212.ipa"
+    }
+   ]
+  },
+  {
+   "name": "ahead (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Subscription Unlocked · About ahead · The Duolingo for emotional intelligence. Learn to stay calm, kind, and in control of anger, anxiety, and stress, in just 5…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795847643_8626.webp",
+   "bundleIdentifier": "com.aheadsolutions.aHead.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.60.31",
+     "date": "2026-12-21",
+     "size": 417968428,
+     "localizedDescription": "Hack feature: Subscription Unlocked · About ahead · The Duolingo for emotional intelligence. Learn to stay calm, kind, and in control of anger, anxiety, and stress, in just 5…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/217/app_222_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -78952,7 +79208,7 @@
    "name": "OfflineGames HACK|LIVE|MOD",
    "subtitle": "Injected with Mods",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.JindoBlu.OfflineGamesIOS.png",
-   "bundleIdentifier": "com.JindoBlu.OfflineGamesIOS",
+   "bundleIdentifier": "com.JindoBlu.OfflineGamesIOS.2",
    "type": 2,
    "versions": [
     {
@@ -79553,22 +79809,6 @@
      "size": 81365782,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.betdon.egosword___1.43.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Pocket City 2 LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/4e/ed/d0/4eedd075-1c8f-cf32-bd04-5536380d8816/AppIcon-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.codebrewgames.pocketcity2",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.043",
-     "date": "2026-12-21",
-     "size": 132802269,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.codebrewgames.pocketcity2___1.043.ipa"
     }
    ]
   },
@@ -80581,6 +80821,22 @@
    ]
   },
   {
+   "name": "BrainTest4 (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: In-App Purchases Unlocked · About BrainTest4 · Brain Test 4 brings a cast of new characters, new customization mechanics, and the most importantly all-new brain…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795965970_1463.webp",
+   "bundleIdentifier": "com.unicostudio.braintest4.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.31.0",
+     "date": "2026-12-21",
+     "size": 163632498,
+     "localizedDescription": "Hack feature: In-App Purchases Unlocked · About BrainTest4 · Brain Test 4 brings a cast of new characters, new customization mechanics, and the most importantly all-new brain…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/263/app_267_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Cafe Master Story LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/c1/c6/f1/c1c6f103-06aa-c687-28a3-56f702b546a2/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
@@ -81189,6 +81445,22 @@
    ]
   },
   {
+   "name": "BrainTest2 (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: In-App Purchases Unlocked · About BrainTest2 · With over a zillion downloads, Brain Test: Tricky Puzzles redefined brain games. Now get more of the same exciting…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795965937_3747.webp",
+   "bundleIdentifier": "com.unicostudio.braintest2.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.24.05",
+     "date": "2026-12-21",
+     "size": 136937182,
+     "localizedDescription": "Hack feature: In-App Purchases Unlocked · About BrainTest2 · With over a zillion downloads, Brain Test: Tricky Puzzles redefined brain games. Now get more of the same exciting…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/262/app_266_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Idle Army Base: Tycoon Game LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/49/09/79/490979b4-235f-a102-9b59-c9734015db2b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
@@ -81781,7 +82053,7 @@
    ]
   },
   {
-   "name": "Minecraft LIVE|MOD",
+   "name": "Minecraft HACK|LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.mojang.minecraftpe.png",
    "bundleIdentifier": "com.mojang.minecraftpe",
@@ -82136,7 +82408,7 @@
    "name": "AfterInc. HACK|LIVE|MOD",
    "subtitle": "Required registration on iOSGodsHack Features- Unlock All DLCs & Cheats → access premium expansions and gameplay advantagesDecades after the Necroa Virus ravaged humanity, a…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b0/c2/5e/b0c25ec5-a322-29b4-7566-db54d70fcd13/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.ndemiccreations.survivors.2",
+   "bundleIdentifier": "com.ndemiccreations.survivors.3",
    "type": 2,
    "versions": [
     {
@@ -82792,7 +83064,7 @@
    "name": "TheWay LIVE|MOD",
    "subtitle": "Injected with Premium",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.thewayapp.mobile.png",
-   "bundleIdentifier": "com.thewayapp.mobile.2",
+   "bundleIdentifier": "com.thewayapp.mobile.3",
    "type": 2,
    "versions": [
     {
@@ -84312,7 +84584,7 @@
    "name": "Minutes: AI Meeting Note Taker LIVE",
    "subtitle": "MinutesAI automatically does your meeting notes and transcriptions with AI. Minutes records audio and provides word for word transcripts with speakers labels. Then, it gives…",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/6c/78/986c78d2-cf53-efbc-5be8-8dde080204b3/AppIcon-0-0-1x_U007epad-0-1-0-85-220.jpeg/512x512bb.jpg",
-   "bundleIdentifier": "ventures.slam.minutes.2",
+   "bundleIdentifier": "ventures.slam.minutes.3",
    "type": 2,
    "versions": [
     {
@@ -85781,10 +86053,26 @@
    ]
   },
   {
+   "name": "Bus Escape: Traffic Jam (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Color Sort Puzzle - The ultimate bus traffic escape experience. It’s a perfect game for mental exercise and strategic thinking · The streets are gridlocked. A massive traffic…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795390000_9919.webp",
+   "bundleIdentifier": "com.abi.busjam.sortpuzzle",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.9.55",
+     "date": "2026-12-21",
+     "size": 148640393,
+     "localizedDescription": "Color Sort Puzzle - The ultimate bus traffic escape experience. It’s a perfect game for mental exercise and strategic thinking · The streets are gridlocked. A massive traffic…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/107/app_107_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "BusEscapeTrafficJam HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.abi.busjam.sortpuzzle.png",
-   "bundleIdentifier": "com.abi.busjam.sortpuzzle",
+   "bundleIdentifier": "com.abi.busjam.sortpuzzle.2",
    "type": 2,
    "versions": [
     {
@@ -88824,7 +89112,7 @@
    "name": "SonivaMusic LIVE",
    "subtitle": "Injected with Satella",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/ai.mindveil.musicai.png",
-   "bundleIdentifier": "ai.mindveil.musicai",
+   "bundleIdentifier": "ai.mindveil.musicai.2",
    "type": 2,
    "versions": [
     {
@@ -89089,6 +89377,22 @@
      "size": 261909864,
      "localizedDescription": "Injected with IAP",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/05-09-2025/womenlose_1.7.3_IAP_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "After Inc. LIVE",
+   "subtitle": "Can you rebuild civilization after a zombie apocalypse? From the creator of Plague Inc. comes a unique blend of strategic simulation, survival city builder and ‘mini 4X’. ·…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797732788_5743.webp",
+   "bundleIdentifier": "com.ndemiccreations.survivors",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.7.3",
+     "date": "2026-12-21",
+     "size": 122872671,
+     "localizedDescription": "Can you rebuild civilization after a zombie apocalypse? From the creator of Plague Inc. comes a unique blend of strategic simulation, survival city builder and ‘mini 4X’. ·…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/313/app_305_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -91061,26 +91365,10 @@
    ]
   },
   {
-   "name": "Mini Metro+ LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/40/ea/6c/40ea6c85-1f21-18b3-130f-c348fbc5d50a/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.dinopoloclub.minimetro.arcade",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.6.1",
-     "date": "2026-12-21",
-     "size": 106720507,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.dinopoloclub.minimetro.arcade___1.6.1.ipa"
-    }
-   ]
-  },
-  {
    "name": "AfterInc LIVE|MOD",
    "subtitle": "Injected with Mods",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.ndemiccreations.survivors.png",
-   "bundleIdentifier": "com.ndemiccreations.survivors",
+   "bundleIdentifier": "com.ndemiccreations.survivors.2",
    "type": 2,
    "versions": [
     {
@@ -92069,6 +92357,22 @@
    ]
   },
   {
+   "name": "ARSim (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Premium Unlocked · About ARSim · **No subscription required to find out what ARSim can do for you.** · Practice aviation radio communication with interactive ATC…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795847195_4648.webp",
+   "bundleIdentifier": "llc.planeenglish.PlaneEnglish.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.5.17",
+     "date": "2026-12-21",
+     "size": 498981432,
+     "localizedDescription": "Hack feature: Premium Unlocked · About ARSim · **No subscription required to find out what ARSim can do for you.** · Practice aviation radio communication with interactive ATC…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/196/app_201_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Dunk Shot LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/8f/9b/1b8f9b31-7349-b0c1-00f0-d607d2e2e980/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/512x512bb.jpg",
@@ -92200,7 +92504,7 @@
    "name": "Smash Hit Hack HACK|LIVE|MOD",
    "subtitle": "Features:• Unlimited Balls• Free premium To unlock premium press button to buy it, then cancel purchase",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/96/13/90961318-b263-0267-7c20-723217bc3866/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.mediocre.smashhit",
+   "bundleIdentifier": "com.mediocre.smashhit.2",
    "type": 2,
    "versions": [
     {
@@ -93208,7 +93512,7 @@
    "name": "MusicBox: Save Music for Later LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/57/9f/5a/579f5a6e-530d-f3e7-a493-d17a4120d1c0/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-P3-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "br.com.marcosatanaka.musicbox.2",
+   "bundleIdentifier": "br.com.marcosatanaka.musicbox.3",
    "type": 2,
    "versions": [
     {
@@ -93361,6 +93665,22 @@
      "size": 28656412,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/f4652259-7eb4-4a6d-8976-f36875cb9a31.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Carrion (Hacked) HACK|LIVE|NOADS|MOD",
+   "subtitle": "with NO ADS! Then unlock the full game + DLC with a single in app purchase. No gems, hearts or virtual currency required!",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797576614_9645.webp",
+   "bundleIdentifier": "com.devolverdigital.carrion",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.5",
+     "date": "2026-12-21",
+     "size": 126232599,
+     "localizedDescription": "with NO ADS! Then unlock the full game + DLC with a single in app purchase. No gems, hearts or virtual currency required!",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/284/app_278_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -94053,22 +94373,6 @@
    ]
   },
   {
-   "name": "Papers, Please LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/97/3f/c1/973fc1ac-d8d0-028d-055d-db313fe3bd86/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
-   "bundleIdentifier": "co.3909.papersplease",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.4.12",
-     "date": "2026-12-21",
-     "size": 33296612,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/co.3909.papersplease___1.4.12.ipa"
-    }
-   ]
-  },
-  {
    "name": "GoingBalls HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.pronetis.ironballride2.png",
@@ -94136,7 +94440,7 @@
    "name": "Survival Arena: Tower Defense LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6d/a5/40/6da540d1-8899-fa7a-7d1d-d2132c9b2dfc/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "tower.defense.survival.arena",
+   "bundleIdentifier": "tower.defense.survival.arena.2",
    "type": 2,
    "versions": [
     {
@@ -99480,7 +99784,7 @@
    "name": "MafiaIIPORTbyfree HACK|LIVE|MOD",
    "subtitle": "Injected with Unlocked All Functions",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.dedsec.mafia2.png",
-   "bundleIdentifier": "com.dedsec.mafia2",
+   "bundleIdentifier": "com.dedsec.mafia2.2",
    "type": 2,
    "versions": [
     {
@@ -99969,6 +100273,22 @@
      "size": 89644480,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/1c9aefd5-496f-423a-98e6-38969be7ccd4.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Alien Shooter - The Beginning LIVE",
+   "subtitle": "\"With a wonderful array of weapons, non-stop action, splendid graphics, eerie music and a wonderful adventure setting, Alien Shooter is a game that delivers on every front.\" -…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797793900_6637.webp",
+   "bundleIdentifier": "com.sigma-team.alienshootermobile",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.2.7",
+     "date": "2026-12-21",
+     "size": 61164186,
+     "localizedDescription": "\"With a wonderful array of weapons, non-stop action, splendid graphics, eerie music and a wonderful adventure setting, Alien Shooter is a game that delivers on every front.\" -…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/337/app_327_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -100465,6 +100785,22 @@
      "size": 201640456,
      "localizedDescription": "Injected with Subscription Unlocked",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/10-07-2026/Workouts_1.2.4_Subscription_Unlocked_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Alien Shooter - Survive LIVE",
+   "subtitle": "This is a SPECIAL version of the legendary Alien Shooter game, created upon the numerous gamers' requests from all over the world! Try Survive mode, gain top results, share…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797793925_6306.webp",
+   "bundleIdentifier": "com.sigma-team.AlienShooter",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.2.4",
+     "date": "2026-12-21",
+     "size": 49857242,
+     "localizedDescription": "This is a SPECIAL version of the legendary Alien Shooter game, created upon the numerous gamers' requests from all over the world! Try Survive mode, gain top results, share…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/338/app_328_nabzclan_sidelix.ipa"
     }
    ]
   },
@@ -102081,22 +102417,6 @@
      "size": 63107097,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.ggds.hell.idle.evil.tycoon___1.2.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Farming Simulator 23 Mobile LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/2b/51/24/2b5124ec-7374-44e5-96ab-73af534e3afd/AppIcon-1x_U007emarketing-0-10-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.giants-software.fs23",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.2.0",
-     "date": "2026-12-21",
-     "size": 993219911,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.giants-software.fs23___1.2.0.ipa"
     }
    ]
   },
@@ -104200,7 +104520,7 @@
    "name": "TDS - Tower Destiny Survive LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/39/03/85/39038501-4032-1bc7-92bc-6c894f07dded/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.playstrom.hero.tower",
+   "bundleIdentifier": "com.playstrom.hero.tower.2",
    "type": 2,
    "versions": [
     {
@@ -104353,22 +104673,6 @@
      "size": 37487315,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/5460f46e-24e2-41a6-81e7-a03104741087.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Hyper Light Drifter LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/c3/37/e1/c337e14f-ffda-948e-cd37-c97548f34a23/AppIcon-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.abylight.hyperlightdrifter",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.1.7",
-     "date": "2026-12-21",
-     "size": 722418636,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.abylight.hyperlightdrifter___1.1.7.ipa"
     }
    ]
   },
@@ -109413,6 +109717,22 @@
    ]
   },
   {
+   "name": "Ally AI LIVE",
+   "subtitle": "featuring Live Voice & Vision Calls with animated avatars, Deep Research, autonomous Solo Missions, persistent Living Memory, and seamless remote access to your paired Mac &…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1797734522_6871.webp",
+   "bundleIdentifier": "vip.nabzclan.ally",
+   "type": 2,
+   "versions": [
+    {
+     "version": "beta 1.1",
+     "date": "2026-12-21",
+     "size": 6022878,
+     "localizedDescription": "featuring Live Voice & Vision Calls with animated avatars, Deep Research, autonomous Solo Missions, persistent Living Memory, and seamless remote access to your paired Mac &…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/326/app_271_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Warped Kart Racers HACK|LIVE|MOD",
    "subtitle": "Race and battle - solo or multiplayer - with the stars from American Dad!, Family Guy, King of the Hill and Solar Opposites! · Get warped into the ultimate kart racing game -…",
    "iconURL": "https://flekstore.com/img-storage/apps/984/warpedkart_icon.png",
@@ -112357,6 +112677,22 @@
    ]
   },
   {
+   "name": "Brain out2 (Hacked) HACK|LIVE|NOADS|MOD",
+   "subtitle": "Hack feature: Unlimited Hints, No Ads · About Brain out2 · \"Brain Out\" has brought a new era of puzzle-type hands and has gained a lot of popularity among players. \"Brain Out…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795389186_7536.webp",
+   "bundleIdentifier": "com.mind.quiz.brainout2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "1.0.12",
+     "date": "2026-12-21",
+     "size": 176647290,
+     "localizedDescription": "Hack feature: Unlimited Hints, No Ads · About Brain out2 · \"Brain Out\" has brought a new era of puzzle-type hands and has gained a lot of popularity among players. \"Brain Out…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/92/app_92_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "Super AI Chat: Ask Everything LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/ab/07/01ab07bb-6b1f-3b36-79fb-502fc76d6236/AppIcon-0-0-1x_U007ephone-0-0-85-220.png/512x512bb.jpg",
@@ -112952,7 +113288,7 @@
    "name": "Brainout2 HACK|LIVE|NOADS",
    "subtitle": "Injected with noads",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.mind.quiz.brainout2.png",
-   "bundleIdentifier": "com.mind.quiz.brainout2",
+   "bundleIdentifier": "com.mind.quiz.brainout2.2",
    "type": 2,
    "versions": [
     {
@@ -113605,22 +113941,6 @@
    ]
   },
   {
-   "name": "One Night at Flumpty's LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/2f/59/10/2f5910cd-be0b-0c61-39fd-1f96b15ae340/AppIcon-1x_U007emarketing-0-7-0-0-sRGB-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.clickteam.onaf1",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.0.6",
-     "date": "2026-12-21",
-     "size": 34813628,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.clickteam.onaf1___1.0.6.ipa"
-    }
-   ]
-  },
-  {
    "name": "Merge Cooking: Restaurant Game LIVE",
    "subtitle": "Lưu trữ IPA",
    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/d2/05/c8/d205c881-8ee6-baf2-ba50-af81639dab67/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
@@ -114017,22 +114337,6 @@
      "size": 81914068,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/application/19d71957-6c07-487b-953d-9532daad3759.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Ultimate Custom Night LIVE|MOD",
-   "subtitle": "NOTE: A device with at least 2 GB of RAM is required for this game to run properly.Welcome to the ultimate FNaF mashup, where you will once again be trapped alone in an office…",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f6/38/10/f63810f5-343a-8da2-3e16-fafaab7a071a/AppIcon-1x_U007epad-0-85-220-0.png/512x512bb.jpg",
-   "bundleIdentifier": "com.clickteam.ultimatecustomnight",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.0.5",
-     "date": "2026-12-21",
-     "size": 207630966,
-     "localizedDescription": "NOTE: A device with at least 2 GB of RAM is required for this game to run properly.Welcome to the ultimate FNaF mashup, where you will once again be trapped alone in an office…",
-     "downloadURL": "https://s3-storage.flekstore.com/ipa-library/FNAFultimate.ipa"
     }
    ]
   },
@@ -115873,22 +116177,6 @@
      "size": 52774149,
      "localizedDescription": "Lưu trữ IPA",
      "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.ezone.merge___1.0.2.ipa"
-    }
-   ]
-  },
-  {
-   "name": "Turmoil+ LIVE",
-   "subtitle": "Lưu trữ IPA",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/25/f9/b6/25f9b64d-fafa-45a2-7cc3-2be9259a5668/AppIcon-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
-   "bundleIdentifier": "com.gamious.turmoilplus",
-   "type": 2,
-   "versions": [
-    {
-     "version": "1.0.2",
-     "date": "2026-12-21",
-     "size": 165577884,
-     "localizedDescription": "Lưu trữ IPA",
-     "downloadURL": "https://cdn.unkeyapp.com/sign/business/com.gamious.turmoilplus___1.0.2.ipa"
     }
    ]
   },
@@ -123797,6 +124085,22 @@
    ]
   },
   {
+   "name": "APEX Racer (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Hack feature: Premium Unlocked · About APEX Racer · Enjoy the thrills of racing, tuning, customization, and the best of car culture - in pixel style! · RETRO PLUS! · Using the…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795385880_3659.webp",
+   "bundleIdentifier": "com.pixeldev.APEXRacers.2",
+   "type": 2,
+   "versions": [
+    {
+     "version": "0.9.87",
+     "date": "2026-12-21",
+     "size": 178192822,
+     "localizedDescription": "Hack feature: Premium Unlocked · About APEX Racer · Enjoy the thrills of racing, tuning, customization, and the best of car culture - in pixel style! · RETRO PLUS! · Using the…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/66/app_66_nabzclan_sidelix.ipa"
+    }
+   ]
+  },
+  {
    "name": "WQFiles HACK|LIVE",
    "subtitle": "Worse Query FilesWQ Files is a file browser, app data manager and cache cleaner for iOS 26 and 27. \"WQ\" stands for worse_query, the sandbox technique it is built on. It reaches…",
    "iconURL": "https://i.imgur.com/dWv1GFA.png",
@@ -125864,7 +126168,7 @@
    "name": "MagicSort LIVE",
    "subtitle": "Injected with IAP",
    "iconURL": "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.grandgames.magicsort.png",
-   "bundleIdentifier": "com.grandgames.magicsort.2",
+   "bundleIdentifier": "com.grandgames.magicsort.3",
    "type": 2,
    "versions": [
     {
@@ -125873,6 +126177,22 @@
      "size": 208037111,
      "localizedDescription": "Injected with IAP",
      "downloadURL": "https://github.com/apptesters-org/AppTesters_Repo/releases/download/16-12-2025/MagicSort_0.0.1906_IAP_%40thisismanpreets_apptesters.org.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Car Match (Hacked) HACK|LIVE|MOD",
+   "subtitle": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" · About Car Match · Discover Car Match! · Embark on a thrilling journey where every move brings excitement. This engaging…",
+   "iconURL": "https://appstore.nabzclan.vip/images/1795389364_9036.webp",
+   "bundleIdentifier": "com.grandgames.carmatch",
+   "type": 2,
+   "versions": [
+    {
+     "version": "0.0.1117",
+     "date": "2026-12-21",
+     "size": 203274188,
+     "localizedDescription": "Features: ▎Free purchases: Click \"Buy,\" then \"Cancel.\" · About Car Match · Discover Car Match! · Embark on a thrilling journey where every move brings excitement. This engaging…",
+     "downloadURL": "https://appstore.sidelix.vip/repos/download/95/app_95_nabzclan_sidelix.ipa"
     }
    ]
   },
