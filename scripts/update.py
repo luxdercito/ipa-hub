@@ -105,32 +105,108 @@ def load_pinned():
     return PINNED_DEFAULT
 
 
-def _ver_key(a):
-    m = re.search(r"(\d+(?:\.\d+)*)", str(a.get("version") or ""))
+# Featured groups: shown right after the pinned tops, newest version of each
+# app on top. Edit groups.json to override; group order = dict key order.
+GROUPS_DEFAULT = {
+    "social": ["facebook", "instagram", "tiktok", "messenger", "whatsapp", "snapchat",
+               "discord", "telegram", "twitter", "reddit", "threads", "pinterest",
+               "signal secure", "weibo", "微博"],
+    "music": ["spotify", "soundcloud", "youtube music", "metrolist", "tidal",
+              "deezer", "amazon music"],
+}
+
+
+def load_groups():
+    try:
+        with open("groups.json") as f:
+            data = json.load(f)
+        ok = (isinstance(data, dict)
+              and all(isinstance(v, list) and all(isinstance(k, str) for k in v)
+                      for v in data.values()))
+        if ok:
+            return data
+        print("groups.json is not a dict of keyword lists; using defaults")
+    except FileNotFoundError:
+        return GROUPS_DEFAULT
+    except Exception as e:
+        print(f"groups.json invalid ({e}); using defaults")
+    return GROUPS_DEFAULT
+
+
+def _ver_parts(v):
+    m = re.search(r"(\d+(?:\.\d+)*)", str(v or ""))
     parts = [int(x) for x in m.group(1).split(".")] if m else [0]
     while len(parts) < 4:
         parts.append(0)
     return tuple(parts[:4])
 
 
-def order_live(live, pinned_names):
-    """Pinned apps first; the rest sorted by version desc, then bundleId, then name."""
+def _ver_key(a):
+    return _ver_parts(a.get("version"))
+
+
+def _app_family(a):
+    """App family = name without numbers: 'Tiktok 48.2.0 LRD Moe' -> 'tiktok lrd moe'.
+    Lets us show only the newest release of each app inside a featured group."""
+    nm = (a.get("name") or "").lower()
+    nm = re.sub(r"\d+(?:\.\d+)*", "", nm)
+    nm = re.sub(r"\b\d+\b", "", nm)
+    return re.sub(r"\s+", " ", nm).strip()
+
+
+def group_family(a, keywords):
+    """Group keyword this app belongs to (matched in name or bundle id)."""
+    blob = f"{a.get('name') or ''} {a.get('bundleIdentifier') or ''}".lower()
+    for kw in keywords:
+        if kw in blob:
+            return kw
+    return None
+
+
+def order_source(live, pinned_names, groups):
+    """Order: pinned tops, then featured groups (newest release per app family,
+    newest on top), then everything else by version desc -> bundleId -> name."""
     by_name = {}
     for a in live:
         by_name.setdefault((a.get("name") or "").strip().lower(), a)
-    pinned, pinned_ids, missing = [], set(), []
+    pinned, placed_ids, missing = [], set(), []
     for p in pinned_names:
         key = p.strip().lower()
         a = by_name.get(key)
-        if a and a["bundleIdentifier"] not in pinned_ids:
+        if a and a["bundleIdentifier"] not in placed_ids:
             pinned.append(a)
-            pinned_ids.add(a["bundleIdentifier"])
+            placed_ids.add(a["bundleIdentifier"])
         else:
             missing.append(p)
-    rest = [a for a in live if a["bundleIdentifier"] not in pinned_ids]
+
+    groups_out = []
+    placed_fams = set()
+    for gname, keywords in groups.items():
+        # newest release wins within each app family; one entry per family.
+        # A family claimed by an earlier group never repeats in a later one.
+        best = {}
+        for a in live:
+            if a["bundleIdentifier"] in placed_ids:
+                continue
+            if group_family(a, keywords) is None:
+                continue
+            fam = _app_family(a)
+            if not fam or fam in placed_fams:
+                continue
+            prev = best.get(fam)
+            if prev is None or _ver_key(a) > _ver_key(prev):
+                best[fam] = a
+        fams = sorted(best.items(), key=lambda kv: (_ver_key(kv[1]), kv[0]), reverse=True)
+        groups_out.extend(app for _, app in fams)
+        for fam, app in fams:
+            placed_fams.add(fam)
+            placed_ids.add(app["bundleIdentifier"])
+        print(f"group {gname}: {len(fams)} apps")
+
+    rest = [a for a in live if a["bundleIdentifier"] not in placed_ids]
     rest.sort(key=lambda a: (a["bundleIdentifier"], (a.get("name") or "").lower()))
     rest.sort(key=_ver_key, reverse=True)
-    return pinned + rest, missing
+    return pinned + groups_out + rest, missing
 
 
 HACK_RE = re.compile(
@@ -377,7 +453,7 @@ def main():
 
     # 4) source.json — AltStore v2, live apps only
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    ordered_live, pinned_missing = order_live(live, load_pinned())
+    ordered_live, pinned_missing = order_source(live, load_pinned(), load_groups())
     if pinned_missing:
         print("pinned names not found in live set (skipped):", pinned_missing)
     source = {
