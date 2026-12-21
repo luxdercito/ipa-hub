@@ -83461,9 +83461,9 @@
    ]
   },
   {
-   "name": "Delta Executor for Roblox 🟢",
-   "subtitle": "Official websiteExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/61/ab/1461ab5d-5655-b0dd-ea1c-9ef8019dbc65/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+    "name": "Delta Executor for Roblox 🟢",
+    "subtitle": "[Official website](https://delta-executor.com/)\nExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
+    "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/61/ab/1461ab5d-5655-b0dd-ea1c-9ef8019dbc65/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
    "bundleIdentifier": "com.jawad.deltaexrbxstudio",
    "type": 2,
    "versions": [
