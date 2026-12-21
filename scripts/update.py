@@ -155,10 +155,16 @@ def _app_family(a):
 
 
 def group_family(a, keywords):
-    """Group keyword this app belongs to (matched in name or bundle id)."""
+    """Group keyword this app belongs to (matched in name or bundle id).
+    A keyword prefixed with "src:" matches the app's source feeds instead
+    (e.g. "src:wuxu" = apps that come from the wuxu feed)."""
     blob = f"{a.get('name') or ''} {a.get('bundleIdentifier') or ''}".lower()
     for kw in keywords:
-        if kw in blob:
+        kw = str(kw).lower()
+        if kw.startswith("src:"):
+            if kw[4:] in (a.get("src") or ""):
+                return kw
+        elif kw in blob:
             return kw
     return None
 
