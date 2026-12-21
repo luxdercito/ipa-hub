@@ -87,7 +87,7 @@ function load(){
 }
 function match(a){
   if(q){
-    const s=((a.display_name||a.name)+' '+a.name+' '+(a.brief||'')+' '+a.bundleIdentifier+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
+    const s=(a.name+' '+(a.brief||'')+' '+a.bundleIdentifier+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
     if(!s.includes(q)) return false;
   }
   if(filter==='live' && a.status!=='live') return false;
@@ -107,10 +107,11 @@ function row(a){
   const dl=a.ipa_url?`<a class="dl" href="${a.ipa_url}" target="_blank" rel="noopener">Descargar</a>`:'';
   const pg=a.page_url?`<a class="pg" href="${a.page_url}" target="_blank" rel="noopener">Página</a>`:'';
   const br=a.brief?`<div class="sub brief">${a.brief}</div>`:'';
-  const nm=a.display_name||a.name||a.bundleIdentifier;
+  const nm=a.name||a.bundleIdentifier;
+  const emo=(a.hacked?'⚙️':'')+(a.status==='live'?'🟢':'');
   el.innerHTML=icon+
     `<div class="info"><div class="name">${nm}</div>`+
-    `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${size}</div>`+br+
+    `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${emo}${size}</div>`+br+
     `<div class="badges">${badges}</div></div>`+
     `<div class="act">${dl}${pg}</div>`;
   return el;

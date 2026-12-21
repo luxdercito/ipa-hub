@@ -265,63 +265,26 @@ def entry_urls(a):
 
 
 def brief_of(a):
-    """One-line description of what the mod does (kept short for the UI/source)."""
-    raw = (a.get("localizedDescription") or a.get("description") or a.get("subtitle") or "").strip()
-    raw = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", raw)          # markdown links -> text
-    raw = re.sub(r"\s*\n\s*", " · ", raw)
-    raw = re.sub(r"\s+", " ", raw)
-    # drop "Download X ... IPA for iPhone — " style prefix, keep the features part
-    for sep in (" — ", " – ", " - "):
-        idx = raw.find(sep)
-        if 20 <= idx < 120:
-            raw = raw[idx + len(sep):]
-            break
-    raw = re.sub(r"^(download|install)\b[^.]{0,80}?\b(?:iphone|ipad|ios|device)\b[^.]{0,40}\.?\s*", "", raw, flags=re.I)
-    raw = re.sub(r"install (via|on|through|using) [^.;]{0,50}(,)?\s*(no pc needed|without a computer|no computer needed|no mac needed)", "", raw, flags=re.I)
-    raw = raw.strip(" ·|-.—–")
-    if len(raw) > 180:
-        raw = raw[:177].rsplit(" ", 1)[0] + "…"
-    return raw
+    """Description kept VERBATIM as it comes from the source page.
+    No rephrasing, no truncation, no markdown stripping."""
+    return (a.get("localizedDescription") or a.get("description") or a.get("subtitle") or "").strip()
 
 
-NOADS_RE = re.compile(
-    r"(no[\s-]?ads?|ad[\s-]?free|adblock|ad[\s-]?blocker|without[\s-]?ads?|zero[\s-]?ads?|"
-    r"ads?[\s-]?(?:removed|blocked|gone)|remove[ds]?[\s-]+ads?|advertisements?[\s-]+removed)",
-    re.I,
-)
-MOD_RE = re.compile(
-    r"\b(mod(?:ded|s)?|tweak(?:ed|s)?|hack(?:ed|s)?|crack(?:ed)?|premium(?: unlocked)?|"
-    r"unlock(?:ed)?|vip|god ?mode|auto ?win|cheat|infinite|unlimited|"
-    r"free (?:premium|iap|in-?app)|lifetime|jailbreak|bypass|"
-    r"plus|ultimate|rebirth|rebron|reborn|olymp|nebula|cercube|uyou)\b|\+\+",
-    re.I,
-)
 
-
-def tag_flags(hacked, kamo, is_live, name, brief):
-    """Ordered tags HACK|LIVE|KAMO|NOADS|MOD next to the real app name."""
-    flags = []
-    if hacked:
-        flags.append("HACK")
-    if is_live:
-        flags.append("LIVE")
-    if kamo:
-        flags.append("KAMO")
-    blob = f"{name} {brief}"
-    if NOADS_RE.search(blob):
-        flags.append("NOADS")
-    if MOD_RE.search(blob):
-        flags.append("MOD")
-    return flags
+def status_emojis(a):
+    """Status emojis: ⚙️ = modified/hacked app, 🟢 = live (URL verified 200)."""
+    out = []
+    if a.get("hacked"):
+        out.append("⚙️")
+    if a.get("status") == "live":
+        out.append("🟢")
+    return "".join(out)
 
 
 def name_with_flags(a):
-    """Real name + ' HACK|LIVE|KAMO|NOADS|MOD' tags (only the ones that apply)."""
-    flags = tag_flags(a["hacked"], a["kamo"], a.get("status") == "live",
-                      a.get("name") or "", a.get("brief") or "")
-    if not flags:
-        return a.get("name") or ""
-    return f"{a['name']} {'|'.join(flags)}"
+    """Real name + status emojis (⚙️ hackeada, 🟢 live)."""
+    emo = status_emojis(a)
+    return f"{a.get('name') or ''} {emo}" if emo else (a.get("name") or "")
 
 
 def normalize(a, src):
@@ -406,29 +369,12 @@ def main():
 
     allapps = sorted(merged.values(), key=lambda x: (x["name"] or "").lower())
 
-    # AltStore/LiveContainer requires unique display bundle ids: suffix
-    # variants that share a base id (.2, .3, ...) so every mod variant
-    # shows up as its own installable app in LiveContainer's list.
-    # Collisions with an app whose OWN base id already ends in that
-    # number (e.g. "com.facebook.Messenger.2" vs base "com.facebook.Messenger")
-    # are skipped: a free number is picked instead.
-    used = set()
+    # Several versions/variants of the same app keep the ORIGINAL
+    # bundleIdentifier (no numeric suffixes): dedupe is by bid+name, so
+    # "YouTube" and "YouTubeOLED" that share com.google.ios.youtube are
+    # both listed with that same id.
     for a in allapps:
         a["display_bid"] = a["bundleIdentifier"]
-        used.add(a["display_bid"])
-    seen_bids = {}
-    for a in allapps:
-        base = a["bundleIdentifier"]
-        n = seen_bids.get(base, 0) + 1
-        seen_bids[base] = n
-        if n > 1:
-            cand = f"{base}.{n}"
-            k = 2
-            while cand in used:
-                cand = f"{base}.{n}.{k}"
-                k += 1
-            a["display_bid"] = cand
-            used.add(cand)
     for a in allapps:
         a.setdefault("status", "no_url" if not a["ipa_url"] else "unverified")
         a.setdefault("checked_size", 0)
@@ -470,10 +416,11 @@ def main():
         "apps": [],
     }
     for a in ordered_live:
+        a["status"] = "live"  # source.json only carries live apps
         real_name = a["name"] or a["bundleIdentifier"]
         brief = (a.get("brief") or "").strip()
-        flags = tag_flags(a["hacked"], a["kamo"], True, real_name, brief)
-        name = f"{real_name} {'|'.join(flags)}" if flags else real_name
+        emo = status_emojis(a)
+        name = f"{real_name} {emo}" if emo else real_name
         subtitle = " · ".join([brief] if brief else [])
         source["apps"].append({
             "name": name,

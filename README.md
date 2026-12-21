@@ -127,28 +127,29 @@ También se puede forzar: GitHub → repo → **Actions → "Update IPA list" �
 Última regeneración (estado real): **24.139 apps únicas** | **12.124 live**
 | 20.149 con URL directa | 7.460 dead | 8.032 hackeadas | 263 de Kamo.
 
-## Nombres con identificadores, descripción breve y variantes
+## Nombres con emojis, descripción breve y variantes
 
-Cada app de `source.json` muestra su nombre real más los identificadores
-que le aplican, en el orden fijo `HACK|LIVE|KAMO|NOADS|MOD`:
+Cada app de `source.json` lleva su nombre real seguido de los emojis que le
+aplican:
 
-- **HACK** — es una app modificada (mod/tweak/crack/premium)
-- **LIVE** — la URL de descarga respondió 200 en la última verificación
-- **KAMO** — proviene de los feeds de Kamo Hacks
-- **NOADS** — quita anuncios
-- **MOD** — versión modificada / cliente alternativo
+- **⚙️** — app modificada/hackeada (mod, tweak, crack, premium)
+- **🟢** — live: la URL de descarga respondió 200 en la última verificación
 
-Ejemplo: `YouTube++ HACK|LIVE|MOD` · `GTA V Port HACK|LIVE|KAMO` ·
-`SoundCloud AdFree HACK|NOADS`.
+Ejemplo: `YouTube++ ⚙️🟢` · `Messenger ⚙️🟢` · `Minecraft 🟢`.
+
+En la web los emojis van **luego de la versión** (`Nombre — v1.2.3 ⚙️🟢`),
+no pegados al nombre; en LiveContainer/SideStore van al lado del nombre
+(única posición que el formato AltStore permite).
 
 La descripción corta de qué hace el mod (tomada tal cual del feed) va en
 el `subtitle` y en `versions[0].localizedDescription` de `source.json`, y
-como `brief` + `display_name` en `data.json` / la web.
+como `brief` en `data.json` / la web.
 
 Los nombres se conservan **verbatim** desde el feed (Facebook++, YouTube++,
 YouTubeOLED, SoundCloud AdFree, Wolf for Facebook…) para que la lista
-identifique qué variante es. El orden respeta `pinned.json` + sort por
-versión desc → bundleId → nombre.
+identifique qué variante es. El orden respeta `pinned.json` → grupos de
+`groups.json` (social, music, wuxu) → sort por versión desc → bundleId →
+nombre.
 
 ## Notas
 
