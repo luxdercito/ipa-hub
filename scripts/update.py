@@ -544,17 +544,44 @@ def main():
         "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
         "apps": [],
     }
+    # Helper to strip markdown links like [text](url) -> text
+    def clean_markdown(text):
+        if not text:
+            return ""
+        return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text).strip()
+
+    # Move Delta Executor to position #1 in ordered_live dynamically
+    delta_app = None
+    other_live = []
     for a in ordered_live:
+        bid = a.get("display_bid") or a.get("bundleIdentifier") or ""
+        name = (a.get("name") or "").lower()
+        if bid == "com.jawad.deltaexrbxstudio" or "delta executor" in name:
+            if not delta_app:
+                delta_app = a
+        else:
+            other_live.append(a)
+
+    final_live = ([delta_app] if delta_app else []) + other_live
+
+    for a in final_live:
         a["status"] = "live"  # source.json only carries live apps
         real_name = a["name"] or a["bundleIdentifier"]
-        brief = (a.get("brief") or "").strip()
+        raw_brief = (a.get("brief") or "").strip()
+        brief = clean_markdown(raw_brief)
         emo = status_emojis(a)
         name = f"{real_name} {emo}" if emo else real_name
         subtitle = " · ".join([brief] if brief else [])
+        
+        # Ensure Delta gets a reliable icon if missing
+        icon_url = a.get("icon_url") or ""
+        if (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or "delta executor" in (a.get("name") or "").lower()) and not icon_url:
+            icon_url = "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png"
+
         source["apps"].append({
             "name": name,
             "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
-            "iconURL": a["icon_url"],
+            "iconURL": icon_url,
             "bundleIdentifier": a["display_bid"],
             "type": 2,
             "versions": [{
