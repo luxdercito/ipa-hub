@@ -3,3 +3,4 @@ __pycache__/
 .secret/
 AGENTS.md
 ponytail.md
+.atomcode/
