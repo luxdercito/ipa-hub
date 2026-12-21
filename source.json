@@ -2,59 +2,8 @@
   "name": "IPA Hub",
   "identifier": "com.luxder.iosboom-dedup-hash",
   "apiVersion": "v2",
-  "subtitle": "12,095 modded iOS apps - dedup by IPA hash, Delta & games first (auto-updated)",
+  "subtitle": "11,299 modded iOS apps - Delta original first, games & social (auto-updated)",
   "apps": [
-    {
-      "name": "Delta Executor for Roblox \ud83d\udfe2",
-      "subtitle": "[Official website](https://delta-executor.com/)\nExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-      "iconURL": "https://flekstore.com/img-storage/apps/1113/roblox_icon.png",
-      "bundleIdentifier": "roblox.1113",
-      "type": 2,
-      "versions": [
-        {
-          "version": "2.747",
-          "date": "2026-12-21",
-          "size": 151044365,
-          "localizedDescription": "[Official website](https://delta-executor.com/)\nExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-          "downloadURL": "https://s3-storage.flekstore.com/ipa-library/roblox.ipa"
-        }
-      ],
-      "_p": 1
-    },
-    {
-      "name": "Delta \ud83d\udfe2",
-      "subtitle": "Delta offers access to games for: Nintendo Super Nintendo Nintendo 64 Game Boy Color Game Boy Advance Download files only for Nintendo, Super Nintendo, Nintendo 64, GB Color, GBA! Link to games You can download the ROMs from the link above. After downloading unzip it and open using Delta \"Copy to Delta\".",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3b/99/07/3b990727-e76d-63d5-f890-30e7ed01f734/Icon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-85-220.png/512x512bb.jpg",
-      "bundleIdentifier": "com.delta.iphone.ver1",
-      "type": 2,
-      "versions": [
-        {
-          "version": "2.0.0",
-          "date": "2026-12-21",
-          "size": 208113496,
-          "localizedDescription": "Delta offers access to games for: Nintendo Super Nintendo Nintendo 64 Game Boy Color Game Boy Advance Download files only for Nintendo, Super Nintendo, Nintendo 64, GB Color, GBA! Link to games You can download the ROMs from the link above. After downloading unzip it and open using Delta \"Copy to Delta\".",
-          "downloadURL": "https://s3-storage.flekstore.com/ipa-library/delta.ipa"
-        }
-      ],
-      "_p": 1
-    },
-    {
-      "name": "Delta Executor for Roblox \ud83d\udfe2",
-      "subtitle": "Official websiteExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/2d/ab/d42dabbd-6de6-baef-5936-9994f6792a46/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg",
-      "bundleIdentifier": "com.delta-executor.games",
-      "type": 2,
-      "versions": [
-        {
-          "version": "2.743",
-          "date": "2026-12-21",
-          "size": 151044365,
-          "localizedDescription": "Official websiteExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
-          "downloadURL": "https://s3-storage.flekstore.com/ipa-library/roblox.ipa"
-        }
-      ],
-      "_p": 1
-    },
     {
       "name": "Delta Executor for Roblox \ud83d\udfe2",
       "subtitle": "[Official website](https://delta-executor.com/)\nExplore how Roblox Delta Executor is transforming the landscape of Roblox scripting, offering a host of premium features and industry-leading support, all free of charge, to users worldwide, revolutionizing the scripting experience for millions.",
