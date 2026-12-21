@@ -30,6 +30,10 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .b.dead{color:var(--bad);border-color:var(--bad)}
 .b.kamo{color:var(--warn);border-color:var(--warn)}
 .b.hack{color:var(--acc);border-color:var(--acc)}
+.hero{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.hero-num{background:linear-gradient(135deg,#16233c,#10151f);border:1px solid #273047;border-radius:12px;padding:10px 18px;min-width:132px;text-align:center}
+.hero-num b{font-size:24px;color:var(--acc);display:block;line-height:1.25}
+.hero-num span{color:var(--mut);font-size:11px}
 .act{display:flex;gap:6px;flex:none}
 .act a{display:inline-block;text-decoration:none}
 .dl{background:var(--acc);color:#fff!important;padding:8px 14px;border-radius:8px}
@@ -43,6 +47,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 <header>
   <h1>IPA Hub — descargas verificadas <span id="upd" style="color:var(--mut);font-weight:400;font-size:12px"></span></h1>
   <div class="stats" id="stats">Cargando lista…</div>
+  <div class="hero" id="hero"></div>
   <div class="controls">
     <input id="q" type="search" placeholder="Buscar app, bundle id, feed…" autocomplete="off">
     <button id="fAll" class="on">Todas</button>
@@ -59,16 +64,22 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 let APPS=[], STAT=null, page=0, PER=120, filter='all', q='';
 const $=id=>document.getElementById(id);
 
+const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
 function load(){
   fetch('data.json').then(r=>r.json()).then(d=>{
     APPS=d.apps; STAT=d.stats;
     $('upd').textContent='· actualizado '+(d.updated_at||'').slice(0,16).replace('T',' ');
     $('stats').innerHTML =
-      `<span><b>${STAT.live}</b> live</span>`+
-      `<span><b>${STAT.with_url}</b> con URL</span>`+
-      `<span><b>${STAT.total_unique}</b> apps</span>`+
-      `<span><b>${STAT.kamo}</b> Kamo</span>`+
-      `<span><b>${STAT.hacked}</b> hackeadas</span>`;
+      `<span><b>${plus(STAT.live)}</b> live</span>`+
+      `<span><b>${plus(STAT.with_url)}</b> con URL</span>`+
+      `<span><b>${plus(STAT.total_unique)}</b> apps</span>`+
+      `<span><b>${plus(STAT.kamo)}</b> Kamo</span>`+
+      `<span><b>${plus(STAT.hacked)}</b> hackeadas</span>`;
+    $('hero').innerHTML =
+      `<div class="hero-num"><b>${plus(STAT.live)}</b><span>IPAs descargables live</span></div>`+
+      `<div class="hero-num"><b>${plus(STAT.total_unique)}</b><span>apps en esta base de datos</span></div>`+
+      `<div class="hero-num"><b>${plus(STAT.hacked)}</b><span>apps modificadas</span></div>`+
+      `<div class="hero-num"><b>${Object.keys(STAT.feeds||{}).filter(f=>STAT.feeds[f]>0).length}+</b><span>fuentes agregadas</span></div>`;
     render();
   }).catch(e=>{ $('stats').textContent='Error cargando data.json: '+e; });
 }

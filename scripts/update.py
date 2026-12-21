@@ -22,6 +22,14 @@ FEEDS = [
     ("buildstore", "https://raw.githubusercontent.com/drphe/KhoIPA/refs/heads/main/upload/repo.buildstore.json", "dict.apps", True),
     ("apptesters", "https://repository.apptesters.org/apps.json", "dict.apps", True),
     ("nabzclan", "https://appstore.nabzclan.vip/repos/scarlet.php", "dict.categories", True),
+    # cypwn — big modded-IPA library, all entries carry direct URLs
+    ("cypwn", "https://ipa.cypwn.xyz/cypwn.json", "dict.apps", True),
+    # external IPA libraries (LiveContainer "Sources") — optional, deduped by bundle id
+    ("wuxu", "https://wuxu1.github.io/wuxu-complete-plus.json", "dict.apps", False),
+    ("swaggy", "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json", "dict.apps", False),
+    ("quantum", "https://quarksources.github.io/dist/quantumsource.min.json", "dict.apps", False),
+    ("quantum2", "https://quarksources.github.io/dist/quantumsource%2B%2B.min.json", "dict.apps", False),
+    ("sidestore", "https://community-apps.sidestore.io/sidecommunity.json", "dict.apps", False),
     # optional: Kamo direct-link feeds (flekstore / fastsign / unkeyapp URLs)
     ("lite", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.lite.json", "dict.apps", False),
     ("flekstore", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.flekstore.json", "dict.apps", False),
@@ -31,6 +39,60 @@ FEEDS = [
     ("minoa", "https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json", "dict.apps", False),
 ]
 NABZCLAN_CATEGORIES = ["Tweaked", "Utilities", "Games", "Newly Added"]
+
+# Pinned apps: always shown first in source.json. Edit pinned.json to override
+# the names (exact app names from the live set; missing names are skipped).
+# Names must match an app name present in the live set, otherwise they are skipped.
+PINNED_DEFAULT = [
+    "GTA V Port", "Geometry Dash", "Hill Climb 2", "Standoff 2", "9Kings",
+    "InShot", "Car Parking Hack", "Pokemon Cafe Hack", "Royal Match Hack",
+    "Candy Crush Saga", "Clash of Clan", "Subway Surfers City", "Trophy Hunter",
+    "DUST: Dirt ATV Offroad Racing", "Gridpunk", "Battleheart 2", "Messenger",
+    "Superstore Story 3D", "Rising Racer", "Loon - KamoHack", "Township Hack",
+]
+
+
+def load_pinned():
+    try:
+        with open("pinned.json") as f:
+            names = json.load(f)
+            if isinstance(names, list) and all(isinstance(x, str) for x in names):
+                return names
+            print("pinned.json is not a list of names; using defaults")
+    except FileNotFoundError:
+        return PINNED_DEFAULT
+    except Exception as e:
+        print(f"pinned.json invalid ({e}); using defaults")
+    return PINNED_DEFAULT
+
+
+def _ver_key(a):
+    m = re.search(r"(\d+(?:\.\d+)*)", str(a.get("version") or ""))
+    parts = [int(x) for x in m.group(1).split(".")] if m else [0]
+    while len(parts) < 4:
+        parts.append(0)
+    return tuple(parts[:4])
+
+
+def order_live(live, pinned_names):
+    """Pinned apps first; the rest sorted by version desc, then bundleId, then name."""
+    by_name = {}
+    for a in live:
+        by_name.setdefault((a.get("name") or "").strip().lower(), a)
+    pinned, pinned_ids, missing = [], set(), []
+    for p in pinned_names:
+        key = p.strip().lower()
+        a = by_name.get(key)
+        if a and a["bundleIdentifier"] not in pinned_ids:
+            pinned.append(a)
+            pinned_ids.add(a["bundleIdentifier"])
+        else:
+            missing.append(p)
+    rest = [a for a in live if a["bundleIdentifier"] not in pinned_ids]
+    rest.sort(key=lambda a: (a["bundleIdentifier"], (a.get("name") or "").lower()))
+    rest.sort(key=_ver_key, reverse=True)
+    return pinned + rest, missing
+
 
 HACK_RE = re.compile(
     r"\b(crack|cracked?|modded?|mod menu|hack(ed|s)?|tweak(ed|s)?|unlocked?|"
@@ -186,6 +248,9 @@ def main():
 
     # 4) source.json — AltStore v2, live apps only
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ordered_live, pinned_missing = order_live(live, load_pinned())
+    if pinned_missing:
+        print("pinned names not found in live set (skipped):", pinned_missing)
     source = {
         "name": "iosboom + Kamo — Verified Downloadable IPAs",
         "identifier": "com.luxder.iosboom-verified",
@@ -193,7 +258,7 @@ def main():
         "subtitle": f"{len(live)} modded iOS apps with verified direct download links (auto-updated daily)",
         "apps": [],
     }
-    for a in live:
+    for a in ordered_live:
         source["apps"].append({
             "name": a["name"] or a["bundleIdentifier"],
             "iconURL": a["icon_url"],
@@ -209,7 +274,12 @@ def main():
     with open("source.json", "w") as f:
         json.dump(source, f, indent=1, ensure_ascii=False)
 
-    # 5) web/data.json — everything with a URL, status included
+    # 5) web/data.json — everything with a URL, status included.
+    # Live apps come first in the same order as source.json; the rest after.
+    live_ids = {a["bundleIdentifier"] for a in live}
+    nonlive = [a for a in allapps if a["bundleIdentifier"] not in live_ids
+               and (a.get("ipa_url") or a.get("page_url"))]
+    data_apps = ordered_live + nonlive
     data = {
         "updated_at": verified_at,
         "stats": {
@@ -224,7 +294,7 @@ def main():
         "apps": [
             {k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
                                "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")}
-            for a in allapps if a.get("ipa_url") or a.get("page_url")
+            for a in data_apps
         ],
     }
     with open("data.json", "w") as f:
