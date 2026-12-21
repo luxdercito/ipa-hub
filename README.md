@@ -5,8 +5,10 @@ tweaks, premium-unlocked) con **enlaces de descarga directos verificados**.
 La página web lista todo con búsqueda y descarga individual; el
 `source.json` se usa en LiveContainer / SideStore / AltStore / ESign / Feather.
 
-- Web: `https://luxdercito.github.io/kamo-ipa-links/`
-- Source LiveContainer/SideStore: `https://luxdercito.github.io/kamo-ipa-links/source.json`
+- Web: `https://luxdercito.github.io/ipa-hub/`
+- Source LiveContainer/SideStore: `https://luxdercito.github.io/ipa-hub/source.json`
+- Source (raw): `https://raw.githubusercontent.com/luxdercito/ipa-hub/main/source.json`
+- Repo: `https://github.com/luxdercito/ipa-hub`
 
 ## ¿De dónde se recopilan los datos?
 
