@@ -47,6 +47,23 @@ FEEDS = [
     ("youproextra", "https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json", "dict.apps", False),
     ("ripestore", "https://github.com/RipeStore/repos/raw/refs/heads/main/RipeStore.json", "dict.apps", False),
     ("altcomplete", "https://raw.githubusercontent.com/QuarkSources/quarksources.github.io/main/altstore-complete.json", "dict.apps", False),
+    # optional: mega-aggregators (each merges dozens of public sources)
+    ("accretion", "https://getaccretion.github.io/source.json", "dict.apps", False),
+    ("rg_merged", "https://raw.githubusercontent.com/R0GUEEE/sidestore-sources/main/sources/merged.json", "dict.apps", False),
+    # optional: official / tool & emulator sources
+    ("omni", "https://raw.githubusercontent.com/Omni-Development/The-Omni-Repository/refs/heads/main/app-repo.json", "dict.apps", False),
+    ("kb01111", "https://kb01111.github.io/Sideload-Sources/source.json", "dict.apps", False),
+    ("burrito", "https://burritosoftware.github.io/altstore/channels/burritosource.json", "dict.apps", False),
+    ("ish", "https://ish.app/altstore.json", "dict.apps", False),
+    ("oatmeal", "https://altstore.oatmealdome.me", "dict.apps", False),
+    ("manic", "https://apps.manicemu.site/altstore", "dict.apps", False),
+    ("flycast", "https://github.com/chachillie/Flycast-iOS/raw/refs/heads/main/flycast-ios.json", "dict.apps", False),
+    ("odyssey", "https://theodyssey.dev/altstore/odysseysource.json", "dict.apps", False),
+    ("geode", "https://ios-repo.geode-sdk.org/altsource/main.json", "dict.apps", False),
+    ("crystall1ne", "https://alt.crystall1ne.dev", "dict.apps", False),
+    ("retrosekai", "https://repo.untitledcharts.com", "dict.apps", False),
+    ("pokemmo", "https://pokemmo.eu/altstore/", "dict.apps", False),
+    ("mona", "https://raw.githubusercontent.com/delia-cheminot/mona-hrt/refs/heads/main/ios_source.json", "dict.apps", False),
     # optional (dead today, but retried every run)
     ("zxcvbn", "https://aio.zxcvbn.fyi/r/repo.altstore.json", "dict.apps", False),
     ("swaggy_mirror", "https://swaggy.grr.ovh/repo.json", "dict.apps", False),
@@ -54,6 +71,11 @@ FEEDS = [
     ("foxster", "https://therealfoxster.github.io/altsource-v1/", "dict.apps", False),
     ("ucerts", "https://repo.ucerts.io/apps.json", "dict.apps", False),
     ("minoa", "https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json", "dict.apps", False),
+    ("melonnex", "https://git.ryujinx.app/melonx/emu/-/raw/XC-ios-ht/source.json", "dict.apps", False),
+    ("ignited", "https://altstore.ignitedemulator.com/", "dict.apps", False),
+    ("yattee", "https://repos.yattee.stream/alt/apps.json", "dict.apps", False),
+    ("9ani", "https://9ani.app/api/altstore", "dict.apps", False),
+    ("countdown", "https://neoarz.github.io/Countdown-App/Countdown.json", "dict.apps", False),
 ]
 NABZCLAN_CATEGORIES = ["Tweaked", "Utilities", "Games", "Newly Added"]
 
@@ -305,15 +327,26 @@ def main():
     # AltStore/LiveContainer requires unique display bundle ids: suffix
     # variants that share a base id (.2, .3, ...) so every mod variant
     # shows up as its own installable app in LiveContainer's list.
+    # Collisions with an app whose OWN base id already ends in that
+    # number (e.g. "com.facebook.Messenger.2" vs base "com.facebook.Messenger")
+    # are skipped: a free number is picked instead.
+    used = set()
+    for a in allapps:
+        a["display_bid"] = a["bundleIdentifier"]
+        used.add(a["display_bid"])
     seen_bids = {}
     for a in allapps:
         base = a["bundleIdentifier"]
         n = seen_bids.get(base, 0) + 1
         seen_bids[base] = n
         if n > 1:
-            a["display_bid"] = f"{base}.{n}"
-        else:
-            a["display_bid"] = base
+            cand = f"{base}.{n}"
+            k = 2
+            while cand in used:
+                cand = f"{base}.{n}.{k}"
+                k += 1
+            a["display_bid"] = cand
+            used.add(cand)
     for a in allapps:
         a.setdefault("status", "no_url" if not a["ipa_url"] else "unverified")
         a.setdefault("checked_size", 0)

@@ -12,7 +12,7 @@ La página web lista todo con búsqueda y descarga individual; el
 
 ## ¿De dónde se recopilan los datos?
 
-`scripts/update.py` descarga y fusiona **30 feeds**. Los feeds son fuentes
+`scripts/update.py` descarga y fusiona **50 feeds**. Los feeds son fuentes
 públicas de la comunidad de sideloading; los primeros son exactamente los
 que hardcodea iosboom.com en su SPA para alimentar su IPA Library.
 
@@ -48,9 +48,25 @@ mostrable único (`.2`, `.3`…) para que LiveContainer la liste por separado.
 | youproextra | `https://raw.githubusercontent.com/mrdrvt99/Altstore-Repository/main/apps.json` | YouProEXTRA (YTLite, YTMusicUltimate y otros YouTube/YouTube Music mods) |
 | ripestore | `https://github.com/RipeStore/repos/raw/refs/heads/main/RipeStore.json` | RipeStore (espejos consolidados sincronizados por Actions) |
 | altcomplete | `https://raw.githubusercontent.com/QuarkSources/quarksources.github.io/main/altstore-complete.json` | AltStore Complete (QuarkSources: mods + streaming + utilidades) |
+| accretion | `https://getaccretion.github.io/source.json` | Accretion (agregador: funde 161 fuentes públicas, ~5.200 apps únicas) |
+| rg_merged | `https://raw.githubusercontent.com/R0GUEEE/sidestore-sources/main/sources/merged.json` | R0GUEEE sidestore-sources (agregador: fastsign/dsewerek/ittza7aa/neoncat/etc., ~9.500 apps) |
+| omni | `https://raw.githubusercontent.com/Omni-Development/The-Omni-Repository/refs/heads/main/app-repo.json` | The Omni Repository |
+| kb01111 | `https://kb01111.github.io/Sideload-Sources/source.json` | KB01111 Sideload-Sources (48 tools/emuladores, actualizado cada 6 h, links a releases de GitHub) |
+| burrito | `https://burritosoftware.github.io/altstore/channels/burritosource.json` | Burrito's AltStore |
+| ish | `https://ish.app/altstore.json` | iSH (shell Linux on iOS) |
+| oatmeal | `https://altstore.oatmealdome.me` | OatmealDome / DolphiniOS (GameCube/Wii) |
+| manic | `https://apps.manicemu.site/altstore` | Manic EMU (multi-consola) |
+| flycast | `https://github.com/chachillie/Flycast-iOS/raw/refs/heads/main/flycast-ios.json` | Flycast iOS (Dreamcast) |
+| odyssey | `https://theodyssey.dev/altstore/odysseysource.json` | Odyssey / Taurine (jailbreak) |
+| geode | `https://ios-repo.geode-sdk.org/altsource/main.json` | Geode (mod loader de Geometry Dash) |
+| crystall1ne | `https://alt.crystall1ne.dev` | Crystall1ne (PojavLauncher y utilidades) |
+| retrosekai | `https://repo.untitledcharts.com` | RetroSekai (emulador) |
+| pokemmo | `https://pokemmo.eu/altstore/` | PokéMMO (juego MMO) |
+| mona | `https://raw.githubusercontent.com/delia-cheminot/mona-hrt/refs/heads/main/ios_source.json` | Mona |
 | zxcvbn / swaggy-mirror / ethmods / foxster | `aio.zxcvbn.fyi` · `swaggy.grr.ovh` · `repo.ethsign.fyi` · `therealfoxster.github.io` | Fuentes originales de mods (caídas hoy; opcionales, se reintentan cada run) |
 | ucerts | `https://repo.ucerts.io/apps.json` | iOSboom / uCerts (opcional, intermitente) |
 | minoa | `https://raw.githubusercontent.com/M1noa/Sideload-Tools/main/merged-apps-original-links-no-pal.json` | iOSboom / M1noa Sideload-Tools (opcional, intermitente) |
+| melonnex / ignited / yattee / 9ani / countdown | URLs en `scripts/update.py` | Emuladores/clientes (caídos hoy; opcionales, se reintentan cada run) |
 
 Fuentes de referencia para Kamo Hacks: su canal oficial es Telegram
 (`t.me/kamohacks`, sin preview público); sus IPAs entran a esta base
@@ -61,7 +77,7 @@ iappstores.com (API de descarga, sin feed JSON público hoy).
 
 | Archivo | Para qué |
 |---|---|
-| `scripts/update.py` | Descarga los 30 feeds, dedup por bid+nombre (variantes separadas), verifica cada URL en paralelo (HEAD), y regenera `source.json` + `data.json` |
+| `scripts/update.py` | Descarga los 50 feeds, dedup por bid+nombre (variantes separadas), verifica cada URL en paralelo (HEAD), y regenera `source.json` + `data.json` |
 | `source.json` | Formato **AltStore v2** (apps + `versions[].downloadURL` + `subtitle`/`localizedDescription`) solo con apps **live** — para LiveContainer/SideStore/AltStore |
 | `data.json` | Inventario completo (live + dead + sin URL) para la web, con `brief` (descripción) por app |
 | `index.html` | Web: buscador, filtros (solo live / Kamo / hackeadas), descripción breve y botón de descarga por app |
@@ -108,8 +124,8 @@ También se puede forzar: GitHub → repo → **Actions → "Update IPA list" �
 `total_unique` (apps en la base), `live` (descargables hoy),
 `with_url`, `dead`, `hacked`, `kamo`, y `feeds` (apps por fuente).
 
-Última regeneración (estado real): **15.265 apps únicas** | **7.939 live**
-| 11.277 con URL directa | 3.084 dead | 6.428 hackeadas | 34 de Kamo.
+Última regeneración (estado real): **24.139 apps únicas** | **12.124 live**
+| 20.149 con URL directa | 7.460 dead | 8.032 hackeadas | 263 de Kamo.
 
 ## Nombres con identificadores, descripción breve y variantes
 
