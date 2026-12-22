@@ -296,6 +296,28 @@ def fetch_json(url, timeout=60, attempts=4):
         raise RuntimeError(f"{url}: urllib -> {last}; curl -> {e}")
 
 
+def fetch_delta_bz_info():
+    """Scrape delta.bz to obtain the latest version string and a working direct IPA link."""
+    # Try fetching delta.bz directly via curl to parse version and IPA link
+    try:
+        import subprocess
+        out = subprocess.check_output(
+            ["curl", "-sL", "--max-time", "15", "-A", UA["User-Agent"], "https://delta.bz/"],
+            text=True, errors="replace"
+        )
+        # Match IPA link: href="...ipa"
+        ipa_m = re.search(r'href=["\'](https?://[^"\']+\.ipa(?:\?[^"\']*)?)["\']', out, re.I)
+        # Match version string: e.g. v2.750, Version 2.750, 2.750.x
+        ver_m = re.search(r'\b(?:v|version)?\s*(2\.\d{3}(?:\.\d+)*)\b', out, re.I)
+        
+        ipa_url = ipa_m.group(1) if ipa_m else None
+        version = ver_m.group(1) if ver_m else None
+        return version, ipa_url
+    except Exception as e:
+        print(f"delta.bz scraper warning: {e}")
+        return None, None
+
+
 def load_feed(url, kind, timeout=60):
     data = fetch_json(url, timeout)
     if kind == "dict.categories":
@@ -550,6 +572,9 @@ def main():
             return ""
         return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text).strip()
 
+    # Try scraping delta.bz dynamically for Delta Executor version and direct IPA URL
+    delta_bz_ver, delta_bz_ipa = fetch_delta_bz_info()
+
     # Move Delta Executor to position #1 in ordered_live dynamically
     delta_app = None
     other_live = []
@@ -573,9 +598,22 @@ def main():
         name = f"{real_name} {emo}" if emo else real_name
         subtitle = " · ".join([brief] if brief else [])
         
-        # Ensure Delta gets a reliable icon if missing
+        is_delta = (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or "delta executor" in (a.get("name") or "").lower())
+        
+        # Ensure Delta gets dynamic version from delta.bz if available, clean icon, and working download URL
+        app_ver = a["version"] or "1.0"
+        app_ipa = a["ipa_url"]
+        
+        if is_delta:
+            if delta_bz_ver:
+                app_ver = delta_bz_ver
+            if delta_bz_ipa:
+                app_ipa = delta_bz_ipa
+            subtitle = f"Official delta.bz · v{app_ver}"
+            brief = f"Official Delta Executor from delta.bz (v{app_ver})"
+
         icon_url = a.get("icon_url") or ""
-        if (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or "delta executor" in (a.get("name") or "").lower()) and not icon_url:
+        if is_delta and (not icon_url or "delta.bz" in icon_url):
             icon_url = "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png"
 
         source["apps"].append({
@@ -585,11 +623,11 @@ def main():
             "bundleIdentifier": a["display_bid"],
             "type": 2,
             "versions": [{
-                "version": a["version"] or "1.0",
+                "version": app_ver,
                 "date": today,
                 "size": a["checked_size"] or a["size"] or 0,
                 "localizedDescription": brief,
-                "downloadURL": a["ipa_url"],
+                "downloadURL": app_ipa,
             }],
         })
     with open("source.json", "w") as f:
