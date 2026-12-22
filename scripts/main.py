@@ -33,6 +33,7 @@ from .normalize import (
 )
 from .dedup import _quick_dedup
 from .head_check import head_check, range_check
+from .telegram import load_telegram_feeds
 from .order import order_source, load_pinned, load_groups
 from .cache import CACHE_TTL, _read_cache, _write_cache
 
@@ -180,6 +181,15 @@ def main():
     except Exception as e:
         feed_stats["extra"] = 0
         print(f"  optional feed extra unavailable: {str(e).splitlines()[0][:120]}")
+    # --- telegram channels (tg_feeds.json; snscrape public previews, last) ---
+    try:
+        tg_apps = load_telegram_feeds()
+        feed_stats["telegram"] = len(tg_apps)
+        entries.extend(normalize(a, "telegram") for a in tg_apps if isinstance(a, dict))
+        print(f"  feed telegram: {len(tg_apps)} apps (snscrape channels)")
+    except Exception as e:
+        feed_stats["telegram"] = 0
+        print(f"  optional feed telegram unavailable: {str(e).splitlines()[0][:120]}")
     # Save new total size so next run can skip if nothing changed.
     _save_size_cache(total_size)
 

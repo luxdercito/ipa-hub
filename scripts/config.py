@@ -82,6 +82,14 @@ FEEDS = [
     ("yattee", "https://repos.yattee.stream/alt/apps.json", "dict.apps", False),
     ("9ani", "https://9ani.app/api/altstore", "dict.apps", False),
     ("countdown", "https://neoarz.github.io/Countdown-App/Countdown.json", "dict.apps", False),
+    # drphe/KhoIPA extra uploads (probed live: ~4.2k new apps vs source.json)
+    ("ipaomtkg", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/ipaomtkg.json", "dict.apps", False),
+    ("tiptip", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/tiptip.json", "dict.apps", False),
+    ("favorite", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/repo.favorite.json", "dict.apps", False),
+    ("game", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/game.json", "dict.apps", False),
+    ("epic", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/EpicGamesIPASource.json", "dict.apps", False),
+    # riftys repo (notrifty1) — ketchapp / bearbit / truecaller niches
+    ("rifty", "https://raw.githubusercontent.com/notrifty1/riftysrepo/refs/heads/main/reposource.json", "dict.apps", False),
 ]
 
 # Pinned apps default

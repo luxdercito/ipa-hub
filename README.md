@@ -76,6 +76,32 @@ tiene JSON propio, por esto sus apps entran por aquí y por BuildStore.
 están en `scripts/update.py` (lista `FEEDS`). Si alguno vuelve a operar,
 sus apps entran solas en el próximo ciclo.
 
+### Canales de Telegram
+
+Los canales de la comunidad también reparten IPAs. Se leen vía su **vista
+previa pública** (`t.me/s/<canal>`) con [snscrape](https://github.com/JustAnotherArchivist/snscrape),
+sin login ni credenciales. Dos archivos separados:
+
+- **`tg_feeds.json`** — la lista de canales y el tope de mensajes por canal
+  (`max_results`). Para añadir/quitar un canal se edita solo este archivo.
+- **`scripts/telegram.py`** — el script que obtiene los mensajes: scrapea
+  cada canal, extrae los links de descarga **estables** (releases de
+  GitHub con `.ipa`/`.tipa` y URLs directas de `.ipa`) y descarta los
+  efímeros (CDN de Telegram `telesco.pe`, `tg://`, Mega/Drive) porque
+  expiran y no sirven para `source.json`.
+
+Los resultados entran al pipeline como el feed `telegram` (se procesan
+**después** de los feeds de webs). Un canal sin vista pública (o que la
+desactive) aporta 0 y no rompe el run; si snscrape no está instalado en el
+runner, el feed se saltea con aviso y el resto funciona igual.
+
+## Créditos
+
+- **snscrape** ([JustAnotherArchivist/snscrape](https://github.com/JustAnotherArchivist/snscrape),
+  GPL-3.0) — herramienta pública de scraping de red social; es la que hace
+  posible el feed de Telegram sin credenciales. El workflow la instala de
+  GitHub en cada run.
+
 ## Qué hace cada archivo
 
 | Archivo | Para qué |
@@ -86,7 +112,9 @@ sus apps entran solas en el próximo ciclo.
 | `index.html` | Web: buscador, filtros, contadores, botones de descarga y página |
 | `pinned.json` | Tus tops: las apps que **siempre** van en primera fila |
 | `groups.json` | Grupos destacados (social → music → wuxu) y sus keywords; soporta `src:feed` para agrupar por fuente |
-| `.github/workflows/update-ipas.yml` | Auto-actualización cada 6 h + manual |
+| `.github/workflows/update-ipas.yml` | Auto-actualización cada 6 h + manual (instala snscrape para el feed de Telegram) |
+| `tg_feeds.json` | Lista de canales de Telegram y `max_results` por canal — el "feed" del scraper |
+| `scripts/telegram.py` | El script que obtiene los mensajes (snscrape) y convierte links estables en apps del pipeline |
 
 ## Orden de `source.json`
 

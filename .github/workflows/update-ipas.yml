@@ -17,6 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install snscrape (Telegram channel feed)
+        run: |
+          pip install "git+https://github.com/JustAnotherArchivist/snscrape.git" \
+            || echo "::warning::snscrape install failed — the telegram feed will be skipped this run"
       - name: Refresh list + verify URLs
         run: python3 -m scripts.main
       - name: Commit updated list

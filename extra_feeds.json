@@ -219,6 +219,24 @@
      "downloadURL": "https://github.com/Jond-ie/ResSet27/releases/download/v0.1.0/ResSet27-unsigned.ipa"
     }
    ]
+  },
+  {
+   "name": "iap2loc",
+   "subtitle": "iap2loc is a virtual location tool that helps modify on-device iOS and connect across multiple platforms. It keeps location at specified coordinates or simulates movement routes. Shared via the trollersteamvn Telegram channel.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/iap2loc.webp",
+   "bundleIdentifier": "me.ipalibrary.iap2loc",
+   "type": 2,
+   "src": "extra",
+   "developerName": "D1ngtalk",
+   "size": 4484945,
+   "versions": [
+    {
+     "version": "0.2.4",
+     "date": "2026-12-22",
+     "size": 4484945,
+     "downloadURL": "https://github.com/D1ngtalk/iap2loc/releases/download/v0.2.4/iap2loc-ios-bundled.ipa"
+    }
+   ]
   }
  ]
 }
