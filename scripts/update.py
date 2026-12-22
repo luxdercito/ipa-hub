@@ -16,7 +16,7 @@ import concurrent.futures
 from datetime import datetime, timezone
 
 CACHE_DIR = ".url_cache"
-HEAD_TIMEOUT = 15  # seconds per HEAD request
+HEAD_TIMEOUT = 8  # seconds per HEAD request (reduced from 15)
 MAX_WORKERS = 100
 
 
@@ -406,28 +406,49 @@ def normalize(a, src):
     }
 
 
-def head_check(url, timeout=30, retries=2):
+def head_check(url, timeout=HEAD_TIMEOUT, retries=1):
+    # First check cache - if we already verified this URL, reuse the result
+    cached = _read_cache(url)
+    if cached is not None:
+        # Cache has: first_bytes_hash, content_type, and we'll add status/size
+        if cached.get("status") is not None:
+            return cached["status"], cached.get("size", 0)
+    # No cache hit - do HEAD request with shorter timeout
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, method="HEAD", headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return 200, int(r.headers.get("Content-Length") or 0)
+                code = r.status
+                size = int(r.headers.get("Content-Length") or 0)
+                # Cache the result for future runs
+                _write_cache(url, {"status": code, "size": size, "content_type": r.headers.get("Content-Type", "")})
+                return code, size
         except urllib.error.HTTPError as e:
+            # Cache even the 404/500 so we don't re-request
+            _write_cache(url, {"status": e.code, "size": 0, "content_type": ""})
             return e.code, 0
         except Exception:
             if attempt < retries - 1:
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(1 * (attempt + 1))
+    # No success after retries - cache the failure
+    _write_cache(url, {"status": 0, "size": 0, "content_type": ""})
     return 0, 0
 
 
 def _first_bytes_hash(url, n=256):
     """Calculate a quick hash of the first N bytes of a URL response.
-    Returns hex string or None if cannot read."""
+    Returns hex string or None if cannot read.
+    Uses disk cache to avoid re-requesting same URL."""
+    cached = _read_cache(url)
+    if cached is not None and cached.get("first_bytes_hash") is not None:
+        return cached["first_bytes_hash"]
     try:
         req = urllib.request.Request(url, method="HEAD")
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = resp.read(n)
-            return hashlib.sha256(data).hexdigest()[:16]
+            h = hashlib.sha256(data).hexdigest()[:16]
+        _write_cache(url, {"first_bytes_hash": h, "content_type": resp.headers.get("Content-Type", "")})
+        return h
     except Exception:
         return None
 
@@ -474,22 +495,29 @@ def _quick_dedup(entries):
 def main():
     skip_verify = "--skip-verify" in sys.argv
 
-    # 1) download feeds
+    # 1) download feeds in parallel
     entries = []
     feed_stats = {}
-    for src, url, kind, required in FEEDS:
-        try:
-            apps = load_feed(url, kind)
-            feed_stats[src] = len(apps)
-            entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
-            print(f"feed {src}: {len(apps)} apps")
-        except Exception as e:
-            feed_stats[src] = 0
-            msg = str(e).splitlines()[0][:120]
-            if required:
-                print(f"WARNING: required feed {src} failed: {msg}")
-            else:
-                print(f"optional feed {src} unavailable: {msg}")
+    # Use ThreadPoolExecutor for parallel feed downloads
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+        future_to_src = {
+            executor.submit(load_feed, url, kind): src
+            for src, url, kind, required in FEEDS
+        }
+        for future in concurrent.futures.as_completed(future_to_src):
+            src = future_to_src[future]
+            try:
+                apps = future.result()
+                feed_stats[src] = len(apps)
+                entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
+                print(f"feed {src}: {len(apps)} apps")
+            except Exception as e:
+                feed_stats[src] = 0
+                msg = str(e).splitlines()[0][:120]
+                if required:
+                    print(f"WARNING: required feed {src} failed: {msg}")
+                else:
+                    print(f"optional feed {src} unavailable: {msg}")
 
     # 2) quick dedupe: remove exact duplicates by bundleIdentifier + first-bytes hash
     # This is much faster than the name-based dedup below because it uses
