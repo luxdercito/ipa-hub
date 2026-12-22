@@ -20,10 +20,11 @@ from datetime import datetime, timezone
 
 from .config import (
     FEEDS, MAX_WORKERS_DOWNLOAD, MAX_WORKERS_VERIFY,
-    HEAD_TIMEOUT
+    HEAD_TIMEOUT, ARESIGN_DL_PREFIX
 )
 from .feeds import (
-    load_feed, fetch_json, fetch_delta_bz_info,
+    load_feed, fetch_json, fetch_delta_bz_info, load_aresign_feed,
+    load_local_extra,
     entry_urls, brief_of, head_size, ping
 )
 from .normalize import (
@@ -31,7 +32,7 @@ from .normalize import (
     _ver_parts, _ver_key, group_family
 )
 from .dedup import _quick_dedup
-from .head_check import head_check
+from .head_check import head_check, range_check
 from .order import order_source, load_pinned, load_groups
 from .cache import CACHE_TTL, _read_cache, _write_cache
 
@@ -161,6 +162,24 @@ def main():
                     print(f"  WARNING: required feed {src} failed: {msg}")
                 else:
                     print(f"  optional feed {src} unavailable: {msg}")
+    # --- aresign live catalog (iosboom; GET-only API, loaded separately) ---
+    try:
+        are_apps = load_aresign_feed()
+        feed_stats["aresign"] = len(are_apps)
+        entries.extend(normalize(a, "aresign") for a in are_apps if isinstance(a, dict))
+        print(f"  feed aresign: {len(are_apps)} apps (live catalog)")
+    except Exception as e:
+        feed_stats["aresign"] = 0
+        print(f"  optional feed aresign unavailable: {str(e).splitlines()[0][:120]}")
+    # --- local manual-import feed (extra_feeds.json; stable niches) ---
+    try:
+        ex_apps = load_local_extra()
+        feed_stats["extra"] = len(ex_apps)
+        entries.extend(normalize(a, "extra") for a in ex_apps if isinstance(a, dict))
+        print(f"  feed extra: {len(ex_apps)} apps (local import)")
+    except Exception as e:
+        feed_stats["extra"] = 0
+        print(f"  optional feed extra unavailable: {str(e).splitlines()[0][:120]}")
     # Save new total size so next run can skip if nothing changed.
     _save_size_cache(total_size)
 
@@ -228,7 +247,11 @@ def main():
         step_s["url_verification_start"] = time.time()
         with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
             for i, (a, (code, size)) in enumerate(
-                zip(with_url, ex.map(lambda x: head_check(x["ipa_url"]), with_url)), 1
+                zip(with_url, ex.map(
+                    lambda x: range_check(x["ipa_url"])
+                    if (x["ipa_url"] or "").startswith(ARESIGN_DL_PREFIX)
+                    else head_check(x["ipa_url"]),
+                    with_url)), 1
             ):
                 if 200 <= code < 300:
                     a["status"], a["checked_size"] = "live", size

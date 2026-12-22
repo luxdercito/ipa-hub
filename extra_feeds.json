@@ -1,0 +1,224 @@
+{
+ "name": "IPA Extra",
+ "identifier": "com.luxder.ipa-extra",
+ "apiVersion": "v2",
+ "subtitle": "Local import: stable direct links for niche IPAs not in public feeds",
+ "apps": [
+  {
+   "name": "p0laris",
+   "subtitle": "p0laris is a free, open-source semi-untethered jailbreak for 32-bit iOS devices running iOS 9.3.5 and 9.3.6.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/p0laris.webp",
+   "bundleIdentifier": "me.ipalibrary.p0laris",
+   "type": 2,
+   "src": "extra",
+   "developerName": "p0larisdev",
+   "size": 16768539,
+   "versions": [
+    {
+     "version": "1.0.1",
+     "date": "2026-12-22",
+     "size": 16768539,
+     "downloadURL": "https://github.com/p0larisdev/app/releases/download/v1.0.1/p0laris-Release.ipa"
+    }
+   ]
+  },
+  {
+   "name": "EverPwnage",
+   "subtitle": "EverPwnage is a free, open-source jailbreak for 32-bit iOS devices running iOS 7.0 – 9.3.6 with untether support and Cydia.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/everpwnage.webp",
+   "bundleIdentifier": "me.ipalibrary.everpwnage",
+   "type": 2,
+   "src": "extra",
+   "developerName": "LukeZGD",
+   "size": 16908118,
+   "versions": [
+    {
+     "version": "2.0.3",
+     "date": "2026-12-22",
+     "size": 16908118,
+     "downloadURL": "https://github.com/LukeZGD/EverPwnage/releases/download/v2.0.3/EverPwnage-v2.0.3.ipa"
+    }
+   ]
+  },
+  {
+   "name": "daibutsu",
+   "subtitle": "daibutsu is a free, open-source untethered jailbreak for 32-bit iOS devices running iOS 8.4.1 with Cydia and codesign bypass.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/daibutsu.webp",
+   "bundleIdentifier": "me.ipalibrary.daibutsu",
+   "type": 2,
+   "src": "extra",
+   "developerName": "kok3shidoll (dora2ios)",
+   "size": 7850430,
+   "versions": [
+    {
+     "version": "1.0b3",
+     "date": "2026-12-22",
+     "size": 7850430,
+     "downloadURL": "https://github.com/kok3shidoll/daibutsu/releases/download/1.0/daibutsu_v1.0b3.ipa"
+    }
+   ]
+  },
+  {
+   "name": "SayoSign",
+   "subtitle": "SayoSign is a native, on-device IPA signer for iOS with a modern Liquid Glass UI. Sign apps using a .p12 certificate or a free Apple ID, inject tweaks using its own…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/sayosign.webp",
+   "bundleIdentifier": "me.ipalibrary.sayosign",
+   "type": 2,
+   "src": "extra",
+   "developerName": "Asuka4scape-team",
+   "size": 6041991,
+   "versions": [
+    {
+     "version": "1.3.1",
+     "date": "2026-12-22",
+     "size": 6041991,
+     "downloadURL": "https://github.com/Asuka4scape-team/SayoSign/releases/download/1.3.1/SayoSiign.ipa"
+    }
+   ]
+  },
+  {
+   "name": "ForgeSign",
+   "subtitle": "ForgeSign is a free and open-source, on-device IPA re-signer and application manager for iPhone and iPad (iOS 16+). It wraps the battle-tested zsign C++ signing…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/forgesign.webp",
+   "bundleIdentifier": "me.ipalibrary.forgesign",
+   "type": 2,
+   "src": "extra",
+   "developerName": "Mesutcydev",
+   "size": 4627317,
+   "versions": [
+    {
+     "version": "2.8.9",
+     "date": "2026-12-22",
+     "size": 4627317,
+     "downloadURL": "https://github.com/Mesutcydev/ForgeSign-iOS/releases/download/v2.8.9/ForgeSign-latest.ipa"
+    }
+   ]
+  },
+  {
+   "name": "GlassForSlabs",
+   "subtitle": "GlassForSlabs is a free, open-source iOS 26+ utility that enables and batch-configures Apple's Liquid Glass UI styles for supported apps including WeChat, QQ, Xiaohongshu, Bilibili, Weibo, and X.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/glassforslabs.webp",
+   "bundleIdentifier": "me.ipalibrary.glassforslabs",
+   "type": 2,
+   "src": "extra",
+   "developerName": "VincentGan260",
+   "size": 7873312,
+   "versions": [
+    {
+     "version": "2.1.1",
+     "date": "2026-12-22",
+     "size": 7873312,
+     "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.1.1/GlassForSlabs_2.1.1.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Limusic",
+   "subtitle": "Limusic for iOS is a free, open-source (GPL-3.0) ad-free YouTube Music client for iOS 16+ featuring background playback, offline AAC downloads, a 10-band equalizer, instant long mixes, synced lyrics, custom themes, and Listen Together rooms.",
+   "iconURL": "https://ipalibrary.me/uploads/icons/limusic.webp",
+   "bundleIdentifier": "me.ipalibrary.limusic",
+   "type": 2,
+   "src": "extra",
+   "developerName": "exlgame",
+   "size": 31221159,
+   "versions": [
+    {
+     "version": "0.2.0",
+     "date": "2026-12-22",
+     "size": 31221159,
+     "downloadURL": "https://github.com/exlgame/limusic-ios/releases/download/v0.2.0/Limusic-unsigned.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Samae",
+   "subtitle": "Samae is an all-in-one, no-jailbreak customization toolbox for iPhone and iPad on iOS 26–27.3, powered by the hotd0g sandbox escape. Key Features Visual & UI…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/samae.webp",
+   "bundleIdentifier": "me.ipalibrary.samae",
+   "type": 2,
+   "src": "extra",
+   "developerName": "Mikasa-san",
+   "size": 8638961,
+   "versions": [
+    {
+     "version": "2.7.1",
+     "date": "2026-12-22",
+     "size": 8638961,
+     "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.7.1/Samae-v2.7.1.ipa"
+    }
+   ]
+  },
+  {
+   "name": "Flake",
+   "subtitle": "Flake is a lightweight, open-source blobswap / hotd0g wallpaper applier for iOS 17 through iOS 27.3 that lets you import and apply custom .tendies wallpaper…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/flake.webp",
+   "bundleIdentifier": "me.ipalibrary.flake",
+   "type": 2,
+   "src": "extra",
+   "developerName": "squairdev",
+   "size": 2709036,
+   "versions": [
+    {
+     "version": "1.2.5",
+     "date": "2026-12-22",
+     "size": 2709036,
+     "downloadURL": "https://github.com/squairdev/Flake/releases/download/v1.2.5/Flake.ipa"
+    }
+   ]
+  },
+  {
+   "name": "BattLab",
+   "subtitle": "BattLab is a free and open-source iOS utility that reads the local analytics logs iOS generates every day and displays your battery’s low-level telemetry directly…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/battlab.webp",
+   "bundleIdentifier": "me.ipalibrary.battlab",
+   "type": 2,
+   "src": "extra",
+   "developerName": "huami1314",
+   "size": 269082,
+   "versions": [
+    {
+     "version": "0.1.2",
+     "date": "2026-12-22",
+     "size": 269082,
+     "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa"
+    }
+   ]
+  },
+  {
+   "name": "iKoda",
+   "subtitle": "iKoda (Koda) is a free, open-source SwiftUI music and video client for YouTube Music and YouTube, designed with a native Liquid Glass interface for iPhone and Mac.…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/ikoda.webp",
+   "bundleIdentifier": "me.ipalibrary.ikoda",
+   "type": 2,
+   "src": "extra",
+   "developerName": "Ivorisnoob",
+   "size": 21430541,
+   "versions": [
+    {
+     "version": "0.5",
+     "date": "2026-12-22",
+     "size": 21430541,
+     "downloadURL": "https://github.com/Ivorisnoob/iKoda/releases/download/v0.5/Koda.ipa"
+    }
+   ]
+  },
+  {
+   "name": "ResSet27",
+   "subtitle": "ResSet27 is an experimental display resolution changer for iOS 17–27, based on ResSet16 and adapted to use the hotd0g sandbox escape without requiring a jailbreak.…",
+   "iconURL": "https://ipalibrary.me/uploads/icons/resset27.webp",
+   "bundleIdentifier": "me.ipalibrary.resset27",
+   "type": 2,
+   "src": "extra",
+   "developerName": "Jond-ie",
+   "size": 161911,
+   "versions": [
+    {
+     "version": "0.1.0",
+     "date": "2026-12-22",
+     "size": 161911,
+     "downloadURL": "https://github.com/Jond-ie/ResSet27/releases/download/v0.1.0/ResSet27-unsigned.ipa"
+    }
+   ]
+  }
+ ]
+}

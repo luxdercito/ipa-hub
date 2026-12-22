@@ -71,6 +71,50 @@ def load_feed(url, kind, timeout=60):
     return data.get("apps", data) if isinstance(data, dict) else data
 
 
+def load_aresign_feed():
+    """Fetch the iosboom live catalog (aressign API) and return app dicts.
+
+    Only apps that allow a direct IPA download and carry a bundle id are kept.
+    Download URLs point at the aressign download endpoint (GET-only, no HEAD),
+    so they are verified later with ``range_check`` instead of ``head_check``.
+    """
+    from .config import ARESIGN_CATALOG_URL, ARESIGN_DL_PREFIX
+    data = fetch_json(ARESIGN_CATALOG_URL, timeout=90, attempts=2)
+    apps = data.get("apps", []) if isinstance(data, dict) else data
+    out = []
+    for a in apps:
+        if not (a.get("allowIpaDownload") and a.get("bundleId") and a.get("slug")):
+            continue
+        out.append({
+            "name": a.get("name"),
+            "bundleIdentifier": a["bundleId"],
+            "developerName": a.get("developer") or "",
+            "description": a.get("subtitle") or "",
+            "category": a.get("category") or "",
+            "version": a.get("version") or "",
+            "size": a.get("sizeBytes") or 0,
+            "iconURL": a.get("iconUrl") or "",
+            "downloadURL": ARESIGN_DL_PREFIX + a["slug"],
+        })
+    return out
+
+
+def load_local_extra():
+    """Load the local manual-import feed (``extra_feeds.json``) from the repo root.
+
+    Apps added here are stable niches missing from public feeds (jailbreak /
+    signing tools, etc.) and are merged into every pipeline run so they stay
+    in ``source.json`` across regenerations.  Returns ``[]`` if the file is
+    absent so the pipeline keeps working.
+    """
+    import os
+    path = os.path.join(os.getcwd(), "extra_feeds.json")
+    if not os.path.exists(path):
+        return []
+    data = json.load(open(path))
+    return data.get("apps", []) if isinstance(data, dict) else data
+
+
 def fetch_delta_bz_info():
     """Scrape delta.bz to obtain the latest version string and a working IPA link.
     

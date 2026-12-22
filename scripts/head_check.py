@@ -9,6 +9,24 @@ from .config import UA
 from .cache import _read_cache
 
 
+def range_check(url, timeout=HEAD_TIMEOUT):
+    """Verify a GET-only URL (HEAD unsupported) with a 1-byte Range request.
+
+    Returns ``(status_code, size)`` like ``head_check``: ``size`` comes from
+    ``Content-Range`` when available, 0 otherwise.
+    """
+    req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            cr = r.headers.get("Content-Range") or ""
+            size = int(cr.split("/")[-1]) if "/" in cr else 0
+            return r.status, size
+    except urllib.error.HTTPError as e:
+        return e.code, 0
+    except Exception:
+        return 0, 0
+
+
 def head_check(url, timeout=HEAD_TIMEOUT, retries=1):
     """Perform a HEAD request to *url* and return ``(status_code, size)``.
     

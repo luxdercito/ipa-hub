@@ -17,6 +17,10 @@ MAX_WORKERS_HEAD = 32  # initial HEAD checks
 # Cache TTL in seconds (24 hours)
 CACHE_TTL = 86400
 
+# iosboom live catalog (aressign API) — public, no auth, but GET-only (no HEAD)
+ARESIGN_CATALOG_URL = "https://api.aressign.com/v1/brand-library/catalog?brand=iosboom&v=6"
+ARESIGN_DL_PREFIX = "https://api.aressign.com/v1/brand-library/download/"
+
 # Feed definitions: (name, url, kind, required)
 FEEDS = [
     # required (iosboom default feeds)
