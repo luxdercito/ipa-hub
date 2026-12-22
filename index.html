@@ -233,7 +233,7 @@ function load(){
     
     // Mostrar contadores en el header
     document.getElementById('upd').textContent='· actualizado '+(d.updated_at||'').slice(0,16).replace('T',' ');
-    document.getElementById('stats').innerHTML='Total: 11296 apps · Live: 11296 live · más';
+    document.getElementById('stats').innerHTML=`Total: ${STAT.total} apps · Live: ${STAT.live} live · más`;
     
     // Texto de "mas" si hay más apps fuera de la página actual
     const moreText = total > (page+1)*PER ? ' — <a href="#" id="more" style="color:var(--acc)">más</a>':'';
@@ -256,7 +256,7 @@ function match(a){
 }
 
 // Renderizar una fila de app
-function row(a, index)
+function row(a, index){
   const el=document.createElement('div'); el.dataset.appIndex = index;
   el.className = "row";
   el.onclick = (e) => { openAppModal(a); };
