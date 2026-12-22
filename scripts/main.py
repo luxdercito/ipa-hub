@@ -245,6 +245,11 @@ def main():
     unverified = len(with_url) - len(live) - len(dead)
     print(f"  live: {len(live)} | dead: {len(dead)} | unverified: {unverified}")
 
+    # Apps without ipa_url were never verified; default their status so data.json can read it.
+    for a in allapps:
+        a.setdefault("status", "unverified")
+        a.setdefault("checked_size", 0)
+
     # ===================================================================
     # Step 5: Generate source.json and data.json
     # ===================================================================
