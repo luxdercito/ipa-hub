@@ -203,6 +203,9 @@ def main():
             m["src"] += "+" + e["src"]
 
     allapps = sorted(merged.values(), key=lambda x: (x["name"] or "").lower())
+    # display_bid is read throughout Steps 4–5; default it to bundleIdentifier
+    for a in allapps:
+        a.setdefault("display_bid", a["bundleIdentifier"])
     step_s["nuanced_dedup"] = time.time() - step_s["nuanced_dedup"]
     print(f"  Nuanced dedup done in {step_s['nuanced_dedup']:.1f}s, {len(allapps)} unique apps")
     print(f"  Total unique: {len(allapps)} | with direct URL: {sum(1 for a in allapps if a['ipa_url'])}")
