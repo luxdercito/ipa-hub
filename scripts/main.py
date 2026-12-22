@@ -32,7 +32,7 @@ from .normalize import (
 from .dedup import _quick_dedup
 from .head_check import head_check
 from .order import order_source, load_pinned, load_groups
-from .cache import CACHE_TTL
+from .cache import CACHE_TTL, _read_cache, _write_cache
 
 # --- Global hash cache for feeds ---
 CACHE_FILE = ".feed_hash_cache.json"
