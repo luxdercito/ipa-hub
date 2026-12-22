@@ -24,7 +24,7 @@ from .feeds import (
     entry_urls, brief_of
 )
 from .normalize import (
-    name_with_flags, status_emojis, _app_family,
+    normalize, name_with_flags, status_emojis, _app_family,
     _ver_parts, _ver_key, group_family
 )
 from .dedup import _quick_dedup
