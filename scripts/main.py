@@ -180,11 +180,12 @@ def main():
     # ===================================================================
     step_s["nuanced_dedup"] = time.time()
     print("=" * 60)
-    print("STEP 3: Nuanced deduplication (same bid+name = same app)")
+    print("STEP 3: Nuanced deduplication (same bid+name+version = same build)")
     print("=" * 60)
     merged = {}
     for e in entries:
-        key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
+        key = (e["bundleIdentifier"], (e["name"] or "").strip().lower(),
+               str(e.get("version") or ""))
         m = merged.get(key)
         if m is None:
             m = e
