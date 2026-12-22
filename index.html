@@ -255,8 +255,9 @@ function match(a){
 }
 
 // Renderizar una fila de app
-function row(a){
-  const el=document.createElement('div'); el.className='row';
+function row(a, index)
+  const el=document.createElement('div'); el.dataset.appIndex = index;
+  el.className = "row";;
   const icon=a.icon_url?`<img loading="lazy" src="${a.icon_url}" onerror="this.remove()">`:'';
   const size=a.size?` · ${(a.size/1048576).toFixed(0)}MB`:'';
   const badges=
