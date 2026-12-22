@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Ordering and configuration loading for IPA Hub update script."""
 
+import json
+
 from .config import (
     PINNED_DEFAULT, GROUPS_DEFAULT, HACK_RE
 )
-from .normalize import _app_family, _ver_parts, _ver_key
+from .normalize import _app_family, _ver_parts, _ver_key, group_family
 
 
 def order_source(live, pinned_names, groups):
