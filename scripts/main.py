@@ -214,15 +214,23 @@ def main():
     print("STEP 4: URL verification (HEAD requests)")
     print("=" * 60)
     verified_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with_url = [a for a in allapps if a["ipa_url"]]
     if skip_verify:
         for a in allapps:
             a["status"], a["checked_size"] = "unverified", 0
     else:
-        with_url = [a for a in allapps if a["ipa_url"]]
         print(f"  Verifying {len(with_url)} URLs (workers={MAX_WORKERS_VERIFY})...")
         step_s["url_verification_start"] = time.time()
         with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
-            for i, r in enumerate(ex.map(lambda a: head_check(a["ipa_url"]), with_url), 1):
+            for i, (a, (code, size)) in enumerate(
+                zip(with_url, ex.map(lambda x: head_check(x["ipa_url"]), with_url)), 1
+            ):
+                if 200 <= code < 300:
+                    a["status"], a["checked_size"] = "live", size
+                elif code:
+                    a["status"], a["checked_size"] = "dead", 0
+                else:
+                    a["status"], a["checked_size"] = "unverified", 0
                 if i % 500 == 0:
                     print(f"    {i}/{len(with_url)}", flush=True)
         step_s["url_verification"] = time.time() - step_s["url_verification_start"]

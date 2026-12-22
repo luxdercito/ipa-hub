@@ -2,6 +2,8 @@
 """HEAD check for URL verification."""
 
 import time
+import urllib.error
+import urllib.request
 from .config import HEAD_TIMEOUT, MAX_WORKERS_VERIFY
 from .config import UA
 from .cache import _read_cache
