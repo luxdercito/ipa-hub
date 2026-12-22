@@ -267,7 +267,7 @@ def main():
     if pinned_missing:
         print("  pinned names not found in live set (skipped):", pinned_missing)
     source = {
-        "name": "iosboom + Kamo — Verified Downloadable IPAs",
+        "name": "IPA Hub",
         "identifier": "com.luxder.iosboom-verified",
         "apiVersion": "v2",
         "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
