@@ -122,7 +122,7 @@ function mapApp(a){
   };
 }
 
-// Modal para mostrar información completa de una app
+// Modal para mostrar información completa de la app
 function openAppModal(appData){
   // Construir contenido HTML con toda la información
   const ver = appData.versions && appData.versions[0] ? appData.versions[0] : {};
@@ -130,36 +130,67 @@ function openAppModal(appData){
   const kamoBadge = appData.kamo ? '<span class="b kamo">Kamo</span>' : '';
   const hackedBadge = appData.hacked ? '<span class="b hack">Hackeada</span>' : '';
   const sizeMB = appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido';
+  const bundleId = appData.bundleIdentifier || appData.bundle_id || 'N/A';
+  
+  // Función para copiar URL al portapapeles
+  function copiarAlPortapapeles() {
+    const urlInput = document.createElement('input');
+    urlInput.value = appData.ipa_url || appData.downloadURL || '';
+    document.body.appendChild(urlInput);
+    urlInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(urlInput);
+    alert('Enlace copiado al portapapeles: ' + (appData.ipa_url || appData.downloadURL || ''));
+  }
   
   const bodyContent = `
     <div style="margin-bottom:12px;">
       ${appData.brief ? `<p><strong>Descripción:</strong></p><p style="white-space:pre-wrap;">${appData.brief.replace(/\n/g, '\n')}</p>` : ''}
     </div>
     
-    <div style="margin-bottom:8px;display:flex;align-items:center;gap:6px;">
-      <strong>Versión:</strong> ${appData.version || '1.0'}
-      <span style="color:var(--mut);font-size:9px;">${appData.size ? Math.round(appData.size / 1048576) + ' MB' : ''}</span>
+    <div style="margin-bottom:8px;">
+      <strong>Nombre:</strong> ${appData.name || 'N/A'}
     </div>
     
-    <div style="margin-bottom:8px;flex-direction:column;gap:2px;">
+    <div style="margin-bottom:8px;">
+      <strong>Bundle ID:</strong> ${bundleId}
+    </div>
+    
+    <div style="margin-bottom:8px;">
+      <strong>Versión:</strong> ${appData.version || '1.0'}
+    </div>
+    
+    <div style="margin-bottom:8px;">
+      <strong>Peso:</strong> ${appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido'}
+    </div>
+    
+    <div style="margin-bottom:8px;">
       <strong>Desarrollador:</strong> ${appData.developer || 'No especificado'}
     </div>
     
-    ${appData.src ? `<div style="margin-bottom:8px;">
-      <strong>Fuente:</strong> ${appData.src}
-    </div>` : ''}
+    <div style="margin-bottom:8px;">
+      <strong>Fuente:</strong> ${appData.src || 'N/A'}
+    </div>
     
-    ${appData.ipa_url ? `<div style="margin-bottom:8px;">
-      <strong>URL de descarga:</strong> <a href="${appData.ipa_url}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline;">Descargar IPA</a>
-    </div>` : ''}
+    <div style="margin-bottom:8px;">
+      <strong>Estado:</strong> ${status}
+    </div>
     
     ${kamoBadge || hackedBadge ? `<div style="margin-bottom:8px;display:flex;gap:6px;">
       ${kamoBadge}
       ${hackedBadge}
     </div>` : ''}
     
+    ${appData.ipa_url ? `
+      <div style="margin-bottom:8px;">
+        <strong>URL de descarga:</strong> 
+        <a href="${appData.ipa_url}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline;">Descargar IPA</a>
+        <button onclick="copiarAlPortapapeles()" style="margin-left:8px; padding:4px 8px; background:var(--acc); color:white; border:none; border-radius:4px; font-size:11px;">Copiar enlace</button>
+      </div>
+    ` : ''}
+    
     ${appData.icon_url ? `<div style="text-align:center;margin:12px 0;">
-      <img src="${appData.icon_url}" style="max-width:150px;max-height:150px;border-radius:6px;object-fit:contain;background:#000;padding:6px;" alt="Icono de la app">
+      <img src="${appData.icon_url}" style="max-width:200px;max-height:200px;border-radius:8px;object-fit:contain;background:#000;padding:8px;" alt="Icono de la app">
     </div>` : ''}
     
     <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1d2433;">
