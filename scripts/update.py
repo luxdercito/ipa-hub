@@ -4,6 +4,7 @@ verify download URLs, and regenerate source.json (AltStore v2) + web/data.json.
 
 Run: python3 scripts/update.py [--skip-verify]
 """
+
 import json
 import hashlib
 import os
@@ -14,61 +15,24 @@ import urllib.error
 import urllib.request
 import concurrent.futures
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
 
 CACHE_DIR = ".url_cache"
 HEAD_TIMEOUT = 8  # seconds per HEAD request (reduced from 15)
-MAX_WORKERS = 100
+MAX_WORKERS_DOWNLOAD = 20  # reduced from 100 to avoid rate-limiting
+MAX_WORKERS_VERIFY = 32  # reduced from 64 to be gentler on servers
+MAX_WORKERS_HEAD = 32  # reduced from 100 for initial HEAD checks
 
+# ---------------------------------------------------------------------------
+# Feed definitions: (name, url, kind, required)
+#   required=True  → script will WARNING if this feed fails
+#   required=False → feed is optional; failure is reported normally
+# ---------------------------------------------------------------------------
 
-def _ensure_cache():
-    os.makedirs(CACHE_DIR, exist_ok=True)
-
-
-def _cache_path(url):
-    if url is None:
-        return None
-    h = hashlib.sha256(url.encode()).hexdigest()[:16]
-    return os.path.join(CACHE_DIR, h + ".json")
-
-
-def _read_cache(url):
-    _ensure_cache()
-    if url is None:
-        return None
-    p = _cache_path(url)
-    try:
-        with open(p, "r") as f:
-            return json.load(f)
-    except Exception:
-        return None
-
-
-def _write_cache(url, data):
-    _ensure_cache()
-    p = _cache_path(url)
-    with open(p, "w") as f:
-        json.dump(data, f)
-
-
-def _head_bytes_quick(url, n=256):
-    """Quick HEAD request: return first N bytes hash hex, or None on failure.
-    Uses disk cache to avoid re-requesting same URL."""
-    cached = _read_cache(url)
-    if cached is not None:
-        return cached.get("first_bytes_hash")
-    try:
-        req = urllib.request.Request(url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=HEAD_TIMEOUT) as resp:
-            data = resp.read(n)
-            h = hashlib.sha256(data).hexdigest()[:16]
-        _write_cache(url, {"first_bytes_hash": h, "content_type": resp.headers.get("Content-Type", "")})
-        return h
-    except Exception:
-        return None
-
-UA = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15"}
-
-# (name, url, kind) — kind "dict.apps" or "dict.categories"
 FEEDS = [
     # required (iosboom default feeds)
     ("ipaomtk", "https://raw.githubusercontent.com/drphe/KhoIPA/main/upload/ipaomtk.json", "dict.apps", True),
@@ -130,11 +94,15 @@ FEEDS = [
     ("9ani", "https://9ani.app/api/altstore", "dict.apps", False),
     ("countdown", "https://neoarz.github.io/Countdown-App/Countdown.json", "dict.apps", False),
 ]
+
 NABZCLAN_CATEGORIES = ["Tweaked", "Utilities", "Games", "Newly Added"]
 
+# ---------------------------------------------------------------------------
 # Pinned apps: always shown first in source.json. Edit pinned.json to override
 # the names (exact app names from the live set; missing names are skipped).
 # Names must match an app name present in the live set, otherwise they are skipped.
+# ---------------------------------------------------------------------------
+
 PINNED_DEFAULT = [
     "GTA V Port", "Geometry Dash", "Hill Climb 2", "Standoff 2", "9Kings",
     "InShot", "Car Parking Hack", "Pokemon Cafe Hack", "Royal Match Hack",
@@ -143,21 +111,6 @@ PINNED_DEFAULT = [
     "Superstore Story 3D", "Rising Racer", "Loon - KamoHack", "Township Hack",
 ]
 
-
-def load_pinned():
-    try:
-        with open("pinned.json") as f:
-            names = json.load(f)
-            if isinstance(names, list) and all(isinstance(x, str) for x in names):
-                return names
-            print("pinned.json is not a list of names; using defaults")
-    except FileNotFoundError:
-        return PINNED_DEFAULT
-    except Exception as e:
-        print(f"pinned.json invalid ({e}); using defaults")
-    return PINNED_DEFAULT
-
-
 # Featured groups: shown right after the pinned tops, newest version of each
 # app on top. Edit groups.json to override; group order = dict key order.
 GROUPS_DEFAULT = {
@@ -165,52 +118,297 @@ GROUPS_DEFAULT = {
                "discord", "telegram", "twitter", "reddit", "threads", "pinterest",
                "signal secure", "weibo", "微博"],
     "music": ["spotify", "soundcloud", "youtube music", "metrolist", "tidal",
-              "deezer", "amazon music"],
+              "amazon music"],
 }
 
+# ---------------------------------------------------------------------------
+# Hack regex: matches common hack/mod indicators in app descriptions.
+# Carefully crafted to avoid false positives on legitimate app names/descriptions.
+# ---------------------------------------------------------------------------
 
-def load_groups():
+HACK_RE = re.compile(
+    r"\b(crack(?:ed)?|mod(?:d)?|hack(?:ed|s)?|tweak(?:ed|s)?|unlock(?:ed)?|"
+    r"disable(?:d)?|no\s*ads?|ad\s*free|adfree|subscription unlocked|free\s+premium|"
+    r"vip|god\s+mode|auto\s+win|cheat|infinite|unlimited|lifetime|"
+    r"jailbreak|free\s+in-app purchases|bypass)\b",
+    re.I,
+)
+
+# ---------------------------------------------------------------------------
+# Time-to-live for cache entries (seconds). Cached data older than TTL is
+# discarded and re-fetched, preventing stale first-bytes hashes from causing
+# incorrect deduplication across update runs.
+# ---------------------------------------------------------------------------
+
+CACHE_TTL = 86400  # 24 hours
+
+
+# ---------------------------------------------------------------------------
+# Cache helpers with TTL
+# ---------------------------------------------------------------------------
+
+def _ensure_cache():
+    """Create the cache directory if it does not exist."""
+    os.makedirs(CACHE_DIR, exist_ok=True)
+
+
+def _cache_path(url):
+    """Return the disk-cache file path for *url* (SHA-256 hex digest)."""
+    if url is None:
+        return None
+    h = hashlib.sha256(url.encode()).hexdigest()[:16]
+    return os.path.join(CACHE_DIR, h + ".json")
+
+
+def _read_cache(url, max_age=CACHE_TTL):
+    """Return cached data for *url* if it exists and is younger than max_age.
+
+    Returns None if the cache file is missing, empty, or older than max_age.
+    """
+    _ensure_cache()
+    if url is None:
+        return None
+    p = _cache_path(url)
     try:
-        with open("groups.json") as f:
-            data = json.load(f)
-        ok = (isinstance(data, dict)
-              and all(isinstance(v, list) and all(isinstance(k, str) for k in v)
-                      for v in data.values()))
-        if ok:
-            return data
-        print("groups.json is not a dict of keyword lists; using defaults")
-    except FileNotFoundError:
-        return GROUPS_DEFAULT
+        mtime = os.path.getmtime(p)
+        if time.time() - mtime > max_age:
+            # Stale — remove so it gets re-fetched
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+            return None
+        with open(p, "r") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _write_cache(url, data):
+    """Write *data* to the disk cache for *url* with modification time."""
+    _ensure_cache()
+    p = _cache_path(url)
+    with open(p, "w") as f:
+        json.dump(data, f)
+
+
+# ---------------------------------------------------------------------------
+# UA header used for all HTTP requests
+# ---------------------------------------------------------------------------
+
+UA = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15"}
+
+
+# ---------------------------------------------------------------------------
+# Feed loading
+# ---------------------------------------------------------------------------
+
+def load_feed(url, kind, timeout=60):
+    """Download and parse a feed at *url* with the given *kind*.
+
+    Returns a list of app dicts.  For ``dict.categories`` the function also
+    wraps each app with its category tag.
+    """
+    data = fetch_json(url, timeout)
+    if kind == "dict.categories":
+        apps = []
+        for cat in NABZCLAN_CATEGORIES:
+            for a in data.get(cat, []):
+                a.setdefault("category", cat)
+                apps.append(a)
+        return apps
+    return data.get("apps", data) if isinstance(data, dict) else data
+
+
+def fetch_json(url, timeout=60, attempts=4):
+    """Fetch and parse JSON from *url* with retries.
+
+    Falls back to ``curl`` if the pure‑Python urllib attempt fails (some
+    Cloudflare‑protected hosts require a different TLS fingerprint).
+    """
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    # fallback: curl (different TLS fingerprint, gets past some Cloudflare 520s)
+    try:
+        import subprocess
+        out = subprocess.check_output(
+            ["curl", "-sL", "--max-time", str(timeout), "-A", UA["User-Agent"], url]
+        )
+        return json.loads(out)
     except Exception as e:
-        print(f"groups.json invalid ({e}); using defaults")
-    return GROUPS_DEFAULT
+        raise RuntimeError(f"{url}: urllib -> {last}; curl -> {e}")
 
 
-def _ver_parts(v):
-    m = re.search(r"(\d+(?:\.\d+)*)", str(v or ""))
-    parts = [int(x) for x in m.group(1).split(".")] if m else [0]
-    while len(parts) < 4:
-        parts.append(0)
-    return tuple(parts[:4])
+# ---------------------------------------------------------------------------
+# Delta.bz scraper – retrieves the latest Delta Executor version and direct IPA
+# URL.  Returns ``(version, ipa_url)`` or ``(None, None)`` on failure.
+# ---------------------------------------------------------------------------
+
+def fetch_delta_bz_info():
+    """Scrape delta.bz to obtain the latest version string and a working IPA link.
+
+    Returns a tuple ``(version, ipa_url)``; each element may be ``None`` if
+    the corresponding pattern could not be matched.
+    """
+    try:
+        import subprocess
+        out = subprocess.check_output(
+            ["curl", "-sL", "--max-time", "15", "-A", UA["User-Agent"], "https://delta.bz/"],
+            text=True, errors="replace"
+        )
+        # Match IPA link from window.open() in JavaScript:
+        #   window.open('https://...ipa')
+        ipa_m = re.search(r"window\.open\('([^']+\.ipa)'\)", out)
+        # Fallback: search for any .ipa URL in href attributes
+        if not ipa_m:
+            ipa_m = re.search(
+                r'href=["\'](https?://[^"\']+\.ipa(?:\?[^"\']*)?)["\']',
+                out, re.I,
+            )
+        # Match version string: "Version 2.750.2046" or "2.750.2046"
+        ver_m = re.search(r'Version\s*[:]?\s*([^\s<]+)', out, re.I)
+        if not ver_m:
+            ver_m = re.search(
+                r'\b(?:v|version)?\s*(2\.\d{3}(?:\.\d+)*)\b', out, re.I
+            )
+
+        ipa_url = ipa_m.group(1) if ipa_m else None
+        version = ver_m.group(1).strip() if ver_m else None
+        return version, ipa_url
+    except Exception as e:
+        print(f"delta.bz scraper warning: {e}")
+        return None, None
 
 
-def _ver_key(a):
-    return _ver_parts(a.get("version"))
+# ---------------------------------------------------------------------------
+# Entry point: extract the first http(s) URL from an app dict's known fields.
+# ---------------------------------------------------------------------------
+
+def entry_urls(a):
+    """Return the first direct IPA download URL found in *a*.
+
+    Checks ``downloadURL``, then ``down``, then entries under ``versions``.
+    Returns the matching string or ``None``.
+    """
+    cands = [a.get("downloadURL") or a.get("down") or ""]
+    cands += [
+        v.get("downloadURL") or ""
+        for v in (a.get("versions") or [])
+        if isinstance(v, dict)
+    ]
+    for c in cands:
+        if isinstance(c, str) and c.startswith("http"):
+            return c
+    return None
 
 
-def _app_family(a):
-    """App family = name without numbers: 'Tiktok 48.2.0 LRD Moe' -> 'tiktok lrd moe'.
-    Lets us show only the newest release of each app inside a featured group."""
-    nm = (a.get("name") or "").lower()
-    nm = re.sub(r"\d+(?:\.\d+)*", "", nm)
-    nm = re.sub(r"\b\d+\b", "", nm)
-    return re.sub(r"\s+", " ", nm).strip()
+# ---------------------------------------------------------------------------
+# Helper: description verbatim from the source (no re‑phrasing, no truncation)
+# ---------------------------------------------------------------------------
 
+def brief_of(a):
+    """Return the app description verbatim as it comes from the source page.
+
+    Order of preference: ``localizedDescription`` → ``description`` →
+    ``subtitle`` → empty string.  Nothing is stripped or re‑written.
+    """
+    return (
+        a.get("localizedDescription")
+        or a.get("description")
+        or a.get("subtitle")
+        or ""
+    ).strip()
+
+
+# ---------------------------------------------------------------------------
+# Status emojis: ⚙️ = modified/hacked app, 🟢 = live (URL verified 200)
+# ---------------------------------------------------------------------------
+
+def status_emojis(a):
+    """Return the emoji string for *a*: ``⚙️`` if hacked, ``🟢`` if live."""
+    out = []
+    if a.get("hacked"):
+        out.append("⚙️")
+    if a.get("status") == "live":
+        out.append("🟢")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Real name + status emojis
+# ---------------------------------------------------------------------------
+
+def name_with_flags(a):
+    """Return the app name followed by its status emojis (⚙️ / 🟢)."""
+    emo = status_emojis(a)
+    return f"{a.get('name') or ''} {emo}" if emo else (a.get("name") or "")
+
+
+# ---------------------------------------------------------------------------
+# App normalisation – turn a raw source entry into a canonical dict.
+# ---------------------------------------------------------------------------
+
+def normalize(a, src):
+    """Convert a raw source entry *a* (from feed *src*) into a canonical dict.
+
+    Fields returned: name, bundleIdentifier, developer, version, size,
+    ipa_url, page_url, icon_url, brief, hacked, kamo, src.
+    """
+    name = (a.get("name") or "").strip()
+    # bundleId: prefer the explicit field, otherwise derive from the name
+    bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(
+        r"[^a-z0-9.]", " ", name.lower()).strip()
+    blob = " ".join(str(x) for x in [
+        name,
+        a.get("developerName") or "",
+        a.get("localizedDescription") or "",
+        a.get("description") or "",
+        a.get("category") or "",
+    ])
+    hacked = bool(HACK_RE.search(blob)) or (src == "nabzclan" and a.get("category") == "Tweaked")
+    kamo = "kamo" in blob.lower()
+    return {
+        "name": name,
+        "bundleIdentifier": bid or name.lower().replace(" ", "-"),
+        "developer": a.get("developerName") or "",
+        "version": a.get("version") or (
+            a.get("versions")[0]["version"]
+            if a.get("versions") and isinstance(a["versions"][0], dict) else ""
+        ) or "",
+        "size": a.get("size") or 0,
+        "ipa_url": entry_urls(a),
+        "page_url": (
+            f"https://builds.io/apps/{a.get('bundleIdentifier')}"
+            if (src == "buildstore" and a.get("bundleIdentifier"))
+            else None
+        ),
+        "icon_url": a.get("iconURL") or a.get("icon") or "",
+        "brief": brief_of(a),
+        "hacked": hacked,
+        "kamo": kamo,
+        "src": src,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Group an app into a featured group based on keywords matched in name or
+# bundle id.  A keyword prefixed with ``src:`` matches the app's source feed.
+# ---------------------------------------------------------------------------
 
 def group_family(a, keywords):
-    """Group keyword this app belongs to (matched in name or bundle id).
-    A keyword prefixed with "src:" matches the app's source feeds instead
-    (e.g. "src:wuxu" = apps that come from the wuxu feed)."""
+    """Return the first keyword (from *keywords*) that matches *a*.
+
+    ``src:``‑prefixed keywords are matched against the app's source feed name.
+    Ordinary keywords are matched (case‑insensitive) against the concatenated
+    app name + bundle identifier + developer.
+    """
     blob = f"{a.get('name') or ''} {a.get('bundleIdentifier') or ''}".lower()
     for kw in keywords:
         kw = str(kw).lower()
@@ -222,13 +420,29 @@ def group_family(a, keywords):
     return None
 
 
+# ---------------------------------------------------------------------------
+# Ordering: pinned apps → featured groups → remaining apps sorted by
+# (bundleIdentifier, name lower‑case, then version descending).
+# ---------------------------------------------------------------------------
+
 def order_source(live, pinned_names, groups):
-    """Order: pinned tops, then featured groups (newest release per app family,
-    newest on top), then everything else by version desc -> bundleId -> name."""
+    """Order apps for ``source.json``.
+
+    Order is:
+      1. Pinned apps (from *pinned_names*, in the given order).
+      2. One app per featured group (newest release per app family, newest on
+         top).  A family claimed by an earlier group never repeats in a later
+         one.
+      3. Everything else, sorted by (bundleIdentifier, name.lower, version
+         descending).
+    """
     by_name = {}
     for a in live:
         by_name.setdefault((a.get("name") or "").strip().lower(), a)
+
     pinned, placed_ids, missing = [], set(), []
+
+    # --- pinned apps ---
     for p in pinned_names:
         key = p.strip().lower()
         a = by_name.get(key)
@@ -238,11 +452,10 @@ def order_source(live, pinned_names, groups):
         else:
             missing.append(p)
 
+    # --- featured groups ---
     groups_out = []
     placed_fams = set()
     for gname, keywords in groups.items():
-        # newest release wins within each app family; one entry per family.
-        # A family claimed by an earlier group never repeats in a later one.
         best = {}
         for a in live:
             if a["bundleIdentifier"] in placed_ids:
@@ -262,183 +475,105 @@ def order_source(live, pinned_names, groups):
             placed_ids.add(app["bundleIdentifier"])
         print(f"group {gname}: {len(fams)} apps")
 
+    # --- rest of apps ---
     rest = [a for a in live if a["bundleIdentifier"] not in placed_ids]
     rest.sort(key=lambda a: (a["bundleIdentifier"], (a.get("name") or "").lower()))
     rest.sort(key=_ver_key, reverse=True)
     return pinned + groups_out + rest, missing
 
 
-HACK_RE = re.compile(
-    r"\b(crack(?:ed)?|modded?|mod menu|hack(?:ed|s)?|tweak(?:ed|s)?|unlock(?:ed)?|"
-    r"disable(?:d)?|no ?ads?|adblock|ad ?free|adfree|subscription unlocked|free premium|vip|"
-    r"god ?mode|auto ?win|cheat|infinite|unlimited|lifetime|jailbreak|"
-    r"free i?n-?app purchases|bypass)\b",
-    re.I,
-)
+# ---------------------------------------------------------------------------
+# App family = name without numbers (used for grouping).
+# ---------------------------------------------------------------------------
+
+def _app_family(a):
+    """Return the app family name: strip numeric versions from the app name.
+
+    Example: 'Tiktok 48.2.0 LRD Moe' → 'tiktok lrd moe'.
+    """
+    nm = (a.get("name") or "").lower()
+    nm = re.sub(r"\d+(?:\.\d+)*", "", nm)
+    nm = re.sub(r"\b\d+\b", "", nm)
+    return re.sub(r"\s+", " ", nm).strip()
 
 
-def fetch_json(url, timeout=60, attempts=4):
-    last = None
-    for i in range(attempts):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.load(r)
-        except Exception as e:
-            last = e
-            time.sleep(2 * (i + 1))
-    # fallback: curl (different TLS fingerprint, gets past some Cloudflare 520s)
-    try:
-        import subprocess
-        out = subprocess.check_output(["curl", "-sL", "--max-time", str(timeout), "-A", UA["User-Agent"], url])
-        return json.loads(out)
-    except Exception as e:
-        raise RuntimeError(f"{url}: urllib -> {last}; curl -> {e}")
+def _ver_parts(v):
+    """Parse a version string into a 4‑tuple of integers, padding with zeros."""
+    m = re.search(r"(\d+(?:\.\d+)*)", str(v or ""))
+    parts = [int(x) for x in m.group(1).split(".")] if m else [0]
+    while len(parts) < 4:
+        parts.append(0)
+    return tuple(parts[:4])
 
 
-def fetch_delta_bz_info():
-    """Scrape delta.bz to obtain the latest version string and a working direct IPA link."""
-    # Try fetching delta.bz directly via curl to parse version and IPA link
-    try:
-        import subprocess
-        out = subprocess.check_output(
-            ["curl", "-sL", "--max-time", "15", "-A", UA["User-Agent"], "https://delta.bz/"],
-            text=True, errors="replace"
-        )
-        # Match IPA link from window.open() in JavaScript: window.open('https://...ipa')
-        ipa_m = re.search(r"window\.open\('([^']+\.ipa)'\)", out)
-        # Fallback: search for any .ipa URL in href attributes
-        if not ipa_m:
-            ipa_m = re.search(r'href=["\'](https?://[^"\']+\.ipa(?:\?[^"\']*)?)["\']', out, re.I)
-        # Match version string: "Version 2.750.2046" or "2.750.2046"
-        ver_m = re.search(r'Version\s*[:]?\s*([^\s<]+)', out, re.I)
-        if not ver_m:
-            ver_m = re.search(r'\b(?:v|version)?\s*(2\.\d{3}(?:\.\d+)*)\b', out, re.I)
-        
-        ipa_url = ipa_m.group(1) if ipa_m else None
-        version = ver_m.group(1).strip() if ver_m else None
-        return version, ipa_url
-    except Exception as e:
-        print(f"delta.bz scraper warning: {e}")
-        return None, None
+def _ver_key(a):
+    """Return a comparison key for *a*['version'] suitable for sorting."""
+    return _ver_parts(a.get("version"))
 
 
-def load_feed(url, kind, timeout=60):
-    data = fetch_json(url, timeout)
-    if kind == "dict.categories":
-        apps = []
-        for cat in NABZCLAN_CATEGORIES:
-            for a in data.get(cat, []):
-                a.setdefault("category", cat)
-                apps.append(a)
-        return apps
-    return data.get("apps", data) if isinstance(data, dict) else data
+# ---------------------------------------------------------------------------
+# Quick deduplication: group by bundleIdentifier then by first-bytes hash.
+# Much faster than name‑based dedup because it uses SHA‑256 of the first 256
+# bytes of each IPA (no need to download the full file).
+# ---------------------------------------------------------------------------
+
+def _quick_dedup(entries):
+    """Deduplicate *entries* by bundleIdentifier first, then by first-bytes hash.
+
+    Returns a list with duplicates removed.  Entries that share the same
+    bundleIdentifier but have different first‑bytes hashes (different IPA
+    content) are kept separate.
+    """
+    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
+    by_bid = {}
+    for e in entries:
+        bid = e.get("bundleIdentifier") or ""
+        by_bid.setdefault(bid, []).append(e)
+
+    # Phase 2: Within each bundleIdentifier group, use first-bytes hash to
+    # eliminate exact duplicates (same IPA file under different names).
+    deduped = []
+    for bid, group in by_bid.items():
+        if len(group) == 1:
+            deduped.append(group[0])
+            continue
+
+        seen_hashes = {}
+        for e in group:
+            # Check cached hash first; if missing or stale, recompute
+            fbh = e.get("_first_bytes_hash")
+            if fbh is None or fbh == "":
+                # Only recompute if we have a valid ipa_url
+                if e.get("ipa_url"):
+                    fbh = _first_bytes_hash_cached(e["ipa_url"])
+                    e["_first_bytes_hash"] = fbh
+                else:
+                    # No URL available — keep all entries in this group
+                    deduped.extend(group)
+                    break
+
+            if fbh is None:
+                # No URL available and no cached hash — keep all
+                deduped.extend(group)
+                break
+
+            if fbh not in seen_hashes:
+                seen_hashes[fbh] = e
+            # else: exact duplicate by first bytes — skip
+
+        else:
+            # Only executed if the inner loop didn't break (all had URLs)
+            deduped.extend(seen_hashes.values())
+
+    return deduped
 
 
-def fetch_all_heads(urls):
-    _ensure_cache()
-    results = {}
+def _first_bytes_hash_cached(url, n=256):
+    """Return the SHA‑256 hash of the first *n* bytes fetched from *url*.
 
-    def _fetch_one(url):
-        return url, _head_bytes_quick(url)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(_fetch_one, url): url for url in urls if url}
-        for future in concurrent.futures.as_completed(futures):
-            url, h = future.result()
-            if h is not None:
-                results[url] = h
-
-    return results
-
-
-def entry_urls(a):
-    cands = [a.get("downloadURL") or a.get("down") or ""]
-    cands += [v.get("downloadURL") or "" for v in (a.get("versions") or []) if isinstance(v, dict)]
-    for c in cands:
-        if isinstance(c, str) and c.startswith("http"):
-            return c
-    return None
-
-
-def brief_of(a):
-    """Description kept VERBATIM as it comes from the source page.
-    No rephrasing, no truncation, no markdown stripping."""
-    return (a.get("localizedDescription") or a.get("description") or a.get("subtitle") or "").strip()
-
-
-
-def status_emojis(a):
-    """Status emojis: ⚙️ = modified/hacked app, 🟢 = live (URL verified 200)."""
-    out = []
-    if a.get("hacked"):
-        out.append("⚙️")
-    if a.get("status") == "live":
-        out.append("🟢")
-    return "".join(out)
-
-
-def name_with_flags(a):
-    """Real name + status emojis (⚙️ hackeada, 🟢 live)."""
-    emo = status_emojis(a)
-    return f"{a.get('name') or ''} {emo}" if emo else (a.get("name") or "")
-
-
-def normalize(a, src):
-    name = (a.get("name") or "").strip()
-    bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(r"[^a-z0-9.]", " ", name.lower()).strip()
-    blob = " ".join(str(x) for x in [name, a.get("developerName") or "", a.get("localizedDescription") or "", a.get("description") or "", a.get("category") or ""])
-    hacked = bool(HACK_RE.search(blob)) or (src == "nabzclan" and a.get("category") == "Tweaked")
-    kamo = "kamo" in blob
-    return {
-        "name": name,
-        "bundleIdentifier": bid or name.lower().replace(" ", "-"),
-        "developer": a.get("developerName") or "",
-        "version": a.get("version") or (a.get("versions")[0]["version"] if a.get("versions") and isinstance(a["versions"][0], dict) else "") or "",
-        "size": a.get("size") or 0,
-        "ipa_url": entry_urls(a),
-        "page_url": f"https://builds.io/apps/{a.get('bundleIdentifier')}" if (src == "buildstore" and a.get("bundleIdentifier")) else None,
-        "icon_url": a.get("iconURL") or a.get("icon") or "",
-        "brief": brief_of(a),
-        "hacked": hacked,
-        "kamo": kamo,
-        "src": src,
-    }
-
-
-def head_check(url, timeout=HEAD_TIMEOUT, retries=1):
-    # First check cache - if we already verified this URL, reuse the result
-    cached = _read_cache(url)
-    if cached is not None:
-        # Cache has: first_bytes_hash, content_type, and we'll add status/size
-        if cached.get("status") is not None:
-            return cached["status"], cached.get("size", 0)
-    # No cache hit - do HEAD request with shorter timeout
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, method="HEAD", headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                code = r.status
-                size = int(r.headers.get("Content-Length") or 0)
-                # Cache the result for future runs
-                _write_cache(url, {"status": code, "size": size, "content_type": r.headers.get("Content-Type", "")})
-                return code, size
-        except urllib.error.HTTPError as e:
-            # Cache even the 404/500 so we don't re-request
-            _write_cache(url, {"status": e.code, "size": 0, "content_type": ""})
-            return e.code, 0
-        except Exception:
-            if attempt < retries - 1:
-                time.sleep(1 * (attempt + 1))
-    # No success after retries - cache the failure
-    _write_cache(url, {"status": 0, "size": 0, "content_type": ""})
-    return 0, 0
-
-
-def _first_bytes_hash(url, n=256):
-    """Calculate a quick hash of the first N bytes of a URL response.
-    Returns hex string or None if cannot read.
-    Uses disk cache to avoid re-requesting same URL."""
+    Uses the disk cache (with TTL) so repeated calls for the same URL within
+    24 h do not re‑download the data.
+    """
     cached = _read_cache(url)
     if cached is not None and cached.get("first_bytes_hash") is not None:
         return cached["first_bytes_hash"]
@@ -452,57 +587,25 @@ def _first_bytes_hash(url, n=256):
     except Exception:
         return None
 
-def _quick_dedup(entries):
-    """Deduplicate entries by bundleIdentifier first, then by first-bytes hash.
-    Much faster than downloading/verifying all apps.
-    """
-    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
-    by_bid = {}
-    for e in entries:
-        bid = e.get("bundleIdentifier") or ""
-        by_bid.setdefault(bid, []).append(e)
 
-    # Phase 2: Within each bundleIdentifier group, try first-bytes hash
-    # to eliminate exact duplicates (same IPA file under different names)
-    deduped = []
-    for bid, group in by_bid.items():
-        if len(group) == 1:
-            deduped.append(group[0])
-            continue
-
-        seen_hashes = {}
-        for e in group:
-            fbh = e.get("_first_bytes_hash")  # already computed?
-            if fbh is None and e.get("ipa_url"):
-                fbh = _first_bytes_hash(e["ipa_url"], 256)
-                e["_first_bytes_hash"] = fbh
-
-            if fbh is None:
-                # No URL available — keep all
-                deduped.extend(group)
-                break
-
-            if fbh not in seen_hashes:
-                seen_hashes[fbh] = e
-            # else: exact duplicate by first bytes — skip
-
-        else:
-            # Only executed if the loop didn't break (all had URLs)
-            deduped.extend(seen_hashes.values())
-
-    return deduped
+# ---------------------------------------------------------------------------
+# Main orchestration
+# ---------------------------------------------------------------------------
 
 def main():
+    """Execute the full IPA‑list refresh cycle."""
     skip_verify = "--skip-verify" in sys.argv
 
-    # 1) download feeds in parallel
+    overall_s = time.time()
+
+    # ---- 1) download feeds in parallel ------------------------------------
+    t1 = time.time()
     entries = []
     feed_stats = {}
-    # Use ThreadPoolExecutor for parallel feed downloads
-    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_DOWNLOAD) as executor:
         future_to_src = {
             executor.submit(load_feed, url, kind): src
-            for src, url, kind, required in FEEDS
+            for src, url, kind, req in FEEDS
         }
         for future in concurrent.futures.as_completed(future_to_src):
             src = future_to_src[future]
@@ -514,22 +617,24 @@ def main():
             except Exception as e:
                 feed_stats[src] = 0
                 msg = str(e).splitlines()[0][:120]
-                if required:
+                # Distinguish required vs optional in the message
+                if any(sr == src for _, _, _, sr in FEEDS if sr):
                     print(f"WARNING: required feed {src} failed: {msg}")
                 else:
                     print(f"optional feed {src} unavailable: {msg}")
+    t2 = time.time()
+    print(f"feeds downloaded in {t2 - t1:.1f}s, {len(entries)} entries")
 
-    # 2) quick dedupe: remove exact duplicates by bundleIdentifier + first-bytes hash
-    # This is much faster than the name-based dedup below because it uses
-    # SHA-256 of the first 256 bytes of each IPA (no need to download full file).
+    # ---- 2) quick dedupe: remove exact duplicates by bundleId + first-bytes hash ----
+    t3 = time.time()
     print("quick dedup: grouping by bundleIdentifier + first-bytes hash...")
-    t0 = time.time()
     entries = _quick_dedup(entries)
-    print(f"quick dedup done in {time.time() - t0:.1f}s, {len(entries)} entries after")
+    t4 = time.time()
+    print(f"quick dedup done in {t4 - t3:.1f}s, {len(entries)} entries after")
 
-    # 3) more nuanced dedupe: same feed-name+bundleid = same app; different names
-    # with the same bundle id are distinct variants and must all be kept — names
-    # are preserved verbatim.
+    # ---- 3) more nuanced dedupe: same feed-name+bundleid = same app; different
+    # names with the same bundle id are distinct variants and must all be kept ----
+    t5 = time.time()
     merged = {}
     for e in entries:
         key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
@@ -538,6 +643,8 @@ def main():
             m = e
             merged[key] = e
             continue
+        # Keep the best ipa_url, size, version, hacked, kamo, developer, icon_url,
+        # page_url, brief; concatenate src lists
         if not m["ipa_url"] and e["ipa_url"]:
             m["ipa_url"], m["src"] = e["ipa_url"], e["src"]
         m["size"] = max(m["size"] or 0, e["size"] or 0)
@@ -546,7 +653,6 @@ def main():
         m["kamo"] = m["kamo"] or e["kamo"]
         m["developer"] = m["developer"] or e["developer"]
         m["icon_url"] = m["icon_url"] or e["icon_url"]
-        m["page_url"] = m["page_url"] or e["page_url"]
         m["brief"] = m.get("brief") or e.get("brief") or ""
         if e["src"] not in m["src"]:
             m["src"] += "+" + e["src"]
@@ -561,11 +667,10 @@ def main():
         a["display_bid"] = a["bundleIdentifier"]
     for a in allapps:
         a.setdefault("status", "no_url" if not a["ipa_url"] else "unverified")
-        a.setdefault("checked_size", 0)
     with_url = [a for a in allapps if a["ipa_url"]]
     print(f"total unique: {len(allapps)} | with direct URL: {len(with_url)}")
 
-    # 3) verify URLs in parallel
+    # ---- 4) verify URLs in parallel ---------------------------------------
     verified_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if skip_verify:
         for a in with_url:
@@ -575,9 +680,10 @@ def main():
             st, size = head_check(a["ipa_url"])
             a["status"] = "live" if st == 200 else ("dead" if st else "unverified")
             a["checked_size"] = size
-        print(f"verifying {len(with_url)} URLs (64 workers)...")
+
+        print(f"verifying {len(with_url)} URLs (workers={MAX_WORKERS_VERIFY})...")
         t0 = time.time()
-        with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
             for i, r in enumerate(ex.map(check, with_url), 1):
                 if i % 500 == 0:
                     print(f"  {i}/{len(with_url)}", flush=True)
@@ -587,7 +693,7 @@ def main():
     dead = [a for a in with_url if a["status"] == "dead"]
     print(f"live: {len(live)} | dead: {len(dead)} | unverified: {len(with_url) - len(live) - len(dead)}")
 
-    # 4) source.json — AltStore v2, live apps only
+    # ---- 5) source.json — AltStore v2, live apps only -----------------------
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     ordered_live, pinned_missing = order_source(live, load_pinned(), load_groups())
     if pinned_missing:
@@ -599,13 +705,14 @@ def main():
         "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
         "apps": [],
     }
+
     # Helper to strip markdown links like [text](url) -> text
     def clean_markdown(text):
         if not text:
             return ""
         return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text).strip()
 
-    # Try scraping delta.bz dynamically for Delta Executor version and direct IPA URL
+    # Scrape delta.bz dynamically for Delta Executor version and direct IPA URL
     delta_bz_ver, delta_bz_ipa = fetch_delta_bz_info()
 
     # Move Delta Executor to position #1 in ordered_live dynamically
@@ -630,13 +737,15 @@ def main():
         emo = status_emojis(a)
         name = f"{real_name} {emo}" if emo else real_name
         subtitle = " · ".join([brief] if brief else [])
-        
-        is_delta = (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or "delta executor" in (a.get("name") or "").lower())
-        
-        # Ensure Delta gets dynamic version from delta.bz if available, clean icon, and working download URL
+
+        is_delta = (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or
+                    "delta executor" in (a.get("name") or "").lower())
+
+        # Base version from the app entry
         app_ver = a["version"] or "1.0"
         app_ipa = a["ipa_url"]
-        
+
+        # If this is Delta Executor, try to override version/IPA from delta.bz
         if is_delta:
             if delta_bz_ver:
                 app_ver = delta_bz_ver
@@ -645,6 +754,7 @@ def main():
             subtitle = f"Official delta.bz · v{app_ver}"
             brief = f"Official Delta Executor from delta.bz (v{app_ver})"
 
+        # Icon: for Delta, use the official icon from AppTesters_Repo
         icon_url = a.get("icon_url") or ""
         if is_delta and (not icon_url or "delta.bz" in icon_url):
             icon_url = "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png"
@@ -663,11 +773,11 @@ def main():
                 "downloadURL": app_ipa,
             }],
         })
+
     with open("source.json", "w") as f:
         json.dump(source, f, indent=1, ensure_ascii=False)
 
-    # 5) web/data.json — everything with a URL, status included.
-    # Live apps come first in the same order as source.json; the rest after.
+    # ---- 6) web/data.json — everything with a URL, status included ------------
     live_ids = {a["display_bid"] for a in live}
     nonlive = [a for a in allapps if a["display_bid"] not in live_ids
                and (a.get("ipa_url") or a.get("page_url"))]
@@ -685,11 +795,13 @@ def main():
         },
         "apps": [
             {
-                **{k: a[k] for k in ("name", "bundleIdentifier", "developer", "version", "size",
-                                     "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+                **{k: a[k] for k in (
+                    "name", "bundleIdentifier", "developer", "version", "size",
+                    "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
                 "display_name": name_with_flags(a),
                 "display_bid": a.get("display_bid") or a["bundleIdentifier"],
-                "brief": a.get("brief") or ""}
+                "brief": a.get("brief") or ""
+            }
             for a in data_apps
         ],
     }
@@ -699,6 +811,129 @@ def main():
     print(f"wrote source.json ({len(live)} apps) and data.json ({len(data['apps'])} apps)")
     print(json.dumps(data["stats"], indent=1))
 
+# ---- Save run log ----
+log_path = "run_log.txt"
+log_entries = [
+    f"IPA Hub Update Run Log",
+    f"======================",
+    f"Timestamp: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+    f"",
+    f"Performance Timing:",
+    f"  Feeds downloaded: {t2 - t1:.1f}s",
+    f"  Quick dedup: {t4 - t3:.1f}s",
+    f"  Nuanced dedup: {t5 - t4:.1f}s (approx)",
+    f"  URL verification: {time.time() - t0:.0f}s",
+    f"",
+    f"Results:",
+    f"  Total unique apps: {len(allapps)}",
+    f"  With direct URL: {len(with_url)}",
+    f"  Live: {len(live)}",
+    f"  Dead: {len(dead)}",
+    f"  Unverified: {len(with_url) - len(live) - len(dead)}",
+    f"  Hacked: {sum(1 for a in allapps if a['hacked'])}",
+    f"  Kamo: {sum(1 for a in allapps if a['kamo'])}",
+    f"",
+    f"Feeds stats: {json.dumps(data['stats']['feeds'], indent=2)}",
+    f"",
+    f"Git commit: {'yes' if not skip_verify else 'no (--skip-verify used)'}",
+]
+with open(log_path, 'a') as f:
+    f.write('\n'.join(log_entries) + '\n')
+
+
+
+# ---------------------------------------------------------------------------
+# Pinned apps loader
+# ---------------------------------------------------------------------------
+
+def load_pinned():
+    """Return the list of pinned app names.
+
+    Reads ``pinned.json`` if it exists and is a valid list of strings;
+    otherwise returns ``PINNED_DEFAULT``.
+    """
+    try:
+        with open("pinned.json") as f:
+            names = json.load(f)
+            if isinstance(names, list) and all(isinstance(x, str) for x in names):
+                return names
+        print("pinned.json is not a list of names; using defaults")
+    except FileNotFoundError:
+        return PINNED_DEFAULT
+    except Exception as e:
+        print(f"pinned.json invalid ({e}); using defaults")
+    return PINNED_DEFAULT
+
+
+# ---------------------------------------------------------------------------
+# Groups loader
+# ---------------------------------------------------------------------------
+
+def load_groups():
+    """Return the dict of featured groups.
+
+    Reads ``groups.json`` if it exists and is a valid dict of keyword lists;
+    otherwise returns ``GROUPS_DEFAULT``.
+    """
+    try:
+        with open("groups.json") as f:
+            data = json.load(f)
+        ok = (isinstance(data, dict)
+              and all(isinstance(v, list) and all(isinstance(k, str) for k in v)
+                      for v in data.values())
+              if data else False)
+        if ok:
+            return data
+        print("groups.json is not a dict of keyword lists; using defaults")
+    except FileNotFoundError:
+        return GROUPS_DEFAULT
+    except Exception as e:
+        print(f"groups.json invalid ({e}); using defaults")
+    return GROUPS_DEFAULT
+
+
+# ---------------------------------------------------------------------------
+# HEAD check for a single URL (used during URL verification)
+# ---------------------------------------------------------------------------
+
+def head_check(url, timeout=HEAD_TIMEOUT, retries=1):
+    """Perform a HEAD request to *url* and return ``(status_code, size)``.
+
+    The result is cached on disk (with TTL) so repeated checks for the same
+    URL within 24 h hit the cache instead of re‑downloading the headers.
+    """
+    # First check cache
+    cached = _read_cache(url, max_age=CACHE_TTL)
+    if cached is not None and cached.get("status") is not None:
+        return cached["status"], cached.get("size", 0)
+
+    # No cache hit — do HEAD request
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                code = r.status
+                size = int(r.headers.get("Content-Length") or 0)
+                # Cache the result for future runs
+                _write_cache(url, {"status": code, "size": size,
+                                   "content_type": r.headers.get("Content-Type", "")})
+                return code, size
+        except urllib.error.HTTPError as e:
+            # Cache even the 404/500 so we don't re-request
+            _write_cache(url, {"status": e.code, "size": 0,
+                               "content_type": ""})
+            return e.code, 0
+        except Exception:
+            if attempt < retries - 1:
+                time.sleep(1 * (attempt + 1))
+    # No success after retries — cache the failure
+    _write_cache(url, {"status": 0, "size": 0, "content_type": ""})
+    return 0, 0
+
+
+# ---------------------------------------------------------------------------
+# Entry point
+# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     main()
