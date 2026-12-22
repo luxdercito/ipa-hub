@@ -290,3 +290,76 @@ Feeds stats: {
 }
 
 Git commit: yes
+IPA Hub Update Run Log
+=========================
+Timestamp: 2026-12-22T06:38:12+00:00
+
+Performance Timing:
+  Feeds downloaded: 321.7s
+  Quick dedup: 0.0s
+  Nuanced dedup: 0.0s (approx)
+  URL verification: 0s
+
+Results:
+  Total unique apps: 0
+  With direct URL: 0
+  Live: 0
+  Dead: 0
+  Unverified: 0
+  Hacked: 0
+  Kamo: 0
+
+Feeds stats: {
+  "cypwn": 0,
+  "sidestore": 0,
+  "quantum2": 0,
+  "dvntm0": 0,
+  "wuxu": 0,
+  "driftywinds": 0,
+  "swaggy": 0,
+  "wuxu2": 0,
+  "quantum": 0,
+  "ipaomtk": 0,
+  "flekstore": 0,
+  "stikdebug": 0,
+  "livecont": 0,
+  "utm": 0,
+  "spotc": 0,
+  "provenance": 0,
+  "youproextra": 0,
+  "altcomplete": 0,
+  "lite": 0,
+  "omni": 0,
+  "unkeyapp": 0,
+  "odyssey": 0,
+  "kb01111": 0,
+  "ish": 0,
+  "manic": 0,
+  "geode": 0,
+  "burrito": 0,
+  "mona": 0,
+  "buildstore": 0,
+  "ripestore": 0,
+  "pokemmo": 0,
+  "flycast": 0,
+  "apptesters": 0,
+  "accretion": 0,
+  "retrosekai": 0,
+  "rg_merged": 0,
+  "crystall1ne": 0,
+  "oatmeal": 0,
+  "zxcvbn": 0,
+  "ignited": 0,
+  "swaggy_mirror": 0,
+  "minoa": 0,
+  "foxster": 0,
+  "yattee": 0,
+  "countdown": 0,
+  "nabzclan": 0,
+  "9ani": 0,
+  "melonnex": 0,
+  "ucerts": 0,
+  "ethmods": 0
+}
+
+Git commit: yes
