@@ -36,7 +36,8 @@ import concurrent.futures
 # The channel list / caps live in this repo-root file (the "feeds" file).
 TG_FEEDS = "tg_feeds.json"
 MAX_WORKERS_TG = 16  # benchmark 2026-12: 16 workers → 5.1 min vs 6.2 (4); el tail lo marca el canal más grande
-DEFAULT_MAX_RESULTS = 50
+DEFAULT_MAX_RESULTS = 0   # 0 = full history per channel (benchmark: ~5 min, 16 workers)
+CHANNEL_TIMEOUT = 600     # safety cap per channel; a stuck channel is dropped, not fatal
 GITHUB_API = "https://api.github.com"
 GITHUB_API_TOKEN_FILE = os.path.join(
     os.path.expanduser("~"), "kamo-ipa-links", ".secret", "gh_token")
@@ -113,6 +114,7 @@ def load_telegram_feeds():
         print("  telegram: snscrape not available on this runner — skipping")
         return []
     max_results = int(cfg.get("max_results", DEFAULT_MAX_RESULTS))
+    chan_timeout = int(cfg.get("channel_timeout", CHANNEL_TIMEOUT))
     tg = getattr(mods, "telegram", None)
     scraper_cls = getattr(tg, "TelegramChannelScraper", None)
     if scraper_cls is None:
@@ -120,10 +122,17 @@ def load_telegram_feeds():
         return []
 
     def scrape_channel(chan):
-        """Scrape one channel's last *max_results* posts; return link lists."""
+        """Scrape a channel's posts; return link lists.
+
+        ``max_results <= 0`` reads the FULL public history.  A channel whose
+        history is huge or hangs beyond ``chan_timeout`` is dropped
+        (its links are lost) instead of blocking the whole run."""
         try:
             scraper = scraper_cls(chan)
-            posts = list(itertools.islice(scraper.get_items(), max_results))
+            items = scraper.get_items()
+            if max_results > 0:
+                items = itertools.islice(items, max_results)
+            posts = list(items)
         except Exception:
             return []
         links = []
@@ -139,7 +148,11 @@ def load_telegram_feeds():
         futs = {ex.submit(scrape_channel, c): c for c in channels}
         for fut in concurrent.futures.as_completed(futs):
             chan = futs[fut]
-            links = fut.result()
+            try:
+                links = fut.result(timeout=chan_timeout)
+            except concurrent.futures.TimeoutError:
+                print(f"  telegram: @{chan} exceeded {chan_timeout}s — dropped")
+                continue
             if links:
                 channel_links[chan] = links
             time.sleep(0.5)  # small gap between channels (politeness)
