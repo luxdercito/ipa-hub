@@ -94,3 +94,45 @@ def entry_urls(a):
         if isinstance(c, str) and c.startswith("http"):
             return c
     return None
+
+
+def normalize(a, src):
+    """Convert a raw source entry *a* (from feed *src*) into a canonical dict.
+
+    Fields returned: name, bundleIdentifier, developer, version, size,
+    ipa_url, page_url, icon_url, brief, hacked, kamo, src.
+    """
+    name = (a.get("name") or "").strip()
+    # bundleId: prefer the explicit field, otherwise derive from the name
+    bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(
+        r"[^a-z0-9.]", " ", name.lower()).strip()
+    blob = " ".join(str(x) for x in [
+        name,
+        a.get("developerName") or "",
+        a.get("localizedDescription") or "",
+        a.get("description") or "",
+        a.get("category") or "",
+    ])
+    hacked = bool(HACK_RE.search(blob)) or (src == "nabzclan" and a.get("category") == "Tweaked")
+    kamo = "kamo" in blob.lower()
+    return {
+        "name": name,
+        "bundleIdentifier": bid or name.lower().replace(" ", "-"),
+        "developer": a.get("developerName") or "",
+        "version": a.get("version") or (
+            a.get("versions")[0]["version"]
+            if a.get("versions") and isinstance(a["versions"][0], dict) else ""
+        ) or "",
+        "size": a.get("size") or 0,
+        "ipa_url": entry_urls(a),
+        "page_url": (
+            f"https://builds.io/apps/{a.get('bundleIdentifier')}"
+            if (src == "buildstore" and a.get("bundleIdentifier"))
+            else None
+        ),
+        "icon_url": a.get("iconURL") or a.get("icon") or "",
+        "brief": brief_of(a),
+        "hacked": hacked,
+        "kamo": kamo,
+        "src": src,
+    }
