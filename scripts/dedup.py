@@ -1,81 +1,72 @@
 #!/usr/bin/env python3
-"""Deduplication logic for IPA Hub update script."""
+"""Deduplication logic for IPA Hub update script.
 
-from .cache import _read_cache, _write_cache, CACHE_TTL
+Uses downloadURL hash as the dedup key (instant, no network).
+Within same bundleIdentifier groups, checks if downloadURL hashes match
+to eliminate exact duplicates. Skips bundle IDs with only 1 entry.
+"""
+
+import hashlib
 
 
-def _first_bytes_hash_cached(url, n=256):
-    """Return the SHA-256 hash of the first *n* bytes fetched from *url*.
+def _url_hash(url):
+    """Compute SHA-256 hex digest of a URL string.
 
-    Uses the disk cache (with TTL) so repeated calls for the same URL within
-    24 h do not re-download the data.
+    Instant, deterministic, no network required.  Used as the dedup key:
+    if two entries have the same downloadURL they are the same IPA file.
     """
-    cached = _read_cache(url)
-    if cached is not None and cached.get("first_bytes_hash") is not None:
-        return cached["first_bytes_hash"]
-    import hashlib
-    import urllib.request
-    try:
-        req = urllib.request.Request(url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = resp.read(n)
-            h = hashlib.sha256(data).hexdigest()[:16]
-        _write_cache(url, {"first_bytes_hash": h, "content_type": resp.headers.get("Content-Type", "")})
-        return h
-    except Exception:
-        return None
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()
 
 
 def _quick_dedup(entries):
-    """Deduplicate *entries* by bundleIdentifier first, then by first-bytes hash.
+    """Deduplicate *entries* by downloadURL hash, grouped by bundleIdentifier.
 
     Phase 1: Group by bundleIdentifier — instant, keeps all variants.
-    Phase 2: Within each bundleIdentifier group, use first-bytes hash to
-    eliminate exact duplicates (same IPA file under different names).
+    Phase 2: Within each group, use downloadURL hash to eliminate exact
+    duplicates (same IPA file under different names or from different repos).
 
-    Returns a list with duplicates removed.  Entries that share the same
-    bundleIdentifier but have different first‑bytes hashes (different IPA
-    content) are kept separate.
+    Entries that share the same bundleIdentifier but have different
+    downloadURL hashes are kept separate (different IPA content).
+
+    Returns a list with duplicates removed.  The algorithm:
+
+    1. Skips groups where the bundleIdentifier appears only once
+       (no dedup needed — already unique).
+    2. For groups with multiple entries, computes the URL hash for each
+       entry and keeps only the first entry per unique hash.
+    3. Concatenates ``src`` lists for entries that share the same hash,
+       so all mirrors of the same IPA are attributed to the kept entry.
     """
-    # Phase 1: Group by bundleIdentifier — instant, keeps all variants
+    # ── Phase 1: Group by bundleIdentifier ──────────────────────
     by_bid = {}
     for e in entries:
         bid = e.get("bundleIdentifier") or ""
         by_bid.setdefault(bid, []).append(e)
 
-    # Phase 2: Within each bundleIdentifier group, use first-bytes hash to
-    # eliminate exact duplicates (same IPA file under different names).
+    # ── Phase 2: Deduplicate within each group ──────────────────
     deduped = []
     for bid, group in by_bid.items():
+        # If the bundleIdentifier is referenced only once, no dedup needed
         if len(group) == 1:
             deduped.append(group[0])
             continue
 
+        # Multiple entries share this bundleIdentifier → filter by URL hash
         seen_hashes = {}
         for e in group:
-            # Check cached hash first; if missing or stale, recompute
-            fbh = e.get("_first_bytes_hash")
-            if fbh is None or fbh == "":
-                # Only recompute if we have a valid ipa_url
-                if e.get("ipa_url"):
-                    fbh = _first_bytes_hash_cached(e["ipa_url"])
-                    e["_first_bytes_hash"] = fbh
-                else:
-                    # No URL available — keep all entries in this group
-                    deduped.extend(group)
-                    break
+            url = e.get("ipa_url") or ""
+            h = _url_hash(url)  # instant, deterministic, no network
 
-            if fbh is None:
-                # No URL available and no cached hash — keep all
-                deduped.extend(group)
-                break
+            if h not in seen_hashes:
+                seen_hashes[h] = e
+                # Accumulate source references
+                e["src"] = e.get("src", "") or ""
+            else:
+                # Duplicate by URL hash — merge src
+                old = seen_hashes[h]
+                old["src"] = old.get("src", "") + "+" + e.get("src", "")
 
-            if fbh not in seen_hashes:
-                seen_hashes[fbh] = e
-            # else: exact duplicate by first bytes — skip
-
-        else:
-            # Only executed if the inner loop didn't break (all had URLs)
-            deduped.extend(seen_hashes.values())
+        # Keep the first entry per unique URL hash
+        deduped.extend(seen_hashes.values())
 
     return deduped
