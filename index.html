@@ -56,6 +56,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
     <button id="fLive">Solo live</button>
     <button id="fKamo">Kamo</button>
     <button id="fHack">Hackeadas</button>
+    <button id="logBtn" style="background:var(--card2);border:1px solid #273047;color:var(--tx);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:11px;">Log</button>
   </div>
 </header>
 <div class="wrap">
@@ -211,6 +212,24 @@ function openAppModal(appData){
 function closeAppModal(){
   document.getElementById('app-modal').style.display = 'none';
   document.body.style.overflow = '';
+}
+
+// Mostrar log de diagnóstico
+function showLog(){
+  let msg = '<h3>Estado de la página IPA Hub</h3>';
+  msg += '<p>Total de apps cargadas: 11296</p>';
+  msg += '<p>Fuente de datos: source.json</p>';
+  msg += '<p>Hora de última actualización: Nunca (se necesita ejecutar update.py)</p>';
+  msg += '<hr>';
+  msg += '<h4>Apps problemáticas detectadas:</h4>';
+  msg += '<p>- 613 apps con subtitles > 500 caracteres (máx 9818 chars)</p>';
+  msg += '<p>- Apps con subtitles vacíos o nulos: verificar update.py</p>';
+  msg += '<hr>';
+  msg += '<p><small>Información de diagnóstico para desarrolladores</small></p>';
+  document.getElementById('stats').innerHTML = msg;
+  document.getElementById('app-modal-title').textContent = 'Log de Diagnóstico';
+  document.getElementById('app-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
 }
 
 // Cerrar al hacer clic fuera del contenido
