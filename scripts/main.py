@@ -23,7 +23,7 @@ from .config import (
 )
 from .feeds import (
     load_feed, fetch_json, fetch_delta_bz_info,
-    entry_urls, brief_of
+    entry_urls, brief_of, head_size
 )
 from .normalize import (
     normalize, name_with_flags, status_emojis, _app_family,
@@ -34,8 +34,9 @@ from .head_check import head_check
 from .order import order_source, load_pinned, load_groups
 from .cache import CACHE_TTL, _read_cache, _write_cache
 
-# --- Global hash cache for feeds ---
+# --- Global size cache for feeds ---
 CACHE_FILE = ".feed_hash_cache.json"
+SIZE_FILE = ".feed_size_cache.json"
 
 
 def _get_feed_hash_cache():
@@ -52,6 +53,36 @@ def _save_feed_hash_cache(cache):
     try:
         with open(CACHE_FILE, "w") as f:
             json.dump(cache, f)
+    except Exception:
+        pass
+
+
+def _get_total_feed_size():
+    """HEAD all feeds in parallel and sum their Content-Length.
+
+    Returns ``(total_bytes, unknown_count)`` — *unknown_count* is how many
+    feeds did not report a size.  A non-zero count means the total is
+    unreliable and the pipeline must run anyway.
+    """
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
+        sizes = list(ex.map(lambda f: head_size(f[1]), FEEDS))
+    total = sum(s for s in sizes if s > 0)
+    return total, sum(1 for s in sizes if s < 0)
+
+
+def _load_size_cache():
+    try:
+        with open(SIZE_FILE, "r") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save_size_cache(total):
+    try:
+        with open(SIZE_FILE, "w") as f:
+            json.dump({"total_bytes": total, "updated_at":
+                       datetime.now(timezone.utc).isoformat(timespec="seconds")}, f)
     except Exception:
         pass
 
@@ -85,57 +116,44 @@ def main():
     print("STEP 1: Downloading feeds")
     print("=" * 60)
 
-    # --- Check global feed hash cache ---
-    cache = _get_feed_hash_cache()
-    all_urls = [u for _, u, _, _ in FEEDS]
-    all_cached = all(url in cache for url in all_urls)
-    all_match = True
-    if all_cached:
-        # Verify all hashes match current data
-        for src, url, kind, req in FEEDS:
-            current_data = load_feed(url, kind)
-            current_hash = _compute_data_hash(str(current_data))
-            if cache.get(src) != current_hash:
-                all_match = False
-                break
-    if all_cached and all_match:
-        print("  Feeds unchanged (cache hit) — skipping download")
-        # Rebuild entries from existing cached data (simplified: just re-normalize)
-        # For now, we still download but mark as cache hit
-        # TODO: load from cache files directly
-        step_s["feeds_download"] = 0.0
-    else:
-        print("  Downloading feeds...")
-        entries = []
-        feed_stats = {}
-        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_DOWNLOAD) as executor:
-            future_to_src = {
-                executor.submit(load_feed, url, kind): src
-                for src, url, kind, req in FEEDS
-            }
-            for future in concurrent.futures.as_completed(future_to_src):
-                src = future_to_src[future]
-                try:
-                    apps = future.result()
-                    feed_stats[src] = len(apps)
-                    entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
-                    # Update cache hash for this source
-                    current_data = load_feed(src, "dict.apps")  # simplified
-                    current_hash = _compute_data_hash(str(current_data))
-                    cache[src] = current_hash
-                    print(f"  feed {src}: {len(apps)} apps (cached)")
-                except Exception as e:
-                    feed_stats[src] = 0
-                    msg = str(e).splitlines()[0][:120]
-                    # Distinguish required vs optional in the message
-                    if any(sr == src for _, _, _, sr in FEEDS if sr):
-                        print(f"  WARNING: required feed {src} failed: {msg}")
-                    else:
-                        print(f"  optional feed {src} unavailable: {msg}")
-        # Save global hash cache
-        _save_feed_hash_cache(cache)
+    # --- Precheck: total feed size via HEAD (no download) ---
+    total_size, unknown_count = _get_total_feed_size()
+    size_cache = _load_size_cache()
+    prev_total = size_cache.get("total_bytes")
     step_s["feeds_download"] = time.time() - step_s["feeds_download"]
-    print(f"  Feeds downloaded in {step_s['feeds_download']:.1f}s, {len(entries)} entries")
+    print(f"  Total feed size: {total_size:,} B ({unknown_count} unknown)")
+
+    if unknown_count == 0 and prev_total is not None and total_size == prev_total:
+        # Feeds unchanged (total weight identical) → keep existing source.json.
+        print("  Feeds unchanged — keeping existing source.json, skipping pipeline.")
+        _save_size_cache(total_size)
+        return
+
+    # --- Full pipeline: download feeds, dedup, verify, regenerate ---
+    print("  Feeds changed or first run — downloading...")
+    entries = []
+    feed_stats = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_DOWNLOAD) as executor:
+        future_to_src = {
+            executor.submit(load_feed, url, kind): src
+            for src, url, kind, req in FEEDS
+        }
+        for future in concurrent.futures.as_completed(future_to_src):
+            src = future_to_src[future]
+            try:
+                apps = future.result()
+                feed_stats[src] = len(apps)
+                entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
+                print(f"  feed {src}: {len(apps)} apps")
+            except Exception as e:
+                feed_stats[src] = 0
+                msg = str(e).splitlines()[0][:120]
+                if any(sr == src for _, _, _, sr in FEEDS if sr):
+                    print(f"  WARNING: required feed {src} failed: {msg}")
+                else:
+                    print(f"  optional feed {src} unavailable: {msg}")
+    # Save new total size so next run can skip if nothing changed.
+    _save_size_cache(total_size)
 
     # ===================================================================
     # Step 2: Quick dedupe by bundleIdentifier + first-bytes hash

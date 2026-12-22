@@ -106,6 +106,17 @@ def fetch_delta_bz_info():
         return None, None
 
 
+def head_size(url, timeout=HEAD_TIMEOUT):
+    """Return the Content-Length of *url* via a HEAD request, or -1 if unknown."""
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            v = r.headers.get("Content-Length")
+            return int(v) if v else -1
+    except Exception:
+        return -1
+
+
 def entry_urls(a):
     """Return the first direct IPA download URL found in *a*."""
     cands = [a.get("downloadURL") or a.get("down") or ""]
