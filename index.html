@@ -67,9 +67,37 @@ let APPS=[], STAT=null, page=0, PER=120, filter='all', q='';
 const $=id=>document.getElementById(id);
 
 const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
+
+// Mapea una app de source.json al formato que espera index.html
+function mapApp(a){
+  const ver=a.versions?a.versions[0]: {};
+  const status = a.downloadURL ? 'live' : 'dead';
+  return {
+    name: a.name,
+    status: status,
+    kamo: !!a.kamo,
+    hacked: !!a.hacked,
+    icon_url: a.iconURL || '',
+    ipa_url: a.downloadURL || ver.downloadURL || '',
+    brief: a.subtitle || '',
+    developer: '',
+    version: a.version || ver.version || '1.0',
+    size: ver.size ? (ver.size/1048576).toFixed(0) + 'MB' : '',
+    src: a.src || a._source || '',
+    page_url: ''
+  };
+}
+
 function load(){
-  fetch('data.json').then(r=>r.json()).then(d=>{
-    APPS=d.apps; STAT=d.stats;
+  fetch('source.json').then(r=>r.json()).then(d=>{
+    APPS = d.apps ? d.apps.map(mapApp) : [];
+    // Computar STAT desde las apps
+    const live = APPS.filter(a=>a.status==='live').length;
+    const with_url = APPS.filter(a=>a.ipa_url).length;
+    const total_unique = APPS.length;
+    const kamo = APPS.filter(a=>a.kamo).length;
+    const hacked = APPS.filter(a=>a.hacked).length;
+    STAT = {live, with_url, total_unique, kamo, hacked};
     $('upd').textContent='· actualizado '+(d.updated_at||'').slice(0,16).replace('T',' ');
     $('stats').innerHTML =
       `<span><b>${plus(STAT.live)}</b> live</span>`+
@@ -81,7 +109,7 @@ function load(){
       `<div class="hero-num" style="color:var(--acc);font-size:1.2rem;"><b>IPA Hub 12000+ apps</b></div>`+
       `<div class="hero-num" style="color:var(--mut);font-size:0.8rem; margin-top:4px;">Base actualizada cada 6 h · Automatizada con GitHub Actions</div>`;
     render();
-  }).catch(e=>{ $('stats').textContent='Error cargando data.json: '+e; });
+  }).catch(e=>{ $('stats').textContent='Error cargando source.json: '+e; });
 }
 function match(a){
   if(q){
@@ -133,7 +161,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   [['fAll','all'],['fLive','live'],['fKamo','kamo'],['fHack','hack']].forEach(([id,f])=>{
     $(id).onclick=()=>{filter=f;
       document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('on'));
-      $(id).classList.add('on'); render();};
+      $(id).classList.add('on'); render();
+    };
   });
 });
 </script>
