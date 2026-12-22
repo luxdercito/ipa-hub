@@ -105,14 +105,12 @@ def main():
             m = e
             merged[key] = e
             continue
-        # Keep the best ipa_url, size, version, hacked, kamo, developer, icon_url,
+        # Keep the best ipa_url, size, version, developer, icon_url,
         # page_url, brief; concatenate src lists
         if not m["ipa_url"] and e["ipa_url"]:
             m["ipa_url"], m["src"] = e["ipa_url"], e["src"]
         m["size"] = max(m["size"] or 0, e["size"] or 0)
         m["version"] = m["version"] or e["version"]
-        m["hacked"] = m["hacked"] or e["hacked"]
-        m["kamo"] = m["kamo"] or e["kamo"]
         m["developer"] = m["developer"] or e["developer"]
         m["icon_url"] = m["icon_url"] or e["icon_url"]
         m["brief"] = m.get("brief") or e.get("brief") or ""
@@ -229,7 +227,7 @@ def main():
 
         source["apps"].append({
             "name": name,
-            "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
+            "subtitle": subtitle or "live · verified",
             "iconURL": icon_url,
             "bundleIdentifier": a["display_bid"],
             "type": 2,
@@ -260,14 +258,12 @@ def main():
             "with_url": len(with_url),
             "live": len(live),
             "dead": len(dead),
-            "hacked": sum(1 for a in allapps if a["hacked"]),
-            "kamo": sum(1 for a in allapps if a["kamo"]),
         },
         "apps": [
             {
                 **{k: a[k] for k in (
                     "name", "bundleIdentifier", "developer", "version", "size",
-                    "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+                    "ipa_url", "page_url", "icon_url", "status")},
                 "display_name": name_with_flags(a),
                 "display_bid": a.get("display_bid") or a["bundleIdentifier"],
                 "brief": a.get("brief") or ""
