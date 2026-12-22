@@ -305,13 +305,18 @@ def fetch_delta_bz_info():
             ["curl", "-sL", "--max-time", "15", "-A", UA["User-Agent"], "https://delta.bz/"],
             text=True, errors="replace"
         )
-        # Match IPA link: href="...ipa"
-        ipa_m = re.search(r'href=["\'](https?://[^"\']+\.ipa(?:\?[^"\']*)?)["\']', out, re.I)
-        # Match version string: e.g. v2.750, Version 2.750, 2.750.x
-        ver_m = re.search(r'\b(?:v|version)?\s*(2\.\d{3}(?:\.\d+)*)\b', out, re.I)
+        # Match IPA link from window.open() in JavaScript: window.open('https://...ipa')
+        ipa_m = re.search(r"window\.open\('([^']+\.ipa)'\)", out)
+        # Fallback: search for any .ipa URL in href attributes
+        if not ipa_m:
+            ipa_m = re.search(r'href=["\'](https?://[^"\']+\.ipa(?:\?[^"\']*)?)["\']', out, re.I)
+        # Match version string: "Version 2.750.2046" or "2.750.2046"
+        ver_m = re.search(r'Version\s*[:]?\s*([^\s<]+)', out, re.I)
+        if not ver_m:
+            ver_m = re.search(r'\b(?:v|version)?\s*(2\.\d{3}(?:\.\d+)*)\b', out, re.I)
         
         ipa_url = ipa_m.group(1) if ipa_m else None
-        version = ver_m.group(1) if ver_m else None
+        version = ver_m.group(1).strip() if ver_m else None
         return version, ipa_url
     except Exception as e:
         print(f"delta.bz scraper warning: {e}")
