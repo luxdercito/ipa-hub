@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Main orchestration for IPA Hub update script.
+
+Executes the full refresh cycle with timing for each step:
+- Feeds download
+- Quick dedup (first-bytes hash)
+- Nuanced dedup (bid+name)
+- URL verification
+- Source.json and data.json generation
+"""
+
+import json
+import time
+import sys
+from datetime import datetime, timezone
+
+from .config import (
+    FEEDS, MAX_WORKERS_DOWNLOAD, MAX_WORKERS_VERIFY,
+    HEAD_TIMEOUT
+)
+from .feeds import (
+    load_feed, fetch_json, fetch_delta_bz_info,
+    entry_urls, brief_of
+)
+from .normalize import (
+    name_with_flags, status_emojis, _app_family,
+    _ver_parts, _ver_key, group_family
+)
+from .dedup import _quick_dedup
+from .head_check import head_check
+from .order import order_source, load_pinned, load_groups
+from .cache import CACHE_TTL
+
+
+def main():
+    """Execute the full IPA‑list refresh cycle with step timing."""
+    skip_verify = "--skip-verify" in sys.argv
+
+    # ---- Initialize step timers ----
+    step_s = {
+        "overall_start": time.time(),
+        "feeds_download": None,
+        "quick_dedup": None,
+        "nuanced_dedup": None,
+        "url_verification": None,
+        "overall_end": None,
+    }
+
+    # ===================================================================
+    # Step 1: Download feeds in parallel
+    # ===================================================================
+    step_s["feeds_download"] = time.time()
+    print("=" * 60)
+    print("STEP 1: Downloading feeds")
+    print("=" * 60)
+    entries = []
+    feed_stats = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_DOWNLOAD) as executor:
+        future_to_src = {
+            executor.submit(load_feed, url, kind): src
+            for src, url, kind, req in FEEDS
+        }
+        for future in concurrent.futures.as_completed(future_to_src):
+            src = future_to_src[future]
+            try:
+                apps = future.result()
+                feed_stats[src] = len(apps)
+                entries.extend(normalize(a, src) for a in apps if isinstance(a, dict))
+                print(f"  feed {src}: {len(apps)} apps")
+            except Exception as e:
+                feed_stats[src] = 0
+                msg = str(e).splitlines()[0][:120]
+                # Distinguish required vs optional in the message
+                if any(sr == src for _, _, _, sr in FEEDS if sr):
+                    print(f"  WARNING: required feed {src} failed: {msg}")
+                else:
+                    print(f"  optional feed {src} unavailable: {msg}")
+    step_s["feeds_download"] = time.time() - step_s["feeds_download"]
+    print(f"  Feeds downloaded in {step_s['feeds_download']:.1f}s, {len(entries)} entries")
+
+    # ===================================================================
+    # Step 2: Quick dedupe by bundleIdentifier + first-bytes hash
+    # ===================================================================
+    step_s["quick_dedup"] = time.time()
+    print("=" * 60)
+    print("STEP 2: Quick deduplication (bundleId + first-bytes hash)")
+    print("=" * 60)
+    entries = _quick_dedup(entries)
+    step_s["quick_dedup"] = time.time() - step_s["quick_dedup"]
+    print(f"  Quick dedup done in {step_s['quick_dedup']:.1f}s, {len(entries)} entries after")
+
+    # ===================================================================
+    # Step 3: Nuanced dedupe by (feed-name + bundleId)
+    # ===================================================================
+    step_s["nuanced_dedup"] = time.time()
+    print("=" * 60)
+    print("STEP 3: Nuanced deduplication (same bid+name = same app)")
+    print("=" * 60)
+    merged = {}
+    for e in entries:
+        key = (e["bundleIdentifier"], (e["name"] or "").strip().lower())
+        m = merged.get(key)
+        if m is None:
+            m = e
+            merged[key] = e
+            continue
+        # Keep the best ipa_url, size, version, hacked, kamo, developer, icon_url,
+        # page_url, brief; concatenate src lists
+        if not m["ipa_url"] and e["ipa_url"]:
+            m["ipa_url"], m["src"] = e["ipa_url"], e["src"]
+        m["size"] = max(m["size"] or 0, e["size"] or 0)
+        m["version"] = m["version"] or e["version"]
+        m["hacked"] = m["hacked"] or e["hacked"]
+        m["kamo"] = m["kamo"] or e["kamo"]
+        m["developer"] = m["developer"] or e["developer"]
+        m["icon_url"] = m["icon_url"] or e["icon_url"]
+        m["brief"] = m.get("brief") or e.get("brief") or ""
+        if e["src"] not in m["src"]:
+            m["src"] += "+" + e["src"]
+
+    allapps = sorted(merged.values(), key=lambda x: (x["name"] or "").lower())
+    step_s["nuanced_dedup"] = time.time() - step_s["nuanced_dedup"]
+    print(f"  Nuanced dedup done in {step_s['nuanced_dedup']:.1f}s, {len(allapps)} unique apps")
+    print(f"  Total unique: {len(allapps)} | with direct URL: {sum(1 for a in allapps if a['ipa_url'])}")
+
+    # ===================================================================
+    # Step 4: Verify URLs in parallel
+    # ===================================================================
+    step_s["url_verification"] = time.time()
+    print("=" * 60)
+    print("STEP 4: URL verification (HEAD requests)")
+    print("=" * 60)
+    verified_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if skip_verify:
+        for a in allapps:
+            a["status"], a["checked_size"] = "unverified", 0
+    else:
+        with_url = [a for a in allapps if a["ipa_url"]]
+        print(f"  Verifying {len(with_url)} URLs (workers={MAX_WORKERS_VERIFY})...")
+        step_s["url_verification_start"] = time.time()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
+            for i, r in enumerate(ex.map(lambda a: head_check(a["ipa_url"]), with_url), 1):
+                if i % 500 == 0:
+                    print(f"    {i}/{len(with_url)}", flush=True)
+        step_s["url_verification"] = time.time() - step_s["url_verification_start"]
+        print(f"  URL verification done in {step_s['url_verification']:.0f}s")
+
+    live = [a for a in with_url if a["status"] == "live"]
+    dead = [a for a in with_url if a["status"] == "dead"]
+    unverified = len(with_url) - len(live) - len(dead)
+    print(f"  live: {len(live)} | dead: {len(dead)} | unverified: {unverified}")
+
+    # ===================================================================
+    # Step 5: Generate source.json and data.json
+    # ===================================================================
+    step_s["overall_end"] = time.time()
+    print("=" * 60)
+    print("STEP 5: Generating source.json and data.json")
+    print("=" * 60)
+
+    # source.json — AltStore v2, live apps only
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ordered_live, pinned_missing = order_source(
+        live, load_pinned(), load_groups()
+    )
+    if pinned_missing:
+        print("  pinned names not found in live set (skipped):", pinned_missing)
+    source = {
+        "name": "iosboom + Kamo — Verified Downloadable IPAs",
+        "identifier": "com.luxder.iosboom-verified",
+        "apiVersion": "v2",
+        "subtitle": f"IPA Hub — {len(live)} modded iOS apps with verified direct download links",
+        "apps": [],
+    }
+
+    # Helper to strip markdown links like [text](url) -> text
+    def clean_markdown(text):
+        if not text:
+            return ""
+        return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text).strip()
+
+    # Scrape delta.bz dynamically for Delta Executor version and direct IPA URL
+    delta_bz_ver, delta_bz_ipa = fetch_delta_bz_info()
+
+    # Move Delta Executor to position #1 in ordered_live dynamically
+    delta_app = None
+    other_live = []
+    for a in ordered_live:
+        bid = a.get("display_bid") or a.get("bundleIdentifier") or ""
+        name = (a.get("name") or "").lower()
+        if bid == "com.jawad.deltaexrbxstudio" or "delta executor" in name:
+            if not delta_app:
+                delta_app = a
+        else:
+            other_live.append(a)
+
+    final_live = ([delta_app] if delta_app else []) + other_live
+
+    for a in final_live:
+        a["status"] = "live"  # source.json only carries live apps
+        real_name = a["name"] or a["bundleIdentifier"]
+        raw_brief = (a.get("brief") or "").strip()
+        brief = clean_markdown(raw_brief)
+        emo = status_emojis(a)
+        name = f"{real_name} {emo}" if emo else real_name
+        subtitle = " · ".join([brief] if brief else [])
+
+        is_delta = (a.get("display_bid") == "com.jawad.deltaexrbxstudio" or
+                    "delta executor" in (a.get("name") or "").lower())
+
+        # Base version from the app entry
+        app_ver = a["version"] or "1.0"
+        app_ipa = a["ipa_url"]
+
+        # If this is Delta Executor, try to override version/IPA from delta.bz
+        if is_delta:
+            if delta_bz_ver:
+                app_ver = delta_bz_ver
+            if delta_bz_ipa:
+                app_ipa = delta_bz_ipa
+            subtitle = f"Official delta.bz · v{app_ver}"
+            brief = f"Official Delta Executor from delta.bz (v{app_ver})"
+
+        # Icon: for Delta, use the official icon from AppTesters_Repo
+        icon_url = a.get("icon_url") or ""
+        if is_delta and (not icon_url or "delta.bz" in icon_url):
+            icon_url = "https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png"
+
+        source["apps"].append({
+            "name": name,
+            "subtitle": subtitle or ("Kamo Hacks · live" if a["kamo"] else "live · verified"),
+            "iconURL": icon_url,
+            "bundleIdentifier": a["display_bid"],
+            "type": 2,
+            "versions": [{
+                "version": app_ver,
+                "date": today,
+                "size": a["checked_size"] or a["size"] or 0,
+                "localizedDescription": brief,
+                "downloadURL": app_ipa,
+            }],
+        })
+
+    with open("source.json", "w") as f:
+        json.dump(source, f, indent=1, ensure_ascii=False)
+
+    # ===================================================================
+    # web/data.json — everything with a URL, status included
+    # ===================================================================
+    live_ids = {a["display_bid"] for a in live}
+    nonlive = [a for a in allapps if a["display_bid"] not in live_ids
+               and (a.get("ipa_url") or a.get("page_url"))]
+    data_apps = ordered_live + nonlive
+    data = {
+        "updated_at": verified_at,
+        "stats": {
+            "feeds": feed_stats,
+            "total_unique": len(allapps),
+            "with_url": len(with_url),
+            "live": len(live),
+            "dead": len(dead),
+            "hacked": sum(1 for a in allapps if a["hacked"]),
+            "kamo": sum(1 for a in allapps if a["kamo"]),
+        },
+        "apps": [
+            {
+                **{k: a[k] for k in (
+                    "name", "bundleIdentifier", "developer", "version", "size",
+                    "ipa_url", "page_url", "icon_url", "status", "hacked", "kamo", "src")},
+                "display_name": name_with_flags(a),
+                "display_bid": a.get("display_bid") or a["bundleIdentifier"],
+                "brief": a.get("brief") or ""
+            }
+            for a in data_apps
+        ],
+    }
+    with open("data.json", "w") as f:
+        json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
+
+    # ===================================================================
+    # Step 6: Overall timing summary
+    # ===================================================================
+    print()
+    print("=" * 60)
+    print("TIMING SUMMARY")
+    print("=" * 60)
+    print(f"  Overall total: {step_s['overall_end'] - step_s['overall_start']:.1f}s")
+    print(f"  Feeds download:      {step_s['feeds_download']:.1f}s")
+    print(f"  Quick dedup:         {step_s['quick_dedup']:.1f}s")
+    print(f"  Nuanced dedup:       {step_s['nuanced_dedup']:.1f}s")
+    print(f"  URL verification:    {step_s['url_verification']:.1f}s")
+    print()
+    print(f"  Results: {len(live)} live | {len(dead)} dead | {unverified} unverified")
+    print(f"           {sum(1 for a in allapps if a['hacked'])} hacked | {sum(1 for a in allapps if a['kamo'])} kamo")
+    print("=" * 60)
+
+    # Save run log with timing
+    log_path = "run_log.txt"
+    log_entries = [
+        f"IPA Hub Update Run Log",
+        "=" * 25,
+        f"Timestamp: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+        "",
+        "Performance Timing:",
+        f"  Feeds downloaded: {step_s['feeds_download']:.1f}s",
+        f"  Quick dedup: {step_s['quick_dedup']:.1f}s",
+        f"  Nuanced dedup: {step_s['nuanced_dedup']:.1f}s (approx)",
+        f"  URL verification: {step_s['url_verification']:.0f}s",
+        "",
+        "Results:",
+        f"  Total unique apps: {len(allapps)}",
+        f"  With direct URL: {len(with_url)}",
+        f"  Live: {len(live)}",
+        f"  Dead: {len(dead)}",
+        f"  Unverified: {unverified}",
+        f"  Hacked: {sum(1 for a in allapps if a['hacked'])}",
+        f"  Kamo: {sum(1 for a in allapps if a['kamo'])}",
+        "",
+        f"Feeds stats: {json.dumps(feed_stats, indent=2)}",
+        "",
+        f"Git commit: {'yes' if not skip_verify else 'no (--skip-verify used)'}",
+    ]
+    with open(log_path, 'a') as f:
+        f.write('\n'.join(log_entries) + '\n')
+
+
+# ---------------------------------------------------------------------------
+# Entry point
+# ---------------------------------------------------------------------------
+
+if __name__ == "__main__":
+    main()
