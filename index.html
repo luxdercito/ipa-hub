@@ -69,21 +69,42 @@ const $=id=>document.getElementById(id);
 const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
 
 // Mapea una app de source.json al formato que espera index.html
+// source.json tiene datos muy esparcidos, usa valores por defecto seguros
 function mapApp(a){
-  const ver=a.versions?a.versions[0]: {};
-  const status = a.downloadURL ? 'live' : 'dead';
+  const ver = a.versions && a.versions[0] ? a.versions[0] : {};
+  // status: 'live' si tiene downloadURL (verificada), sino 'dead'
+  const hasDownload = !!(a.downloadURL || ver.downloadURL);
+  const status = hasDownload ? 'live' : 'dead';
+  // Usa iconURL si existe, si no, un ícono genérico
+  const icon = a.iconURL || ver.iconURL || 'https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png';
+  // IPA URL: prioridad: downloadURL del app, luego del version, luego vacío
+  const ipa = a.downloadURL || ver.downloadURL || '';
+  // brief: subtitle si existe, si no vacío
+  const brief = a.subtitle || '';
+  // version: version del app, luego la del version, luego "1.0"
+  const verStr = a.version || ver.version || '1.0';
+  // size: size del version convertido a MB, si existe
+  const size = ver.size ? Math.round(ver.size / 1048576) + 'MB' : '';
+  // src: src del app, luego _source, luego vacío
+  const src = a.src || a._source || '';
+  // Kamo y hacked: booleanos seguros
+  const kamo = !!a.kamo;
+  const hacked = !!a.hacked;
+  // developer: vacío por defecto (source.json no tiene campo developer claro)
+  const developer = '';
+  
   return {
-    name: a.name,
+    name: a.name || '',
     status: status,
-    kamo: !!a.kamo,
-    hacked: !!a.hacked,
-    icon_url: a.iconURL || '',
-    ipa_url: a.downloadURL || ver.downloadURL || '',
-    brief: a.subtitle || '',
-    developer: '',
-    version: a.version || ver.version || '1.0',
-    size: ver.size ? (ver.size/1048576).toFixed(0) + 'MB' : '',
-    src: a.src || a._source || '',
+    kamo: kamo,
+    hacked: hacked,
+    icon_url: icon,
+    ipa_url: ipa,
+    brief: brief,
+    developer: developer,
+    version: verStr,
+    size: size,
+    src: src,
     page_url: ''
   };
 }
