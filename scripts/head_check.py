@@ -4,6 +4,7 @@
 import time
 from .config import HEAD_TIMEOUT, MAX_WORKERS_VERIFY
 from .config import UA
+from .cache import _read_cache
 
 
 def head_check(url, timeout=HEAD_TIMEOUT, retries=1):
