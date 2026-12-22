@@ -1,0 +1,73 @@
+IPA Hub Update Run Log
+=========================
+Timestamp: 2026-12-22T19:37:41+00:00
+
+Performance Timing:
+  Feeds downloaded: 8.6s
+  Quick dedup: 0.1s
+  Nuanced dedup: 0.0s (approx)
+  URL verification: 235s
+
+Results:
+  Total unique apps: 24462
+  With direct URL: 20472
+  Live: 11729
+  Dead: 8038
+  Unverified: 705
+  Hacked: 9742
+  Kamo: 449
+
+Feeds stats: {
+  "oatmeal": 0,
+  "retrosekai": 0,
+  "zxcvbn": 0,
+  "swaggy_mirror": 0,
+  "ethmods": 0,
+  "ucerts": 0,
+  "minoa": 0,
+  "ignited": 0,
+  "yattee": 0,
+  "9ani": 0,
+  "dvntm0": 7,
+  "swaggy": 623,
+  "quantum": 38,
+  "quantum2": 35,
+  "driftywinds": 10,
+  "wuxu": 37,
+  "lite": 490,
+  "wuxu2": 37,
+  "youproextra": 6,
+  "utm": 2,
+  "livecont": 1,
+  "flekstore": 544,
+  "stikdebug": 1,
+  "kb01111": 54,
+  "omni": 116,
+  "altcomplete": 8,
+  "ripestore": 9,
+  "ipaomtk": 3193,
+  "flycast": 1,
+  "odyssey": 2,
+  "mona": 1,
+  "provenance": 3,
+  "accretion": 5350,
+  "ish": 1,
+  "sidestore": 23,
+  "spotc": 3,
+  "manic": 1,
+  "burrito": 7,
+  "crystall1ne": 2,
+  "geode": 1,
+  "buildstore": 3987,
+  "cypwn": 210,
+  "apptesters": 11039,
+  "pokemmo": 1,
+  "rg_merged": 9484,
+  "unkeyapp": 6087,
+  "nabzclan": 655,
+  "foxster": 0,
+  "countdown": 0,
+  "melonnex": 0
+}
+
+Git commit: yes
