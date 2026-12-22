@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Grouping logic for IPA Hub update script."""
 
+import json
+
 from .config import GROUPS_DEFAULT, HACK_RE
 
 
