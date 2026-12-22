@@ -292,3 +292,85 @@ Feeds stats: {
 }
 
 Git commit: yes
+IPA Hub Update Run Log
+=========================
+Timestamp: 2026-12-22T23:28:16+00:00
+
+Performance Timing:
+  Feeds downloaded: 8.8s
+  Quick dedup: 0.0s
+  Nuanced dedup: 0.1s (approx)
+  URL verification: 337s
+
+Results:
+  Total unique apps: 42758
+  With direct URL: 38764
+  Live: 26761
+  Dead: 11307
+  Unverified: 696
+  Hacked: 20460
+  Kamo: 831
+
+Feeds stats: {
+  "oatmeal": 0,
+  "retrosekai": 0,
+  "zxcvbn": 0,
+  "swaggy_mirror": 0,
+  "ethmods": 0,
+  "ucerts": 0,
+  "minoa": 0,
+  "ignited": 0,
+  "yattee": 0,
+  "9ani": 0,
+  "driftywinds": 10,
+  "quantum": 38,
+  "utm": 2,
+  "cypwn": 210,
+  "spotc": 3,
+  "livecont": 1,
+  "swaggy": 623,
+  "sidestore": 23,
+  "wuxu2": 37,
+  "youproextra": 6,
+  "dvntm0": 7,
+  "lite": 490,
+  "quantum2": 35,
+  "provenance": 3,
+  "stikdebug": 1,
+  "ipaomtk": 3193,
+  "ripestore": 9,
+  "buildstore": 3987,
+  "kb01111": 54,
+  "omni": 116,
+  "ish": 1,
+  "geode": 1,
+  "flycast": 1,
+  "odyssey": 2,
+  "manic": 1,
+  "mona": 1,
+  "altcomplete": 8,
+  "unkeyapp": 6087,
+  "pokemmo": 1,
+  "burrito": 7,
+  "crystall1ne": 2,
+  "game": 93,
+  "epic": 3,
+  "rifty": 44,
+  "flekstore": 544,
+  "wuxu": 37,
+  "favorite": 143,
+  "tiptip": 353,
+  "rg_merged": 9484,
+  "accretion": 5350,
+  "ipaomtkg": 3679,
+  "apptesters": 11044,
+  "nabzclan": 655,
+  "foxster": 0,
+  "countdown": 0,
+  "melonnex": 0,
+  "aresign": 2184,
+  "extra": 13,
+  "telegram": 7
+}
+
+Git commit: yes
