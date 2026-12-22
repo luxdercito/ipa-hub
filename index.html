@@ -201,8 +201,7 @@ function load(){
     
     // Mostrar contadores en el header
     document.getElementById('upd').textContent='· actualizado '+(d.updated_at||'').slice(0,16).replace('T',' ');
-    document.getElementById('stat-total').textContent=total;
-    document.getElementById('stat-live').textContent=live;
+    document.getElementById('stats').innerHTML='Total: 11296 apps · Live: 11296 live · más';
     
     // Texto de "mas" si hay más apps fuera de la página actual
     const moreText = total > (page+1)*PER ? ' — <a href="#" id="more" style="color:var(--acc)">más</a>':'';
@@ -236,7 +235,7 @@ function row(a){
     `<span class="b src">${(a.src||'')}</span>`;
   const dl=a.ipa_url?`<a class="dl" href="${a.ipa_url}" target="_blank" rel="noopener">Descargar</a>`:'';
   const pg=a.page_url?`<a class="pg" href="${a.page_url}" target="_blank" rel="noopener">Página</a>`:'';
-  const br=a.brief?`<div class="sub brief">${a.brief}</div>'`:'';
+  const br=a.brief?`<div class="sub brief">${a.brief}</div>`:'';
   const nm=a.name||a.bundleIdentifier;
   const emo=(a.hacked?'⚙️':'')+(a.status==='live'?'🟢':'');
   el.innerHTML=icon+

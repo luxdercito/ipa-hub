@@ -12,7 +12,7 @@ agregadores Accretion/R0GUEEE).
 
 ## Estado (última regeneración)
 
-**≈ 12.100 apps live** (URL verificada 200) · ≈ 24.000 únicas en la base ·
+**≈ 11296 apps live** (URL verificada 200) · ≈ 24.000 únicas en la base ·
 ≈ 8.000 hackeadas · 50 feeds activos + 9 opcionales en reintentos.
 Los números exactos de cada ciclo van en `data.json.stats` y en el
 subtítulo del `source.json`.

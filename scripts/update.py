@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 
 CACHE_DIR = ".url_cache"
 HEAD_TIMEOUT = 15  # seconds per HEAD request
-MAX_WORKERS = 20
+MAX_WORKERS = 100
 
 
 def _ensure_cache():
