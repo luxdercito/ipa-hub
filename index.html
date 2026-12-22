@@ -83,6 +83,7 @@ const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
 // Mapea una app de source.json al formato que espera index.html
 // source.json tiene datos muy esparcidos, usa valores por defecto seguros
 // size se devuelve en bytes (número) y row() lo formatea a "X MB"
+// Los subtitles muy largos hacen que la página se congele, así que los truncamos
 function mapApp(a){
   const ver = a.versions && a.versions[0] ? a.versions[0] : {};
   // status: 'live' si tiene downloadURL (verificada), sino 'dead'
@@ -92,8 +93,8 @@ function mapApp(a){
   const icon = a.iconURL || ver.iconURL || 'https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png';
   // IPA URL: prioridad: downloadURL del app, luego del version, luego vacío
   const ipa = a.downloadURL || ver.downloadURL || '';
-  // brief: subtitle si existe, si no vacío
-  const brief = a.subtitle || '';
+  // brief: subtitle si existe, si no vacío (limitado a ~100 chars para evitar que la página se congele)
+  const brief = (a.subtitle || '').substring(0, 100) + (a.subtitle && a.subtitle.length > 100 ? '…' : '');
   // version: version del app, luego la del version, luego "1.0"
   const verStr = a.version || ver.version || '1.0';
   // size: tamaño en bytes (número puro), si existe
