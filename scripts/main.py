@@ -9,6 +9,7 @@ Executes the full refresh cycle with timing for each step:
 - Source.json and data.json generation
 """
 
+import concurrent.futures
 import json
 import time
 import sys
