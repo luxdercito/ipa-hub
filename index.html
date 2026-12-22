@@ -125,8 +125,32 @@ function mapApp(a){
   };
 }
 
+// App del modal abierto (la referencia global que lee copiarAlPortapapeles)
+let _modalApp = null;
+
+// Copia la URL de descarga de la app del modal abierto.
+// Debe ser global: el botón la invoca con onclick inline, que solo resuelve window.*.
+function copiarAlPortapapeles() {
+  const url = _modalApp ? (_modalApp.ipa_url || _modalApp.downloadURL || '') : '';
+  if (!url) { alert('No hay enlace de descarga para esta app'); return; }
+  const done = () => alert('Enlace copiado al portapapeles: ' + url);
+  const legacy = () => {
+    const urlInput = document.createElement('input');
+    urlInput.value = url;
+    document.body.appendChild(urlInput);
+    urlInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(urlInput);
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(legacy);
+  } else legacy();
+}
+
 // Modal para mostrar información completa de la app
 function openAppModal(appData){
+  _modalApp = appData;
   // Construir contenido HTML con toda la información
   const ver = appData.versions && appData.versions[0] ? appData.versions[0] : {};
   const status = appData.status === 'live' ? '🟢 Live (URL verificada)' : '❌ Dead';
@@ -134,17 +158,6 @@ function openAppModal(appData){
   const hackedBadge = appData.hacked ? '<span class="b hack">Hackeada</span>' : '';
   const sizeMB = appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido';
   const bundleId = appData.bundleIdentifier || appData.bundle_id || 'N/A';
-  
-  // Función para copiar URL al portapapeles
-  function copiarAlPortapapeles() {
-    const urlInput = document.createElement('input');
-    urlInput.value = appData.ipa_url || appData.downloadURL || '';
-    document.body.appendChild(urlInput);
-    urlInput.select();
-    document.execCommand('copy');
-    document.body.removeChild(urlInput);
-    alert('Enlace copiado al portapapeles: ' + (appData.ipa_url || appData.downloadURL || ''));
-  }
   
   const bodyContent = `
     <div style="margin-bottom:12px;">
