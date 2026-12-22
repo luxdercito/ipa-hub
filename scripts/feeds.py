@@ -106,6 +106,16 @@ def fetch_delta_bz_info():
         return None, None
 
 
+def ping(url, timeout=5):
+    """Return True if *url* responds to a HEAD request within *timeout* s."""
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers=UA)
+        urllib.request.urlopen(req, timeout=timeout).close()
+        return True
+    except Exception:
+        return False
+
+
 def head_size(url, timeout=HEAD_TIMEOUT):
     """Return the Content-Length of *url* via a HEAD request, or -1 if unknown."""
     try:

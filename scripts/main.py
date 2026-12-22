@@ -23,7 +23,7 @@ from .config import (
 )
 from .feeds import (
     load_feed, fetch_json, fetch_delta_bz_info,
-    entry_urls, brief_of, head_size
+    entry_urls, brief_of, head_size, ping
 )
 from .normalize import (
     normalize, name_with_flags, status_emojis, _app_family,
@@ -129,15 +129,23 @@ def main():
         _save_size_cache(total_size)
         return
 
-    # --- Full pipeline: download feeds, dedup, verify, regenerate ---
-    print("  Feeds changed or first run — downloading...")
+    # --- Ping precheck: only download live feeds (parallel, 5s timeout) ---
+    print("  Pinging feeds...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_VERIFY) as ex:
+        live = {f[0]: ok for f, ok in zip(FEEDS, ex.map(lambda f: ping(f[1]), FEEDS))}
+    skipped = [s for s, ok in live.items() if not ok]
+    if skipped:
+        print(f"  {len(skipped)} feeds offline, skipping: {', '.join(skipped)}")
     entries = []
     feed_stats = {}
+    to_download = [f for f in FEEDS if live.get(f[0])]
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS_DOWNLOAD) as executor:
         future_to_src = {
             executor.submit(load_feed, url, kind): src
-            for src, url, kind, req in FEEDS
+            for src, url, kind, req in to_download
         }
+        for src in skipped:
+            feed_stats[src] = 0
         for future in concurrent.futures.as_completed(future_to_src):
             src = future_to_src[future]
             try:
