@@ -120,7 +120,7 @@ function mapApp(a){
     version: verStr,
     size: sizeBytes,  // bytes puros, row() lo formatea
     src: src,
-    bundle_identifier: a.bundleIdentifier || '',
+    bundleIdentifier: a.bundleIdentifier || a.bundle_id || '',
     page_url: ''
   };
 }
