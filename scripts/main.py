@@ -333,6 +333,8 @@ def main():
             "iconURL": icon_url,
             "bundleIdentifier": a["display_bid"],
             "type": 2,
+            "src": a.get("src") or "",
+            "developer": a.get("developer") or "",
             "versions": [{
                 "version": app_ver,
                 "date": today,
@@ -365,7 +367,7 @@ def main():
             {
                 **{k: a[k] for k in (
                     "name", "bundleIdentifier", "developer", "version", "size",
-                    "ipa_url", "page_url", "icon_url", "status")},
+                    "ipa_url", "page_url", "icon_url", "status", "src")},
                 "display_name": name_with_flags(a),
                 "display_bid": a.get("display_bid") or a["bundleIdentifier"],
                 "brief": a.get("brief") or ""

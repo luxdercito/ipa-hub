@@ -105,8 +105,8 @@ function mapApp(a){
   // Kamo y hacked: booleanos seguros
   const kamo = !!a.kamo;
   const hacked = !!a.hacked;
-  // developer: vacío por defecto (source.json no tiene campo developer claro)
-  const developer = '';
+  // developer: viene de source.json; vacío solo si el feed no lo reportó
+  const developer = a.developer || '';
   
   return {
     name: a.name || '',
