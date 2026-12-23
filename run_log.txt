@@ -538,3 +538,85 @@ Feeds stats: {
 }
 
 Git commit: yes
+IPA Hub Update Run Log
+=========================
+Timestamp: 2026-12-23T13:46:09+00:00
+
+Performance Timing:
+  Feeds downloaded: 9.0s
+  Quick dedup: 0.0s
+  Nuanced dedup: 0.1s (approx)
+  URL verification: 348s
+
+Results:
+  Total unique apps: 42624
+  With direct URL: 38695
+  Live: 26644
+  Dead: 11330
+  Unverified: 721
+  Hacked: 20443
+  Kamo: 829
+
+Feeds stats: {
+  "oatmeal": 0,
+  "retrosekai": 0,
+  "zxcvbn": 0,
+  "swaggy_mirror": 0,
+  "ethmods": 0,
+  "ucerts": 0,
+  "minoa": 0,
+  "ignited": 0,
+  "yattee": 0,
+  "9ani": 0,
+  "quantum2": 35,
+  "dvntm0": 7,
+  "wuxu2": 37,
+  "quantum": 38,
+  "lite": 490,
+  "youproextra": 6,
+  "stikdebug": 1,
+  "cypwn": 209,
+  "sidestore": 23,
+  "utm": 2,
+  "provenance": 4,
+  "spotc": 3,
+  "livecont": 1,
+  "ripestore": 9,
+  "buildstore": 3922,
+  "ish": 1,
+  "odyssey": 2,
+  "driftywinds": 10,
+  "geode": 1,
+  "kb01111": 54,
+  "manic": 1,
+  "altcomplete": 8,
+  "omni": 116,
+  "mona": 1,
+  "wuxu": 37,
+  "swaggy": 623,
+  "flycast": 1,
+  "tiptip": 353,
+  "favorite": 143,
+  "game": 93,
+  "rifty": 44,
+  "pokemmo": 1,
+  "accretion": 5192,
+  "burrito": 7,
+  "ipaomtk": 3193,
+  "epic": 3,
+  "flekstore": 544,
+  "ipaomtkg": 3679,
+  "unkeyapp": 6087,
+  "crystall1ne": 2,
+  "rg_merged": 9484,
+  "apptesters": 11056,
+  "nabzclan": 655,
+  "countdown": 0,
+  "foxster": 0,
+  "melonnex": 0,
+  "aresign": 2184,
+  "extra": 13,
+  "telegram": 78
+}
+
+Git commit: yes
