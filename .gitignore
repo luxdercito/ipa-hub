@@ -6,3 +6,6 @@ AGENTS.md
 .atomcode.md
 atomcode.md
 atomcode
+data.json
+.url_cache/
+.feed_size_cache.json

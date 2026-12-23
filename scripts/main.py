@@ -123,7 +123,6 @@ def main():
     total_size, unknown_count = _get_total_feed_size()
     size_cache = _load_size_cache()
     prev_total = size_cache.get("total_bytes")
-    step_s["feeds_download"] = time.time() - step_s["feeds_download"]
     print(f"  Total feed size: {total_size:,} B ({unknown_count} unknown)")
 
     if unknown_count == 0 and prev_total is not None and total_size == prev_total:
@@ -159,7 +158,7 @@ def main():
             except Exception as e:
                 feed_stats[src] = 0
                 msg = str(e).splitlines()[0][:120]
-                if any(sr == src for _, _, _, sr in FEEDS if sr):
+                if any(nm == src for nm, _, _, req in FEEDS if req):
                     print(f"  WARNING: required feed {src} failed: {msg}")
                 else:
                     print(f"  optional feed {src} unavailable: {msg}")
@@ -190,6 +189,7 @@ def main():
     except Exception as e:
         feed_stats["telegram"] = 0
         print(f"  optional feed telegram unavailable: {str(e).splitlines()[0][:120]}")
+    step_s["feeds_download"] = time.time() - step_s["feeds_download"]
     # Save new total size so next run can skip if nothing changed.
     _save_size_cache(total_size)
 
@@ -454,7 +454,7 @@ def main():
         "",
         f"Git commit: {'yes' if not skip_verify else 'no (--skip-verify used)'}",
     ]
-    with open(log_path, 'a') as f:
+    with open(log_path, 'w') as f:
         f.write('\n'.join(log_entries) + '\n')
 
 

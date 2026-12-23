@@ -16,9 +16,6 @@ from .config import (
 )
 from .cache import _read_cache, _write_cache
 from .normalize import brief_of, entry_urls
-from .groups import group_family, load_groups, GROUPS_DEFAULT
-from .order import order_source, load_pinned, PINNED_DEFAULT
-from .dedup import _quick_dedup
 from .head_check import head_check
 from zoneinfo import ZoneInfo
 
@@ -169,27 +166,3 @@ def head_size(url, timeout=HEAD_TIMEOUT):
             return int(v) if v else -1
     except Exception:
         return -1
-
-
-def entry_urls(a):
-    """Return the first direct IPA download URL found in *a*."""
-    cands = [a.get("downloadURL") or a.get("down") or ""]
-    cands += [
-        v.get("downloadURL") or ""
-        for v in (a.get("versions") or [])
-        if isinstance(v, dict)
-    ]
-    for c in cands:
-        if isinstance(c, str) and c.startswith("http"):
-            return c
-    return None
-
-
-def brief_of(a):
-    """Return the app description verbatim as it comes from the source page."""
-    return (
-        a.get("localizedDescription")
-        or a.get("description")
-        or a.get("subtitle")
-        or ""
-    ).strip()

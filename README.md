@@ -49,8 +49,7 @@ original** (sin sufijos numéricos).
 
 ## Feeds requeridos
 
-Si caen, el run lo avisa (aunque hoy el aviso de "required" nunca se
-dispara — ver `scripts/main.py`). Los 5: `ipaomtk`, `buildstore`,
+Si caen, el run lo avisa (el log dice `WARNING: required feed … failed`). Los 5: `ipaomtk`, `buildstore`,
 `apptesters`, `nabzclan`, `cypwn`.
 
 ## Canales de Telegram
@@ -87,11 +86,11 @@ saltea con aviso.
 | `scripts/order.py` | Orden de `source.json` (pinned → grupos → el resto) |
 | `scripts/cache.py` | Cache en disco de resultados HEAD (`.url_cache/`, no tracked) |
 | `source.json` | Formato **AltStore v2** solo con apps **live**, ordenado — para LiveContainer/SideStore/AltStore |
-| `data.json` | Inventario completo (live + dead + sin URL) para la web |
+| `data.json` | Inventario completo (live + dead + sin URL) — solo local, no tracked (no lo lee ningún consumer) |
 | `index.html` | Web: buscador, filtros, contadores, botones de descarga y paginación |
 | `extra_feeds.json` | Import manual local (apps que no están en ningún feed público) |
 | `tg_feeds.json` | Lista de canales de Telegram y `max_results` por canal |
-| `run_log.txt` | Log de tiempos de cada run (append; el workflow lo commitea) |
+| `run_log.txt` | Log de tiempos del último run (overwrite; el workflow lo commitea) |
 | `.github/workflows/update-ipas.yml` | Auto-actualización cada 6 h + manual |
 
 `pinned.json` y `groups.json` no existen: los defaults viven en
@@ -125,11 +124,10 @@ El orden del JSON es el orden en que las apps se ven en LiveContainer:
 
 Cada app de `source.json` lleva su nombre real + los emojis que le aplican:
 
-- **⚙️(MOD)** — indicador de modificada (hoy se aplica a todas; el bug está
-  en `scripts/normalize.py::status_emojis`)
+- **⚙️** — modificada/hackeada (solo si el texto de la app casa con `HACK_RE`)
 - **🟢** — live (URL verificada 200 en el último ciclo)
 
-Ejemplo de salida actual: `YouTube++ 🟢⚙️(MOD)` · `Minecraft 🟢⚙️(MOD)`.
+Ejemplo: `YouTube++ ⚙️🟢` · `Minecraft 🟢`.
 
 En la web los emojis van **luego de la versión** (`Nombre — v1.2.3 ⚙️🟢`);
 en LiveContainer van al lado del nombre (la única posición que permite el

@@ -54,7 +54,6 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
       <input id="q" type="search" placeholder="Buscar…" autocomplete="off">
       <button id="fAll" class="on">Todas</button>
       <button id="fLive">Live</button>
-      <button id="logBtn">Log</button>
     </div>
   </div>
 </header>
@@ -79,6 +78,7 @@ let APPS=[], STAT=null, page=0, PER=120, filter='all', q='';
 const $=id=>document.getElementById(id);
 
 const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Mapea una app de source.json al formato que espera index.html
 // source.json tiene datos muy esparcidos, usa valores por defecto seguros
@@ -159,53 +159,53 @@ function openAppModal(appData){
   const bundleId = appData.bundleIdentifier || appData.bundle_id || 'N/A';
   
   const bodyContent = `
-    <div style="margin-bottom:12px;">
-      ${appData.brief ? `<p><strong>Descripción:</strong></p><p style="white-space:pre-wrap;">${appData.brief.replace(/\n/g, '\n')}</p>` : ''}
-    </div>
-    
+  <div style="margin-bottom:12px;">
+    ${appData.brief ? `<p><strong>Descripción:</strong></p><p style="white-space:pre-wrap;">${esc(appData.brief)}</p>` : ''}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Nombre:</strong> ${esc(appData.name) || 'N/A'}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Bundle ID:</strong> ${esc(bundleId)}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Versión:</strong> ${esc(appData.version) || '1.0'}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Peso:</strong> ${appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido'}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Desarrollador:</strong> ${esc(appData.developer) || 'No especificado'}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Fuente:</strong> ${esc(appData.src) || 'N/A'}
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <strong>Estado:</strong> ${status}
+  </div>
+
+  ${kamoBadge || hackedBadge ? `<div style="margin-bottom:8px;display:flex;gap:6px;">
+    ${kamoBadge}
+    ${hackedBadge}
+  </div>` : ''}
+
+  ${appData.ipa_url ? `
     <div style="margin-bottom:8px;">
-      <strong>Nombre:</strong> ${appData.name || 'N/A'}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Bundle ID:</strong> ${bundleId}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Versión:</strong> ${appData.version || '1.0'}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Peso:</strong> ${appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido'}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Desarrollador:</strong> ${appData.developer || 'No especificado'}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Fuente:</strong> ${appData.src || 'N/A'}
-    </div>
-    
-    <div style="margin-bottom:8px;">
-      <strong>Estado:</strong> ${status}
-    </div>
-    
-    ${kamoBadge || hackedBadge ? `<div style="margin-bottom:8px;display:flex;gap:6px;">
-      ${kamoBadge}
-      ${hackedBadge}
-    </div>` : ''}
-    
-    ${appData.ipa_url ? `
-      <div style="margin-bottom:8px;">
-        <strong>URL de descarga:</strong> 
-        <a href="${appData.ipa_url}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline;">Descargar IPA</a>
+      <strong>URL de descarga:</strong>
+      <a href="${esc(appData.ipa_url)}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline;">Descargar IPA</a>
         <button onclick="copiarAlPortapapeles()" style="margin-left:8px; padding:4px 8px; background:var(--acc); color:white; border:none; border-radius:4px; font-size:11px;">Copiar enlace</button>
       </div>
     ` : ''}
     
     ${appData.icon_url ? `<div style="text-align:center;margin:12px 0;">
-      <img src="${appData.icon_url}" style="max-width:200px;max-height:200px;border-radius:8px;object-fit:contain;background:#000;padding:8px;" alt="Icono de la app">
+      <img src="${esc(appData.icon_url)}" style="max-width:200px;max-height:200px;border-radius:8px;object-fit:contain;background:#000;padding:8px;" alt="Icono de la app">
     </div>` : ''}
     
     <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1d2433;">
@@ -227,23 +227,6 @@ function closeAppModal(){
   document.body.style.overflow = '';
 }
 
-// Mostrar log de diagnóstico
-function showLog(){
-  let msg = '<h3>Estado de la página IPA Hub</h3>';
-  msg += '<p>Total de apps cargadas: 11296</p>';
-  msg += '<p>Fuente de datos: source.json</p>';
-  msg += '<p>Hora de última actualización: Nunca (se necesita ejecutar update.py)</p>';
-  msg += '<hr>';
-  msg += '<h4>Apps problemáticas detectadas:</h4>';
-  msg += '<p>- 613 apps con subtitles > 500 caracteres (máx 9818 chars)</p>';
-  msg += '<p>- Apps con subtitles vacíos o nulos: verificar update.py</p>';
-  msg += '<hr>';
-  msg += '<p><small>Información de diagnóstico para desarrolladores</small></p>';
-  document.getElementById('stats').innerHTML = msg;
-  document.getElementById('app-modal-title').textContent = 'Log de Diagnóstico';
-  document.getElementById('app-modal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
 
 // Cerrar al hacer clic fuera del contenido
 document.getElementById('app-modal').addEventListener('click', (e) => {
@@ -290,21 +273,21 @@ function row(a, index){
   const el=document.createElement('div'); el.dataset.appIndex = index;
   el.className = "row";
   el.onclick = (e) => { openAppModal(a); };
-  const icon=a.icon_url?`<img loading="lazy" src="${a.icon_url}" onerror="this.remove()">`:'';
+  const icon=a.icon_url?`<img loading="lazy" src="${esc(a.icon_url)}" onerror="this.remove()">`:'';
   const size=a.size?` · ${(a.size/1048576).toFixed(0)}MB`:'';
   const badges=
-    `<span class="b ${a.status}">${a.status}</span>`+
+    `<span class="b ${esc(a.status)}">${esc(a.status)}</span>`+
     (a.kamo?'<span class="b kamo">kamo</span>':'') +
     (a.hacked?'<span class="b hack">hack</span>':'') +
-    `<span class="b src">${(a.src||'')}</span>`;
-  const dl=a.ipa_url?`<a class="dl" href="${a.ipa_url}" target="_blank" rel="noopener">Descargar</a>`:'';
-  const pg=a.page_url?`<a class="pg" href="${a.page_url}" target="_blank" rel="noopener">Página</a>`:'';
-  const br=a.brief?`<div class="sub brief">${a.brief}</div>`:'';
+    `<span class="b src">${esc(a.src||'')}</span>`;
+  const dl=a.ipa_url?`<a class="dl" href="${esc(a.ipa_url)}" target="_blank" rel="noopener">Descargar</a>`:'';
+  const pg=a.page_url?`<a class="pg" href="${esc(a.page_url)}" target="_blank" rel="noopener">Página</a>`:'';
+  const br=a.brief?`<div class="sub brief">${esc(a.brief)}</div>`:'';
   const nm=a.name||a.bundleIdentifier;
   const emo=(a.hacked?'⚙️':'')+(a.status==='live'?'🟢':'');
   el.innerHTML=icon+
-    `<div class="info"><div class="name">${nm}</div>`+
-    `<div class="sub">${a.developer||''} ${a.version?'· v'+a.version:''}${emo}${size}</div>`+br+
+    `<div class="info"><div class="name">${esc(nm)}</div>`+
+    `<div class="sub">${esc(a.developer||'')} ${a.version?'· v'+esc(a.version):''}${emo}${size}</div>`+br+
     `<div class="badges">${badges}</div></div>`+
     `<div class="act">${dl}${pg}</div>`;
   return el;

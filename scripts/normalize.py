@@ -15,12 +15,12 @@ def name_with_flags(a):
 
 
 def status_emojis(a):
-    """Return the emoji string for *a*: ``🟢`` if live, ``⚙️(MOD)`` if modded."""
+    """Return the emoji string for *a*: ``⚙️`` if hacked, ``🟢`` if live."""
     out = []
+    if a.get("hacked"):
+        out.append("⚙️")
     if a.get("status") == "live":
         out.append("🟢")
-    # Always show MOD indicator since hacked flag is removed
-    out.append("⚙️(MOD)")
     return "".join(out)
 
 
