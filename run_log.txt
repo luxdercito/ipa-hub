@@ -1,23 +1,24 @@
 IPA Hub Update Run Log
 =========================
-Timestamp: 2026-12-23T19:46:02+00:00
+Timestamp: 2026-12-23T22:56:57+00:00
 
 Performance Timing:
-  Feeds downloaded: 806.1s
-  Quick dedup: 0.0s
-  Nuanced dedup: 0.1s (approx)
-  URL verification: 431s
+  Feeds downloaded: 296.5s
+  Quick dedup: 0.1s
+  Nuanced dedup: 0.0s (approx)
+  URL verification: 351s
 
 Results:
-  Total unique apps: 42774
-  With direct URL: 38780
-  Live: 26790
-  Dead: 11314
-  Unverified: 676
-  Hacked: 20276
-  Kamo: 828
+  Total unique apps: 42444
+  With direct URL: 38450
+  Live: 26491
+  Dead: 11279
+  Unverified: 680
+  Hacked: 20127
+  Kamo: 830
 
 Feeds stats: {
+  "nabzclan": 0,
   "oatmeal": 0,
   "retrosekai": 0,
   "zxcvbn": 0,
@@ -28,55 +29,54 @@ Feeds stats: {
   "ignited": 0,
   "yattee": 0,
   "9ani": 0,
-  "wuxu": 37,
-  "quantum": 38,
-  "ipaomtk": 3193,
   "dvntm0": 7,
-  "youproextra": 6,
-  "wuxu2": 37,
-  "swaggy": 623,
-  "quantum2": 35,
-  "cypwn": 210,
-  "flekstore": 545,
-  "altcomplete": 8,
-  "spotc": 3,
-  "driftywinds": 10,
-  "provenance": 4,
-  "sidestore": 23,
-  "buildstore": 3987,
   "stikdebug": 1,
+  "driftywinds": 10,
+  "quantum2": 35,
   "utm": 2,
-  "unkeyapp": 6087,
-  "odyssey": 2,
-  "ish": 1,
-  "mona": 1,
-  "kb01111": 54,
-  "geode": 1,
-  "manic": 1,
-  "epic": 3,
-  "favorite": 143,
-  "livecont": 1,
-  "omni": 116,
-  "rg_merged": 9484,
-  "game": 93,
-  "pokemmo": 1,
-  "crystall1ne": 2,
-  "burrito": 7,
-  "flycast": 1,
-  "rifty": 44,
-  "ripestore": 9,
-  "accretion": 5266,
-  "apptesters": 11058,
-  "ipaomtkg": 3679,
+  "spotc": 3,
+  "wuxu": 37,
+  "cypwn": 210,
+  "provenance": 4,
+  "wuxu2": 37,
+  "sidestore": 23,
+  "quantum": 38,
+  "altcomplete": 8,
+  "swaggy": 623,
   "lite": 490,
+  "livecont": 1,
+  "ipaomtk": 3193,
+  "odyssey": 2,
+  "kb01111": 54,
+  "omni": 116,
+  "youproextra": 6,
+  "flekstore": 545,
+  "ripestore": 9,
+  "mona": 1,
+  "geode": 1,
+  "flycast": 1,
+  "buildstore": 3987,
+  "pokemmo": 1,
+  "ish": 1,
+  "burrito": 7,
+  "epic": 3,
+  "game": 93,
+  "manic": 1,
+  "rifty": 44,
+  "favorite": 143,
   "tiptip": 353,
-  "nabzclan": 655,
+  "apptesters": 11058,
+  "unkeyapp": 6087,
+  "rg_merged": 9484,
+  "crystall1ne": 2,
+  "ipaomtkg": 3679,
+  "accretion": 5266,
   "countdown": 0,
   "foxster": 0,
   "melonnex": 0,
   "aresign": 2184,
   "extra": 13,
-  "telegram": 84
+  "telegram": 76
 }
 
 Git commit: yes
