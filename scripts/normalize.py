@@ -96,16 +96,21 @@ def entry_urls(a):
     return None
 
 
+# Feeds append a "(MOD)" marker to nearly every name; it is a feed artifact,
+# not a description of the app — stripped so it cannot trigger the gear emoji
+MOD_SUFFIX_RE = re.compile(r"\s*[\(\[]\s*mods?\s*[\)\]]\s*$", re.I)
+
+
 def normalize(a, src):
     """Convert a raw source entry *a* (from feed *src*) into a canonical dict.
 
     Fields returned: name, bundleIdentifier, developer, version, size,
     ipa_url, page_url, icon_url, brief, hacked, kamo, src.
     """
-    name = (a.get("name") or "").strip()
+    name = MOD_SUFFIX_RE.sub("", (a.get("name") or "").strip())
     # bundleId: prefer the explicit field, otherwise derive from the name
     bid = a.get("bundleIdentifier") or a.get("bundleID") or re.sub(
-        r"[^a-z0-9.]", " ", name.lower()).strip()
+        r"[^a-z0-9.]+", "-", name.lower()).strip("-")
     blob = " ".join(str(x) for x in [
         name,
         a.get("developerName") or "",
@@ -113,11 +118,13 @@ def normalize(a, src):
         a.get("description") or "",
         a.get("category") or "",
     ])
-    hacked = bool(HACK_RE.search(blob)) or (src == "nabzclan" and a.get("category") == "Tweaked")
+    # hacked is judged from the app's own name: a "free premium" marketing line
+    # in a third-party description is not proof the app is modded
+    hacked = bool(HACK_RE.search(name)) or (src == "nabzclan" and a.get("category") == "Tweaked")
     kamo = "kamo" in blob.lower()
     return {
         "name": name,
-        "bundleIdentifier": bid or name.lower().replace(" ", "-"),
+        "bundleIdentifier": bid,
         "developer": a.get("developerName") or "",
         "version": a.get("version") or (
             a.get("versions")[0]["version"]

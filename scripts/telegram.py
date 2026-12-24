@@ -39,8 +39,8 @@ MAX_WORKERS_TG = 16  # benchmark 2026-12: 16 workers → 5.1 min vs 6.2 (4); el 
 DEFAULT_MAX_RESULTS = 0   # 0 = full history per channel (benchmark: ~5 min, 16 workers)
 CHANNEL_TIMEOUT = 600     # safety cap per channel; a stuck channel is dropped, not fatal
 GITHUB_API = "https://api.github.com"
-GITHUB_API_TOKEN_FILE = os.path.join(
-    os.path.expanduser("~"), "kamo-ipa-links", ".secret", "gh_token")
+# Token file next to the checkout (the pipeline runs from the repo root)
+GITHUB_API_TOKEN_FILE = os.path.join(os.getcwd(), ".secret", "gh_token")
 
 # Links that expire or are not plain file downloads -> skip.
 EPHEMERAL_RE = re.compile(
@@ -281,14 +281,14 @@ def _links_to_apps(seen_urls):
     for name, url, size, version, dev, chan in resolved:
         if not name or url in by_url:
             continue
-        bid = re.sub(r"[^a-z0-9.]", " ", name.lower()).strip()
+        bid = re.sub(r"[^a-z0-9.]+", "-", name.lower()).strip("-")
         by_url[url] = {
             "name": name,
             "subtitle": f"From Telegram channel @{chan}.",
             "iconURL": "",
             "bundleIdentifier": bid,
             "type": 2,
-            "src": "telegram",
+            "src": "t@" + chan,
             "developerName": dev,
             "size": size or 0,
             "version": version,

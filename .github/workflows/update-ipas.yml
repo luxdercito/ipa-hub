@@ -21,8 +21,29 @@ jobs:
         run: |
           pip install "git+https://github.com/JustAnotherArchivist/snscrape.git" \
             || echo "::warning::snscrape install failed — the telegram feed will be skipped this run"
+      - name: Restore HEAD/feed caches (speed up verification)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .url_cache
+            .feed_cache
+          key: ipa-caches-${{ github.ref }}
+        # cache is best-effort: on a miss the pipeline re-downloads /
+        # re-HEADs everything and still works
       - name: Refresh list + verify URLs
+        # token so the Telegram GitHub-API lookups are authenticated in CI
+        # (unauthenticated = 60 req/h, telegram apps silently drop)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 -m scripts.main
+      - name: Save HEAD/feed caches for the next run
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            .url_cache
+            .feed_cache
+          key: ipa-caches-${{ github.ref }}
       - name: Commit updated list
         run: |
           git config user.name "github-actions[bot]"

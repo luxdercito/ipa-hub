@@ -14,10 +14,10 @@ import local manual y los canales de Telegram.
 ## Estado (último ciclo)
 
 Los números cambian cada ciclo; los exactos van en `data.json.stats`.
-Última regeneración (2026-12-22):
+Última regeneración (2026-12-24):
 
-**≈ 26.300 apps live** (URL verificada 200) · ≈ 42.400 únicas en la base ·
-≈ 11.400 dead · 56 feeds web + aressign + extra local + 15 canales Telegram.
+**≈ 28.900 apps live** (URL verificada 200) · ≈ 42.600 únicas en la base ·
+56 feeds web + aressign + extra local + 15 canales Telegram.
 
 ## ¿De dónde se recopilan los datos?
 
@@ -120,12 +120,27 @@ El orden del JSON es el orden en que las apps se ven en LiveContainer:
 - Para que el orden nuevo se vea: LiveContainer → tu fuente → **⋯ →
   Refresh** (o quitar y re-pegar la URL).
 
+## Web
+
+La web (`index.html`, en GitHub Pages) lee solo `source.json`. Los filtros se
+combinan entre sí (AND): **búsqueda**, **⚙️ Mods** (solo nombres con ⚙️),
+**🆕 Nuevas** (archivo publicado en los últimos 30 días, ordenado por fecha
+desc), **Fuente** (un `src` compuesto `a+b` casa si contiene cualquiera de sus
+tokens) y **Tamaño** (<50 / 50–200 / >200 MB). Click en una fila abre el modal
+con la información completa y "Copiar enlace".
+
 ## Nombres con emojis y descripción
 
 Cada app de `source.json` lleva su nombre real + los emojis que le aplican:
 
 - **⚙️** — modificada/hackeada (solo si el texto de la app casa con `HACK_RE`)
 - **🟢** — live (URL verificada 200 en el último ciclo)
+
+El campo **`new`** (lo marca el pipeline y usa el filtro **🆕 Nuevas** de la
+web) es `true` solo si el **archivo** se publicó dentro de los últimos 30 días:
+mira la fecha `Last-Modified` del servidor (`versions[0]`). Un cambio de ETag
+**no** la marca nueva — un CDN puede refrescar un archivo viejo sin que la app
+sea realmente nueva.
 
 Ejemplo: `YouTube++ ⚙️🟢` · `Minecraft 🟢`.
 
@@ -144,12 +159,19 @@ El workflow corre cada 6 h (y a mano: **Actions → "Update IPA list" → Run
 workflow**):
 
 1. `pip install snscrape` (para el feed de Telegram; si falla, el resto sigue).
-2. `python3 -m scripts.main` — precheck de tamaño total (HEAD a los 56
-   feeds; si no cambió nada, el run se saltea y no hay commit), descarga,
-   dedup y verificación de ~38.000 URLs en paralelo.
-3. Si algo cambió, commitea `source.json` + `data.json` + `run_log.txt`
-   (`auto-update: refresh IPA list`).
-4. GitHub Pages re-sirve la web desde `main`.
+2. **Caches** (`actions/cache`): restaura `.url_cache/` + `.feed_cache/` del
+   run anterior; en un miss el pipeline re-hace todo y igual funciona.
+3. `python3 -m scripts.main` — precheck (HEAD a los 56 feeds; la liveness
+   reusa esos HEADs, sin segunda pasada de ping). Si cambió algo: descarga con
+   firma de tamaño por feed, dedup, y verificación de ~38.000 URLs en paralelo
+   en **2 oleadas** (web + telegram). El scrape de Telegram (~5 min) y la
+   versión de delta.bz corren en **hilos de fondo** solapados con el pipeline,
+   no lo serializan.
+4. Si cambió, commitea `source.json` + `run_log.txt` (`data.json` es solo
+   local y no se commitea). Message: `auto-update: refresh IPA list`.
+5. **Caches** (`actions/cache`, `always()`): guarda `.url_cache/` +
+   `.feed_cache/` para el próximo run.
+6. GitHub Pages re-sirve la web desde `main`.
 
 ## Notas
 
@@ -158,8 +180,9 @@ workflow**):
   de origen son la vía de regeneración.
 - Los feeds opcionales intermitentes fallan del lado de ellos (503/DNS); el
   script los reintenta en cada run.
-- `.url_cache/` (cache HEAD de 24 h) y `.feed_size_cache.json` son solo
-  locales, no tracked.
+- `.url_cache/` (cache HEAD de 24 h), `.feed_cache/` (feeds ya descargados,
+  firmados por tamaño) y `.feed_size_cache.json` son solo locales, no
+  tracked.
 
 ## Créditos
 

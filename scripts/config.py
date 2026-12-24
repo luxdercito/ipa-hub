@@ -6,13 +6,10 @@ CACHE_DIR = ".url_cache"
 
 # HTTP timeouts
 HEAD_TIMEOUT = 8  # seconds per HEAD request
-FETCH_TIMEOUT = 60  # seconds per feed fetch
-FETCH_MAX_ATTEMPTS = 4
 
 # Worker counts (balanced for performance vs rate-limiting)
 MAX_WORKERS_DOWNLOAD = 20  # feeds download
 MAX_WORKERS_VERIFY = 32  # URL verification
-MAX_WORKERS_HEAD = 32  # initial HEAD checks
 
 # Cache TTL in seconds (24 hours)
 CACHE_TTL = 86400

@@ -17,8 +17,7 @@ def order_source(live, pinned_names, groups):
       2. One app per featured group (newest release per app family, newest on
          top).  A family claimed by an earlier group never repeats in a later
          one.
-      3. Everything else, sorted by (bundleIdentifier, name.lower‑case, version
-         descending).
+      3. Everything else, sorted by (version descending, bundleIdentifier).
     """
     by_name = {}
     for a in live:

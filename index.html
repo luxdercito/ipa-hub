@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPA Hub — 12000+ apps</title>
+<title>IPA Hub — IPAs modificadas verificadas</title>
 <style>
 :root{--bg:#0b0e14;--card:#12161f;--card2:#1a2030;--tx:#e8ecf4;--mut:#8b93a7;--acc:#4f8cff;--ok:#3ecf8e;--bad:#ff5c7a;--warn:#f5a623}
 *{box-sizing:border-box}
@@ -31,17 +31,14 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sub.brief{color:var(--mut);opacity:.85;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0px}
 .badges{display:flex;gap:2px;margin-top:2px;flex-wrap:wrap}
 .b{font-size:8px;padding:1px 4px;border-radius:4px;background:var(--card2);color:var(--mut);border:1px solid #273047}
-.b.live{color:var(--ok);border-color:var(--ok)}
-.b.dead{color:var(--bad);border-color:var(--bad)}
-.b.kamo{color:var(--warn);border-color:var(--warn)}
-.b.hack{color:var(--acc);border-color:var(--acc)}
-
 .act{display:flex;gap:4px;flex-none}
 .act a{display:inline-block;text-decoration:none}
 .dl{background:var(--acc);color:#fff!important;padding:6px 10px;border-radius:6px}
-.pg{background:var(--card2);color:var(--tx)!important;padding:6px 8px;border-radius:6px;border:1px solid #273047}
-.hidden{display:none}
-#count{color:var(--mut);font-size:10px;padding:4px 1px}
+
+#count{color:var(--mut);font-size:10px;padding:4px 1px;display:flex;align-items:center;gap:10px}
+#count button{padding:3px 8px;font-size:12px}
+button:disabled{opacity:.4;cursor:default}
+#count .ct{white-space:nowrap;flex:1;text-align:center}
 .src{font-family:ui-monospace,monospace;font-size:9px}
 </style>
 </head>
@@ -52,8 +49,15 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
     <div class="stats" id="stats">Cargando…</div>
     <div class="controls">
       <input id="q" type="search" placeholder="Buscar…" autocomplete="off">
-      <button id="fAll" class="on">Todas</button>
-      <button id="fLive">Live</button>
+      <button id="fMods" title="Solo apps modificadas (⚙️ en el nombre)">⚙️ Mods</button>
+      <button id="fNew" title="Archivo re-firmado o nuevo según los metadatos del último ciclo">🆕 Nuevas</button>
+      <select id="fSrc" title="Fuente del feed"></select>
+      <select id="fSize" title="Tamaño del archivo">
+        <option value="">Tamaño</option>
+        <option value="s">&lt;50 MB</option>
+        <option value="m">50–200 MB</option>
+        <option value="l">&gt;200 MB</option>
+      </select>
     </div>
   </div>
 </header>
@@ -67,17 +71,18 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
   <div id="app-modal-content" style="background:var(--card);border:1px solid #1d2433;border-radius:8px;padding:16px;color:var(--tx);max-width:500px;width:90%;max-height:80vh;overflow-y:auto;position:relative;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <h2 id="app-modal-title" style="margin:0; font-size:14px;"></h2>
-      <button class="hidden" onclick="closeAppModal()" style="background:none;border:none;color:var(--mut);font-size:18px;cursor:pointer;">✕</button>
+      <button onclick="closeAppModal()" style="background:none;border:none;color:var(--mut);font-size:18px;cursor:pointer;">✕</button>
     </div>
     <div id="app-modal-body"></div>
   </div>
 </div>
 
 <script>
-let APPS=[], STAT=null, page=0, PER=120, filter='all', q='';
+let APPS=[], page=0, PER=7, q='';
 const $=id=>document.getElementById(id);
+// Filtros: todos combinables entre sí (AND). fMods/fNew son toggle.
+let fMods=false, fNew=false, fSrc='', fSize='';
 
-const plus=n=>n>=1000?((Math.round(n/1000)*1000)+'+'):(n+'+');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Mapea una app de source.json al formato que espera index.html
@@ -89,8 +94,8 @@ function mapApp(a){
   // status: 'live' si tiene downloadURL (verificada), sino 'dead'
   const hasDownload = !!(a.downloadURL || ver.downloadURL);
   const status = hasDownload ? 'live' : 'dead';
-  // Usa iconURL si existe, si no, un ícono genérico
-  const icon = a.iconURL || ver.iconURL || 'https://raw.githubusercontent.com/apptesters-org/AppTesters_Repo/main/icons/com.jawad.deltaexrbxstudio.png';
+  // Icono: el que traiga source.json; si no, vacío (row() no dibuja img; no meter un icono ajeno)
+  const icon = a.iconURL || ver.iconURL || '';
   // IPA URL: prioridad: downloadURL del app, luego del version, luego vacío
   const ipa = a.downloadURL || ver.downloadURL || '';
   // brief: subtitle si existe, si no vacío (limitado a ~300 chars para mostrar más contenido)
@@ -101,17 +106,15 @@ function mapApp(a){
   const sizeBytes = ver.size || 0;
   // src: src del app, luego _source, luego vacío
   const src = a.src || a._source || '';
-  // Kamo y hacked: booleanos seguros
-  const kamo = !!a.kamo;
-  const hacked = !!a.hacked;
   // developer: viene de source.json; vacío solo si el feed no lo reportó
   const developer = a.developer || '';
+  // blob de búsqueda: se concatena UNA vez por app en vez de en cada tecla (25k apps)
+  const hay=((a.name||'')+' '+(a.subtitle||'')+' '+(a.bundleIdentifier||'')+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
   
   return {
     name: a.name || '',
+    hay: hay,
     status: status,
-    kamo: kamo,
-    hacked: hacked,
     icon_url: icon,
     ipa_url: ipa,
     brief: brief,
@@ -119,8 +122,10 @@ function mapApp(a){
     version: verStr,
     size: sizeBytes,  // bytes puros, row() lo formatea
     src: src,
-    bundleIdentifier: a.bundleIdentifier || a.bundle_id || '',
-    page_url: ''
+    // 'new' lo calcula el pipeline (ETag cambió vs el ciclo anterior, o Last-Modified ≤14 días)
+    isNew: !!a.new,
+    updated: a.updated || '',  // ISO date del archivo según Last-Modified del servidor
+    bundleIdentifier: a.bundleIdentifier || a.bundle_id || ''
   };
 }
 
@@ -151,11 +156,7 @@ function copiarAlPortapapeles() {
 function openAppModal(appData){
   _modalApp = appData;
   // Construir contenido HTML con toda la información
-  const ver = appData.versions && appData.versions[0] ? appData.versions[0] : {};
   const status = appData.status === 'live' ? '🟢 Live (URL verificada)' : '❌ Dead';
-  const kamoBadge = appData.kamo ? '<span class="b kamo">Kamo</span>' : '';
-  const hackedBadge = appData.hacked ? '<span class="b hack">Hackeada</span>' : '';
-  const sizeMB = appData.size ? Math.round(appData.size / 1048576) + ' MB' : 'Tamaño desconocido';
   const bundleId = appData.bundleIdentifier || appData.bundle_id || 'N/A';
   
   const bodyContent = `
@@ -183,6 +184,10 @@ function openAppModal(appData){
     <strong>Desarrollador:</strong> ${esc(appData.developer) || 'No especificado'}
   </div>
 
+  ${appData.updated ? `<div style="margin-bottom:8px;">
+    <strong>Archivo del:</strong> ${appData.updated}${appData.isNew ? ' · <span style="color:var(--ok)">nuevo</span>' : ''}
+  </div>` : ''}
+
   <div style="margin-bottom:8px;">
     <strong>Fuente:</strong> ${esc(appData.src) || 'N/A'}
   </div>
@@ -191,10 +196,6 @@ function openAppModal(appData){
     <strong>Estado:</strong> ${status}
   </div>
 
-  ${kamoBadge || hackedBadge ? `<div style="margin-bottom:8px;display:flex;gap:6px;">
-    ${kamoBadge}
-    ${hackedBadge}
-  </div>` : ''}
 
   ${appData.ipa_url ? `
     <div style="margin-bottom:8px;">
@@ -235,61 +236,64 @@ document.getElementById('app-modal').addEventListener('click', (e) => {
   }
 });
 
+// Cerrar con Escape
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeAppModal(); });
+
 // Cargar datos desde source.json y renderizar la web
 function load(){
   fetch('source.json').then(r=>r.json()).then(d=>{
     // Mapear apps
     APPS = d.apps ? d.apps.map(mapApp) : [];
     
-    // Computar STAT simplificado: solo total y live
     const total = APPS.length;
-    const live = APPS.filter(a=>a.status==='live').length;
-    STAT = {total, live};
-    
-    // Mostrar contadores en el header
-    document.getElementById('upd').textContent='· actualizado '+(d.updated_at||'').slice(0,16).replace('T',' ');
-    document.getElementById('stats').innerHTML=`Total: ${STAT.total} apps · Live: ${STAT.live} live · más`;
-    
-    // Texto de "mas" si hay más apps fuera de la página actual
-    const moreText = total > (page+1)*PER ? ' — <a href="#" id="more" style="color:var(--acc)">más</a>':'';
-    document.getElementById('count').textContent=`Mostrando ${Math.min((page+1)*PER, total)} de ${total} apps${moreText}`;
+    // updated_at no existe en source.json; la fecha del último run es versions[0].date (igual en todas las apps)
+    const day=d.apps&&d.apps[0]&&d.apps[0].versions&&d.apps[0].versions[0]?d.apps[0].versions[0].date:'';
+    $('upd').textContent=day?'· '+day:'';
+    $('stats').textContent=`Total: ${total} apps`;
+    // W1: rellenar el select de fuentes con los tokens de src que trae source.json
+    // (una src puede ser composite "a+b+c": cada token es una fuente real)
+    const sel=$('fSrc'); const seen=new Set();
+    for(const a of APPS){ if(!a.src) continue; for(const t of a.src.split('+')) seen.add(t); }
+    for(const s of [...seen].sort()){ const o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); }
     
     render();
   }).catch(e=>{ document.getElementById('stats').textContent='Error cargando source.json: '+e; });
 }
 
-// Filtrar aplicaciones (buscar + solo live)
+// Filtrar aplicaciones: búsqueda + filtros, todos combinables (AND)
 function match(a){
-  if(q){
-    const s=(a.name+' '+(a.brief||'')+' '+a.bundleIdentifier+' '+(a.developer||'')+' '+(a.src||'')).toLowerCase();
-    if(!s.includes(q)) return false;
+  if(q && !(a.hay||'').includes(q)) return false;
+  if(fMods && !(a.hay||'').includes('⚙')) return false;
+  if(fNew && !a.isNew) return false;
+  // src puede ser composite ("sidestore+omni+accretion"): casa si CUALQUIER token coincide,
+  // así una app en sidestore siempre cae bajo el filtro sidestore
+  if(fSrc && !(a.src||'').split('+').includes(fSrc)) return false;
+  if(fSize){
+    const mb=a.size/1048576;
+    if(fSize==='s' && mb>=50) return false;
+    if(fSize==='m' && (mb<50||mb>200)) return false;
+    if(fSize==='l' && mb<=200) return false;
   }
-  if(filter==='live' && a.status!=='live') return false;
   return true;
 }
 
 // Renderizar una fila de app
-function row(a, index){
-  const el=document.createElement('div'); el.dataset.appIndex = index;
+function row(a){
+  const el=document.createElement('div');
   el.className = "row";
   el.onclick = (e) => { openAppModal(a); };
   const icon=a.icon_url?`<img loading="lazy" src="${esc(a.icon_url)}" onerror="this.remove()">`:'';
   const size=a.size?` · ${(a.size/1048576).toFixed(0)}MB`:'';
-  const badges=
-    `<span class="b ${esc(a.status)}">${esc(a.status)}</span>`+
-    (a.kamo?'<span class="b kamo">kamo</span>':'') +
-    (a.hacked?'<span class="b hack">hack</span>':'') +
-    `<span class="b src">${esc(a.src||'')}</span>`;
+  const badges=`<span class="b src">${esc(a.src||'')}</span>`;
   const dl=a.ipa_url?`<a class="dl" href="${esc(a.ipa_url)}" target="_blank" rel="noopener">Descargar</a>`:'';
-  const pg=a.page_url?`<a class="pg" href="${esc(a.page_url)}" target="_blank" rel="noopener">Página</a>`:'';
   const br=a.brief?`<div class="sub brief">${esc(a.brief)}</div>`:'';
   const nm=a.name||a.bundleIdentifier;
-  const emo=(a.hacked?'⚙️':'')+(a.status==='live'?'🟢':'');
+  // Los emojis ⚙️/🟢 ya van dentro del nombre (los genera el pipeline); no duplicarlos
   el.innerHTML=icon+
     `<div class="info"><div class="name">${esc(nm)}</div>`+
-    `<div class="sub">${esc(a.developer||'')} ${a.version?'· v'+esc(a.version):''}${emo}${size}</div>`+br+
+    `<div class="sub">${esc(a.developer||'')} ${a.version?'· v'+esc(a.version):''}${size}</div>`+br+
     `<div class="badges">${badges}</div></div>`+
-    `<div class="act">${dl}${pg}</div>`;
+    `<div class="act">${dl}</div>`;
   return el;
 }
 
@@ -298,28 +302,35 @@ function render(){
   page=0; renderPage();
 }
 
-// Renderizar página con paginación
+// Renderizar página con paginación (‹ › navega entre páginas de PER apps)
 function renderPage(){
-  const m=APPS.filter(match);
-  const frag=document.createRange().createContextualFragment('');
+  let m=APPS.filter(match);
+  // W2: el filtro Nuevas ordena por fecha del archivo (desc) en vez del orden de la base
+  if(fNew) m=[...m].sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+  const frag=document.createDocumentFragment();
   const slice=m.slice(page*PER,(page+1)*PER);
   slice.forEach(a=>frag.appendChild(row(a)));
   const list=$('list'); list.innerHTML='';
   if(slice.length) list.appendChild(frag);
-  $('count').textContent=`Mostrando ${slice.length} de ${m.length} apps`+(m.length>slice.length?` — <a href="#" id="more" style="color:var(--acc)">cargar más</a>`:'');
-  const more=$('more'); if(more) more.onclick=e=>{e.preventDefault();page++;renderPage();};
+  const first=m.length?page*PER+1:0, last=Math.min((page+1)*PER,m.length);
+  // Ancho max del texto (4 campos de números + literales fijos) para que ‹ › no se muevan
+  const maxChars=4*String(m.length).length+24;
+  // Solo insertamos números y ‹ ›: seguro
+  $('count').innerHTML=`<button id="pgPrev" ${page?'':'disabled'}>‹</button><span class="ct" style="min-width:${maxChars}ch">${first}–${last} de ${m.length} apps · ${page*PER} ya pasadas</span><button id="pgNext" ${last<m.length?'':'disabled'}>›</button>`;
+  $('pgPrev').onclick=()=>{page--;renderPage();};
+  $('pgNext').onclick=()=>{page++;renderPage();};
+  window.scrollTo(0,0);
 }
 
 // Event listeners
 document.addEventListener('DOMContentLoaded',()=>{
   load();
   let to; $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();clearTimeout(to);to=setTimeout(render,150);};
-  [['fAll','all'],['fLive','live']].forEach(([id,f])=>{
-    $(id).onclick=()=>{filter=f;
-      document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('on'));
-      $(id).classList.add('on'); render();
-    };
-  });
+  const re=()=>{page=0;render();};
+  $('fMods').onclick=()=>{fMods=!fMods;$('fMods').classList.toggle('on',fMods);re();};
+  $('fNew').onclick=()=>{fNew=!fNew;$('fNew').classList.toggle('on',fNew);re();};
+  $('fSrc').onchange=e=>{fSrc=e.target.value;re();};
+  $('fSize').onchange=e=>{fSize=e.target.value;re();};
 });
 </script>
 </body>

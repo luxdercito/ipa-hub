@@ -9,3 +9,4 @@ atomcode
 data.json
 .url_cache/
 .feed_size_cache.json
+.feed_cache/
