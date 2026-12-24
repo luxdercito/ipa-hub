@@ -1,21 +1,21 @@
 IPA Hub Update Run Log
 =========================
-Timestamp: 2026-12-24T13:50:26+00:00
+Timestamp: 2026-12-24T22:46:50+00:00
 
 Performance Timing:
-  Feeds downloaded: 34.0s
+  Feeds downloaded: 33.6s
   Quick dedup: 0.1s
-  Nuanced dedup: 0.5s (approx)
-  URL verification: 345s
+  Nuanced dedup: 0.4s (approx)
+  URL verification: 86s
 
 Results:
-  Total unique apps: 42871
-  With direct URL: 38877
-  Live: 26486
-  Dead: 11679
-  Unverified: 712
-  Hacked: 26491
-  Kamo: 832
+  Total unique apps: 42810
+  With direct URL: 38816
+  Live: 28918
+  Dead: 722
+  Unverified: 9176
+  Hacked: 26459
+  Kamo: 835
 
 Feeds stats: {
   "oatmeal": 0,
@@ -28,49 +28,49 @@ Feeds stats: {
   "ignited": 0,
   "yattee": 0,
   "9ani": 0,
-  "spotc": 3,
-  "cypwn": 210,
-  "quantum2": 35,
+  "ipaomtk": 3193,
   "wuxu": 37,
-  "stikdebug": 1,
-  "livecont": 1,
-  "utm": 2,
-  "wuxu2": 37,
-  "sidestore": 23,
   "swaggy": 623,
   "quantum": 38,
+  "quantum2": 35,
+  "lite": 490,
+  "flekstore": 545,
+  "wuxu2": 37,
   "dvntm0": 7,
   "driftywinds": 10,
+  "livecont": 1,
+  "stikdebug": 1,
   "youproextra": 6,
-  "flekstore": 545,
-  "ish": 1,
-  "provenance": 4,
-  "flycast": 1,
   "ripestore": 9,
-  "manic": 1,
-  "geode": 1,
-  "omni": 116,
-  "odyssey": 2,
-  "mona": 1,
-  "kb01111": 54,
   "altcomplete": 8,
-  "burrito": 7,
-  "epic": 3,
-  "pokemmo": 1,
-  "ipaomtk": 3193,
-  "lite": 490,
-  "rifty": 44,
-  "favorite": 143,
-  "crystall1ne": 2,
-  "game": 93,
-  "tiptip": 353,
-  "ipaomtkg": 3679,
-  "accretion": 5239,
-  "buildstore": 3987,
-  "unkeyapp": 6087,
-  "nabzclan": 655,
-  "apptesters": 11070,
   "rg_merged": 9484,
+  "omni": 116,
+  "ish": 1,
+  "manic": 1,
+  "flycast": 1,
+  "odyssey": 2,
+  "crystall1ne": 2,
+  "mona": 1,
+  "ipaomtkg": 3679,
+  "tiptip": 353,
+  "favorite": 143,
+  "game": 93,
+  "epic": 3,
+  "rifty": 44,
+  "geode": 1,
+  "kb01111": 54,
+  "sidestore": 23,
+  "utm": 2,
+  "provenance": 4,
+  "cypwn": 210,
+  "spotc": 3,
+  "pokemmo": 1,
+  "accretion": 5199,
+  "burrito": 7,
+  "apptesters": 11072,
+  "nabzclan": 655,
+  "unkeyapp": 6085,
+  "buildstore": 3987,
   "foxster": 0,
   "countdown": 0,
   "melonnex": 0,
