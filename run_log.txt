@@ -1,24 +1,23 @@
 IPA Hub Update Run Log
 =========================
-Timestamp: 2026-12-23T22:56:57+00:00
+Timestamp: 2026-12-24T05:57:29+00:00
 
 Performance Timing:
-  Feeds downloaded: 296.5s
-  Quick dedup: 0.1s
-  Nuanced dedup: 0.0s (approx)
-  URL verification: 351s
+  Feeds downloaded: 332.0s
+  Quick dedup: 0.0s
+  Nuanced dedup: 0.1s (approx)
+  URL verification: 403s
 
 Results:
-  Total unique apps: 42444
-  With direct URL: 38450
-  Live: 26491
-  Dead: 11279
-  Unverified: 680
-  Hacked: 20127
+  Total unique apps: 42713
+  With direct URL: 38719
+  Live: 26726
+  Dead: 11317
+  Unverified: 676
+  Hacked: 20381
   Kamo: 830
 
 Feeds stats: {
-  "nabzclan": 0,
   "oatmeal": 0,
   "retrosekai": 0,
   "zxcvbn": 0,
@@ -29,54 +28,55 @@ Feeds stats: {
   "ignited": 0,
   "yattee": 0,
   "9ani": 0,
-  "dvntm0": 7,
-  "stikdebug": 1,
-  "driftywinds": 10,
   "quantum2": 35,
-  "utm": 2,
-  "spotc": 3,
   "wuxu": 37,
-  "cypwn": 210,
-  "provenance": 4,
   "wuxu2": 37,
+  "stikdebug": 1,
+  "flekstore": 545,
+  "utm": 2,
+  "cypwn": 210,
+  "spotc": 3,
+  "ipaomtk": 3193,
+  "driftywinds": 10,
+  "dvntm0": 7,
   "sidestore": 23,
+  "swaggy": 623,
+  "youproextra": 6,
   "quantum": 38,
   "altcomplete": 8,
-  "swaggy": 623,
   "lite": 490,
-  "livecont": 1,
-  "ipaomtk": 3193,
-  "odyssey": 2,
   "kb01111": 54,
+  "livecont": 1,
   "omni": 116,
-  "youproextra": 6,
-  "flekstore": 545,
-  "ripestore": 9,
-  "mona": 1,
-  "geode": 1,
-  "flycast": 1,
-  "buildstore": 3987,
-  "pokemmo": 1,
+  "apptesters": 11061,
   "ish": 1,
+  "provenance": 4,
+  "ripestore": 9,
   "burrito": 7,
-  "epic": 3,
-  "game": 93,
+  "mona": 1,
   "manic": 1,
+  "odyssey": 2,
+  "flycast": 1,
   "rifty": 44,
-  "favorite": 143,
   "tiptip": 353,
-  "apptesters": 11058,
+  "pokemmo": 1,
+  "buildstore": 3987,
+  "crystall1ne": 2,
+  "epic": 3,
+  "geode": 1,
+  "game": 93,
+  "favorite": 143,
+  "ipaomtkg": 3679,
   "unkeyapp": 6087,
   "rg_merged": 9484,
-  "crystall1ne": 2,
-  "ipaomtkg": 3679,
-  "accretion": 5266,
-  "countdown": 0,
+  "nabzclan": 655,
+  "accretion": 5230,
   "foxster": 0,
+  "countdown": 0,
   "melonnex": 0,
   "aresign": 2184,
   "extra": 13,
-  "telegram": 76
+  "telegram": 84
 }
 
 Git commit: yes
