@@ -107,13 +107,25 @@ GROUPS_DEFAULT = {
               "amazon music"],
 }
 
-# Hack regex
+# Hack regex (name)
 import re
 HACK_RE = re.compile(
     r"\b(crack(?:ed)?|mod(?:d)?|hack(?:ed|s)?|tweak(?:ed|s)?|unlock(?:ed)?|"
     r"disable(?:d)?|no\s*ads?|ad\s*free|adfree|subscription unlocked|free\s+premium|"
     r"vip|god\s+mode|auto\s+win|cheat|infinite|unlimited|lifetime|"
     r"jailbreak|free\s+in-app purchases|bypass)\b",
+    re.I,
+)
+# Hack regex (description): most feeds mark the mod in the description, not
+# the name ("injected with premium", "premium unlocked", "no ads"). Strong
+# build-modification signals only — a lone "premium"/"vip" stays out: a
+# legit app's own description says "premium subscription" and that is not a mod.
+HACK_DESC_RE = re.compile(
+    r"\b(crack(?:ed)?|hack(?:ed|s)?|mod(?:s|ded)?|tweak(?:s|ed)?|inject(?:ed)?|"
+    r"unlock(?:s|ed)?|bypass(?:es|ed)?|cheat(?:s|ing)?|jailbreak|"
+    r"infinite|unlimited|lifetime|god\s*mode|auto\s*win|"
+    r"no[\s-]*ads?|ad[\s-]*free|adfree|paid\s*(?:games?|apps?|features?|content)|"
+    r"free\s*(?:version|in-app purchases))\b",
     re.I,
 )
 

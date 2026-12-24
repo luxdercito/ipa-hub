@@ -3,7 +3,7 @@
 
 import json
 import re
-from .config import HACK_RE, NABZCLAN_CATEGORIES
+from .config import HACK_RE, HACK_DESC_RE, NABZCLAN_CATEGORIES
 from .config import UA
 from .cache import _read_cache, _write_cache, CACHE_TTL
 
@@ -118,9 +118,12 @@ def normalize(a, src):
         a.get("description") or "",
         a.get("category") or "",
     ])
-    # hacked is judged from the app's own name: a "free premium" marketing line
-    # in a third-party description is not proof the app is modded
-    hacked = bool(HACK_RE.search(name)) or (src == "nabzclan" and a.get("category") == "Tweaked")
+    # hacked: the name says it (HACK_RE) or the description carries a strong
+    # build-modification signal (HACK_DESC_RE) — most feeds mark the mod only
+    # in the description ("injected with premium", "premium unlocked"), never
+    # in the name; weak marketing words ("premium subscription") don't count
+    hacked = bool(HACK_RE.search(name)) or bool(HACK_DESC_RE.search(blob)) or \
+        (src == "nabzclan" and a.get("category") == "Tweaked")
     kamo = "kamo" in blob.lower()
     return {
         "name": name,

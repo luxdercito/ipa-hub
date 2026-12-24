@@ -78,16 +78,32 @@ def test_feed_cache_and_verify_gate():
 
 def test_mod_suffix_and_hack():
     """Upstream feeds append '(MOD)' to every name; it must be stripped so it
-    cannot trigger the gear, and hacked is decided from the NAME only."""
+    cannot trigger the gear. hacked = a marker in the NAME or a strong
+    build-modification signal in the DESCRIPTION (most feeds mark the mod
+    only in the description); weak marketing words stay out."""
     from .normalize import normalize
     assert normalize({"name": "Foo Bar (MOD)"}, "x")["name"] == "Foo Bar"
     assert normalize({"name": "Foo Bar (MOD)"}, "x")["hacked"] is False, "(MOD) stripped -> no gear"
-    assert normalize({"name": "Car Parking Hack (MOD)"}, "x")["hacked"] is True, "real token survives"
-    # a 'free premium' in the DESCRIPTION no longer forces the gear
+    assert normalize({"name": "Car Parking Hack (MOD)"}, "x")["hacked"] is True, "name marker"
+    # description markers (the 13k+ case): "injected with premium", "premium unlocked"
+    assert normalize({"name": "InShot", "localizedDescription": "injected with premium"}, "x")["hacked"] is True
+    assert normalize({"name": "SolarWatch", "localizedDescription": "premium unlocked: sun times"}, "x")["hacked"] is True
+    assert normalize({"name": "Regram", "localizedDescription": "cracked regram build, no ads"}, "x")["hacked"] is True
+    # weak marketing words in a legit app's description must NOT trigger it
+    assert normalize({"name": "Signal Secure", "localizedDescription": "premium subscription vpn"}, "x")["hacked"] is False
     assert normalize({"name": "Clean App", "description": "free premium access"}, "x")["hacked"] is False
     # nabzclan Tweaked category still marks hacked
     assert normalize({"name": "Some Tweak", "category": "Tweaked"}, "nabzclan")["hacked"] is True
-    print("MOD-suffix + name-based hack tests OK")
+    # dedup merge: a build modded by ANY feed's metadata is modded (OR)
+    from .main import _nuanced_dedup
+    base = {"version": "1", "developer": "", "icon_url": "", "brief": ""}
+    e1 = dict(base, bundleIdentifier="com.x", name="App", ipa_url="https://h/a.ipa",
+              src="accretion", size=0, hacked=False)
+    e2 = dict(base, bundleIdentifier="com.x", name="App", ipa_url="", src="unkeyapp",
+              size=5, hacked=True)
+    out = _nuanced_dedup([e1, e2])
+    assert len(out) == 1 and out[0]["hacked"] is True, "hacked OR-merged across feeds"
+    print("MOD-suffix + name/description hack tests OK")
 
 
 def test_head_check_headers():

@@ -36,6 +36,8 @@ def _quick_dedup(entries):
             else:
                 prev["src"] = prev.get("src", "") + "+" + e.get("src", "")
                 prev["size"] = max(prev.get("size") or 0, e.get("size") or 0)
+                # a build modded by any feed's metadata is modded
+                prev["hacked"] = bool(prev.get("hacked")) or bool(e.get("hacked"))
         deduped.extend(by_url.values())
 
     return deduped

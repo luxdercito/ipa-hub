@@ -207,6 +207,8 @@ def _nuanced_dedup(entries):
         m["developer"] = m["developer"] or e["developer"]
         m["icon_url"] = m["icon_url"] or e["icon_url"]
         m["brief"] = m.get("brief") or e.get("brief") or ""
+        # a build modded by any feed's metadata is modded
+        m["hacked"] = bool(m.get("hacked")) or bool(e.get("hacked"))
         # exact-token test: a substring check on the joined string misses
         # feed names like wuxu2 inside wuxu
         if e["src"] and e["src"] not in m["src"].split("+"):
