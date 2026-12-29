@@ -1,20 +1,20 @@
 IPA Hub Update Run Log
 =========================
-Timestamp: 2026-12-29T01:50:34+00:00
+Timestamp: 2026-12-29T15:01:27+00:00
 
 Performance Timing:
-  Feeds downloaded: 34.8s
+  Feeds downloaded: 34.0s
   Quick dedup: 0.0s
-  Nuanced dedup: 0.4s (approx)
-  URL verification: 252s
+  Nuanced dedup: 0.3s (approx)
+  URL verification: 264s
 
 Results:
-  Total unique apps: 42896
-  With direct URL: 38902
-  Live: 29016
-  Dead: 833
-  Unverified: 9053
-  Hacked: 25743
+  Total unique apps: 42909
+  With direct URL: 38915
+  Live: 29060
+  Dead: 800
+  Unverified: 9055
+  Hacked: 25753
   Kamo: 841
 
 Feeds stats: {
@@ -53,28 +53,28 @@ Feeds stats: {
   "game": 93,
   "epic": 3,
   "rifty": 44,
-  "wuxu": 37,
-  "wuxu2": 37,
-  "kb01111": 55,
   "utm": 2,
-  "flekstore": 545,
-  "pokemmo": 1,
-  "livecont": 1,
-  "burrito": 7,
-  "cypwn": 209,
+  "kb01111": 55,
+  "wuxu": 37,
+  "sidestore": 23,
+  "wuxu2": 37,
+  "provenance": 4,
   "geode": 1,
   "spotc": 3,
-  "sidestore": 23,
-  "provenance": 4,
-  "accretion": 4985,
+  "cypwn": 210,
+  "livecont": 1,
+  "pokemmo": 1,
+  "flekstore": 545,
+  "burrito": 7,
   "buildstore": 3987,
-  "apptesters": 11103,
+  "accretion": 4985,
+  "apptesters": 11111,
+  "nabzclan": 697,
   "unkeyapp": 6087,
-  "nabzclan": 695,
   "foxster": 0,
   "countdown": 0,
   "melonnex": 0,
-  "aresign": 2184,
+  "aresign": 2185,
   "extra": 13,
   "telegram": 198
 }
