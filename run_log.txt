@@ -1,21 +1,21 @@
 IPA Hub Update Run Log
 =========================
-Timestamp: 2026-12-31T06:03:29+00:00
+Timestamp: 2026-12-31T14:22:46+00:00
 
 Performance Timing:
-  Feeds downloaded: 35.3s
-  Quick dedup: 0.0s
+  Feeds downloaded: 34.1s
+  Quick dedup: 0.1s
   Nuanced dedup: 0.4s (approx)
-  URL verification: 258s
+  URL verification: 233s
 
 Results:
-  Total unique apps: 43084
-  With direct URL: 39090
-  Live: 29145
-  Dead: 1215
-  Unverified: 8730
-  Hacked: 25780
-  Kamo: 843
+  Total unique apps: 43017
+  With direct URL: 39023
+  Live: 29174
+  Dead: 803
+  Unverified: 9046
+  Hacked: 25763
+  Kamo: 842
 
 Feeds stats: {
   "oatmeal": 0,
@@ -46,31 +46,31 @@ Feeds stats: {
   "crystall1ne": 2,
   "mona": 1,
   "ipaomtkg": 3679,
+  "tiptip": 353,
   "favorite": 143,
   "game": 93,
   "epic": 3,
   "rifty": 44,
+  "dvntm0": 7,
   "wuxu": 37,
   "wuxu2": 37,
-  "dvntm0": 7,
-  "kb01111": 55,
-  "livecont": 1,
-  "ripestore": 9,
-  "cypwn": 209,
-  "geode": 1,
-  "pokemmo": 1,
-  "sidestore": 23,
-  "spotc": 3,
   "utm": 2,
-  "provenance": 4,
+  "cypwn": 210,
+  "kb01111": 55,
+  "spotc": 3,
+  "geode": 1,
+  "ripestore": 9,
+  "livecont": 1,
+  "sidestore": 23,
   "flekstore": 545,
-  "tiptip": 353,
+  "pokemmo": 1,
+  "provenance": 4,
   "burrito": 7,
-  "accretion": 5095,
+  "accretion": 5028,
   "buildstore": 3987,
-  "unkeyapp": 6088,
   "nabzclan": 731,
-  "apptesters": 11135,
+  "apptesters": 11146,
+  "unkeyapp": 6088,
   "foxster": 0,
   "countdown": 0,
   "melonnex": 0,
